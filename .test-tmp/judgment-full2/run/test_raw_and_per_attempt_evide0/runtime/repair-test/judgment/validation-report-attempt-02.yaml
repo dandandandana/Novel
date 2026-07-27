@@ -1,0 +1,5 @@
+validation_report:
+  judgment_contract_version: generation-plan-v1.1
+  valid: true
+  attempt: 2
+  errors: []

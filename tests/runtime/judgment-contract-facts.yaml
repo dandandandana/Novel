@@ -1,0 +1,52 @@
+judgment_contract_facts:
+  contract_version: generation-plan-v1.1
+  schema_location: novel_rag/judgment_contract.py
+  validator_location: novel_rag/planning.py::validate_generation_plan
+  parser_location: novel_rag/judgment_contract.py::parse_response
+  prompt_location: novel_rag/judgment_contract.py::render_prompt_contract
+  active_judgment_spec: novel-rag/shared/judgment/active/global/judgment-global-v1.2.yaml
+  root_shape:
+    single_root: generation_plan
+  outline_coverage_shape:
+    type: mapping
+    required_fields: [expected_node_count, covered_node_count, nodes]
+  required_root_fields:
+  - chapter_core
+  - scene_order
+  - scenes
+  - global_budget
+  - protected_elements
+  - compression_targets
+  - deletion_targets
+  - style_permissions
+  - final_validation_targets
+  - outline_coverage
+  optional_root_fields: [generator_directives]
+  required_scene_fields: [scene_id, goal, viewpoint, nodes]
+  required_node_fields:
+  - node_id
+  - source_event_id
+  - event
+  - primary_function
+  - secondary_functions
+  - importance
+  - judgment_basis
+  - treatment
+  - merge_with
+  - relative_weight
+  - max_sentences
+  - max_paragraphs
+  - information_release
+  - allowed_detail
+  - required_effect
+  - forbidden_treatment
+  enums:
+    importance: [S, A, B, C]
+    disposition: [expanded, preserved, compressed, merged, deferred, deleted, blocked]
+    treatment: [expand, complete, preserve, compress, merge, delete]
+    information_release: [direct_reveal, partial_reveal, behavioral_hint, environmental_hint, character_misread, result_without_explanation, defer]
+  count_fields: [expected_node_count, covered_node_count]
+  coverage_identity_fields: [outline_node_id]
+  merge_requirements: [merge_target, plan_node_ids]
+  compression_requirements: [required_effect]
+  forbidden_combinations: [disposition=complete]

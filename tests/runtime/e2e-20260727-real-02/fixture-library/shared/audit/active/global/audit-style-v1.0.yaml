@@ -1,0 +1,40 @@
+metadata:
+  document_id: audit-style-v1.0
+  story_id: __shared__
+  timeline_id: global
+  document_type: audit_spec
+  module_type: audit
+  audit_id: audit-style
+  title: 文风执行审计协议
+  audit_scope: dimension
+  dimension: style
+  task_type: all
+  scene_type: all
+  priority: highest
+  enforcement: mandatory
+  version: '1.0'
+  status: active
+  supersedes: null
+  created_at: '2026-07-26'
+  updated_at: '2026-07-26'
+audit:
+  purpose: 在事实与结构审计之后检查视角、信息显露、母语对白、叙述距离与项目文风是否落实。
+  required_inputs: [rendered_draft, active_style_rules, writing_context, generation_plan]
+  applicable_when: {task_types: [all], scene_types: [all], dimensions: [style]}
+  dimensions: [style]
+  checks:
+  - {check_id: viewpoint-disclosure, check_mode: semantic, default_severity: major, description: 旁白不越过当前视角并以事件承载设定}
+  - {check_id: native-dialogue, check_mode: semantic, default_severity: moderate, description: 对白具有中文母语感且承接关系与潜台词}
+  - {check_id: narrative-distance, check_mode: semantic, default_severity: moderate, description: 叙述距离和气口符合当前场景}
+  - {check_id: style-profile, check_mode: hybrid, default_severity: minor, description: 项目文风模块得到可定位执行}
+  evidence_policy: {required_fields: [draft_spans, source_ids], source_trace_required: true}
+  severity_policy: {allowed: [critical, major, moderate, minor, cosmetic], default: moderate}
+  threshold_policy: {critical_allowed: 0, major_allowed: 0}
+  auto_fix_policy: {critical: false, major: false, moderate: plan_only, minor: local_plan_only, cosmetic: local_plan_only}
+  fallback_policy: {allowed: [generator_rendering, local_revision, none], default: generator_rendering}
+  rerun_conditions: {global_style_failure: generator_rendering, local_style_failure: local_revision}
+  preserve_mandatory_checks: true
+  prohibited_fixes: [为了文风改变事实, 为了神秘感删除必要因果, 机械添加语气词]
+  report_contract: {dimension: style, evidence_required: true}
+  revision_contract: {major_fallback: generator_rendering, preserve: [事实, 因果, 人物目标, 信息边界]}
+  completion_criteria: [文风检查发生在事实结构检查之后, 每项问题有草稿定位和风格来源]

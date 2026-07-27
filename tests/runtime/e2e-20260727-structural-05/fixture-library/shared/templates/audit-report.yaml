@@ -1,0 +1,20 @@
+audit_report:
+  metadata:
+    task_id:
+    audit_run_id:
+    status: runtime
+    result:
+    highest_severity:
+    created_at:
+  summary:
+    issue_count: 0
+    blocking_count: 0
+    rerun_required: false
+    recommended_fallback_stage: none
+  dimension_results: []
+  issues: []
+  completion:
+    mandatory_checks_complete: false
+    unresolved_critical: 0
+    unresolved_major: 0
+    release_allowed: false

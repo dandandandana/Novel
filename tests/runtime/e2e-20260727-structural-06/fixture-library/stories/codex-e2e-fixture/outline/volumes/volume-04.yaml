@@ -1,0 +1,64 @@
+metadata:
+  title: 第四卷：战后休整
+  story_id: codex-e2e-fixture
+  timeline_id: main
+  outline_level: volume
+  volume: 4
+  document_type: outline
+  version: '1.0'
+  status: active
+  outline_id: volume-04
+  source_file: tests/runtime/e2e-20260727-structural-06/outline/sources/VOLUME-MARKER-E2E-01.yaml
+  source_span: yaml-document-1
+  created_at: '2026-07-27'
+  updated_at: '2026-07-27'
+  supersedes: null
+  document_key: codex-e2e-fixture|main|volume|4|||volume-04
+  document_id: outline-volume-e19dad83173c-v1.0
+  source_hash: 61404f28e2039f971eaace547744b51e01575f621e5a5903ab030599195e774a
+outline:
+  summary: 战后休整卷消化前一阶段损耗，推进立香与士郎的关系，并为第二特异点与新队友做准备。
+  opening_state: ''
+  required_result: ''
+  ending_state: ''
+  goals:
+  - content: 让前次战斗后果落地。
+    constraint_id: constraint-2ee05c92f9d22bac
+    order: 1
+  - content: 推进关系但不写成纯恋爱番外。
+    constraint_id: constraint-29b36a3f6a6a4a41
+    order: 2
+  - content: 以卡莲来信、神琦灰下战书和村正召唤连接下一阶段。
+    constraint_id: constraint-b288718bb52248e8
+    order: 3
+  must_happen:
+  - content: 研究未来文明遗物。
+    constraint_id: constraint-597a2265da810da2
+    order: 1
+  - content: 立香与士郎确定关系。
+    constraint_id: constraint-abfd7ccbeeb5c3fe
+    order: 2
+  - content: 千子村正被召唤。
+    constraint_id: constraint-5cb2d59dfbdee019
+    order: 3
+  must_preserve: []
+  should_happen: []
+  may_happen: []
+  must_not_happen:
+  - content: 休整期不得没有外部剧情推进。
+    constraint_id: constraint-6a346acf974b0312
+    order: 1
+  - content: 关系确认不得取代角色各自长期目标。
+    constraint_id: constraint-57baa5b40c983d46
+    order: 2
+  required_events: []
+  required_order: []
+  required_dialogue: []
+  required_images: []
+  required_reveals: []
+  forbidden_reveals: []
+  character_changes: []
+  relationship_changes: []
+  future_hooks: []
+  nodes: []
+  overrides: []

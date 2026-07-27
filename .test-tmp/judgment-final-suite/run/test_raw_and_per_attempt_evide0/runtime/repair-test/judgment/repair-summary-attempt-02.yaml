@@ -1,0 +1,5 @@
+repair_summary:
+  status: validated
+  changed_paths:
+  - outline_coverage.nodes[0].disposition
+  semantic_drift: false

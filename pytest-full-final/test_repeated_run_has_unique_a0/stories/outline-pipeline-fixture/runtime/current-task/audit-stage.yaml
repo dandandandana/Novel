@@ -1,0 +1,24 @@
+metadata:
+  status: runtime
+  document_type: runtime_artifact
+  artifact_type: audit_stage
+  task_id: planning-9776cfec4664d2f4
+  audit_run_id: audit-80cbe3f7a2114d29ac8fb34a1aec6876
+  story_id: outline-pipeline-fixture
+  timeline_id: main
+  volume: 4
+  chapter: 18
+  scene: null
+audit_stage:
+  task_id: planning-9776cfec4664d2f4
+  audit_run_id: audit-80cbe3f7a2114d29ac8fb34a1aec6876
+  status: passed
+  next_stage: revision
+  revision_executed: false
+  release_allowed: true
+  stop_reason: STOP_BEFORE_REVISION
+  executor:
+    backend: deterministic-audit-test
+    deterministic_test_backend: true
+    real_semantic_execution: false
+    static_checks_distinct: true

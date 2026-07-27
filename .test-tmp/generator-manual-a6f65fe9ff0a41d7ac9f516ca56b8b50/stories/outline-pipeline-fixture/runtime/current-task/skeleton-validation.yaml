@@ -1,0 +1,434 @@
+metadata:
+  status: runtime
+  document_type: runtime_artifact
+  artifact_type: skeleton_validation
+  task_id: planning-9776cfec4664d2f4
+  story_id: outline-pipeline-fixture
+  timeline_id: main
+  volume: 4
+  chapter: 18
+  scene: null
+skeleton_validation:
+  valid: true
+  stage: skeleton
+  input_validation:
+    valid: true
+    task_id: planning-9776cfec4664d2f4
+    generator_spec_count: 7
+    style_rule_count: 1
+    approved_sample_count: 0
+    execution_contract_id: execution-contract-69394e7ebf28c791
+    generation_plan_id: generation-plan-c664f8deb2b7e164
+  coverage:
+    task_id: planning-9776cfec4664d2f4
+    stage: skeleton
+    nodes:
+    - plan_node_id: plan-node-01
+      outline_node_ids:
+      - node-d6b693dc2d1fb9b8
+      importance: B
+      treatment: merge
+      budget:
+        planned_chars: 308
+        max_sentences: 3
+        max_paragraphs: 1
+        relative_weight: 3
+      authorization: compression_only
+      status: merged
+      output_spans:
+      - start: 0
+        end: 61
+      actual_size: 61
+      deviations: []
+      source_trace:
+      - outline_level: series
+        document_key: outline-pipeline-fixture|main|series||||main
+        document_id: outline-series-eeeadcb40d7a-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\series\main.yaml
+        version: '1.0'
+      - outline_level: volume
+        document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+        document_id: outline-volume-e0ab32dd1165-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+        version: '1.0'
+      - outline_level: chapter
+        document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+        document_id: outline-chapter-0c9b429958be-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+        version: '1.0'
+    - plan_node_id: plan-node-02
+      outline_node_ids:
+      - node-a0afd11cf561ee82
+      importance: B
+      treatment: compress
+      budget:
+        planned_chars: 205
+        max_sentences: 3
+        max_paragraphs: 1
+        relative_weight: 2
+      authorization: compression_only
+      status: compressed
+      output_spans:
+      - start: 0
+        end: 61
+      actual_size: 61
+      deviations: []
+      source_trace:
+      - outline_level: series
+        document_key: outline-pipeline-fixture|main|series||||main
+        document_id: outline-series-eeeadcb40d7a-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\series\main.yaml
+        version: '1.0'
+      - outline_level: volume
+        document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+        document_id: outline-volume-e0ab32dd1165-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+        version: '1.0'
+      - outline_level: chapter
+        document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+        document_id: outline-chapter-0c9b429958be-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+        version: '1.0'
+    - plan_node_id: plan-node-03
+      outline_node_ids:
+      - node-812ed9dc14a0f5c1
+      importance: B
+      treatment: preserve
+      budget:
+        planned_chars: 308
+        max_sentences: 3
+        max_paragraphs: 1
+        relative_weight: 3
+      authorization: compression_only
+      status: covered
+      output_spans:
+      - start: 63
+        end: 186
+      actual_size: 123
+      deviations: []
+      source_trace:
+      - outline_level: series
+        document_key: outline-pipeline-fixture|main|series||||main
+        document_id: outline-series-eeeadcb40d7a-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\series\main.yaml
+        version: '1.0'
+      - outline_level: volume
+        document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+        document_id: outline-volume-e0ab32dd1165-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+        version: '1.0'
+      - outline_level: chapter
+        document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+        document_id: outline-chapter-0c9b429958be-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+        version: '1.0'
+    - plan_node_id: plan-node-04
+      outline_node_ids:
+      - node-83a83b135f6b8ff2
+      importance: B
+      treatment: preserve
+      budget:
+        planned_chars: 308
+        max_sentences: 3
+        max_paragraphs: 1
+        relative_weight: 3
+      authorization: compression_only
+      status: covered
+      output_spans:
+      - start: 188
+        end: 311
+      actual_size: 123
+      deviations: []
+      source_trace:
+      - outline_level: series
+        document_key: outline-pipeline-fixture|main|series||||main
+        document_id: outline-series-eeeadcb40d7a-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\series\main.yaml
+        version: '1.0'
+      - outline_level: volume
+        document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+        document_id: outline-volume-e0ab32dd1165-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+        version: '1.0'
+      - outline_level: chapter
+        document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+        document_id: outline-chapter-0c9b429958be-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+        version: '1.0'
+    - plan_node_id: plan-node-05
+      outline_node_ids:
+      - node-39ecdeec302482c7
+      importance: A
+      treatment: preserve
+      budget:
+        planned_chars: 513
+        max_sentences: 8
+        max_paragraphs: 3
+        relative_weight: 5
+      authorization: preserve_only
+      status: covered
+      output_spans:
+      - start: 313
+        end: 569
+      actual_size: 256
+      deviations: []
+      source_trace:
+      - outline_level: series
+        document_key: outline-pipeline-fixture|main|series||||main
+        document_id: outline-series-eeeadcb40d7a-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\series\main.yaml
+        version: '1.0'
+      - outline_level: volume
+        document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+        document_id: outline-volume-e0ab32dd1165-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+        version: '1.0'
+      - outline_level: chapter
+        document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+        document_id: outline-chapter-0c9b429958be-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+        version: '1.0'
+    - plan_node_id: plan-node-06
+      outline_node_ids:
+      - node-be3b75eb4d74c77f
+      importance: B
+      treatment: preserve
+      budget:
+        planned_chars: 308
+        max_sentences: 3
+        max_paragraphs: 1
+        relative_weight: 3
+      authorization: compression_only
+      status: covered
+      output_spans:
+      - start: 571
+        end: 694
+      actual_size: 123
+      deviations: []
+      source_trace:
+      - outline_level: series
+        document_key: outline-pipeline-fixture|main|series||||main
+        document_id: outline-series-eeeadcb40d7a-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\series\main.yaml
+        version: '1.0'
+      - outline_level: volume
+        document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+        document_id: outline-volume-e0ab32dd1165-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+        version: '1.0'
+      - outline_level: chapter
+        document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+        document_id: outline-chapter-0c9b429958be-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+        version: '1.0'
+    - plan_node_id: plan-node-07
+      outline_node_ids:
+      - node-b742f086891d178a
+      importance: A
+      treatment: preserve
+      budget:
+        planned_chars: 513
+        max_sentences: 8
+        max_paragraphs: 3
+        relative_weight: 5
+      authorization: controlled_enhancement
+      status: covered
+      output_spans:
+      - start: 696
+        end: 952
+      actual_size: 256
+      deviations: []
+      source_trace:
+      - outline_level: series
+        document_key: outline-pipeline-fixture|main|series||||main
+        document_id: outline-series-eeeadcb40d7a-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\series\main.yaml
+        version: '1.0'
+      - outline_level: volume
+        document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+        document_id: outline-volume-e0ab32dd1165-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+        version: '1.0'
+      - outline_level: chapter
+        document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+        document_id: outline-chapter-0c9b429958be-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+        version: '1.0'
+    - plan_node_id: plan-node-08
+      outline_node_ids:
+      - node-d868fb89a1779853
+      importance: S
+      treatment: expand
+      budget:
+        planned_chars: 821
+        max_sentences: 18
+        max_paragraphs: 7
+        relative_weight: 8
+      authorization: core_enhancement
+      status: covered
+      output_spans:
+      - start: 954
+        end: 1545
+      actual_size: 591
+      deviations: []
+      source_trace:
+      - outline_level: series
+        document_key: outline-pipeline-fixture|main|series||||main
+        document_id: outline-series-eeeadcb40d7a-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\series\main.yaml
+        version: '1.0'
+      - outline_level: volume
+        document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+        document_id: outline-volume-e0ab32dd1165-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+        version: '1.0'
+      - outline_level: chapter
+        document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+        document_id: outline-chapter-0c9b429958be-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+        version: '1.0'
+    - plan_node_id: plan-node-09
+      outline_node_ids:
+      - node-f19f741161dbb98e
+      importance: A
+      treatment: preserve
+      budget:
+        planned_chars: 513
+        max_sentences: 8
+        max_paragraphs: 3
+        relative_weight: 5
+      authorization: preserve_only
+      status: covered
+      output_spans:
+      - start: 1547
+        end: 1803
+      actual_size: 256
+      deviations: []
+      source_trace:
+      - outline_level: series
+        document_key: outline-pipeline-fixture|main|series||||main
+        document_id: outline-series-eeeadcb40d7a-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\series\main.yaml
+        version: '1.0'
+      - outline_level: volume
+        document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+        document_id: outline-volume-e0ab32dd1165-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+        version: '1.0'
+      - outline_level: chapter
+        document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+        document_id: outline-chapter-0c9b429958be-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+        version: '1.0'
+    - plan_node_id: plan-node-10
+      outline_node_ids:
+      - node-f40721d0bf13492e
+      importance: B
+      treatment: compress
+      budget:
+        planned_chars: 205
+        max_sentences: 3
+        max_paragraphs: 1
+        relative_weight: 2
+      authorization: compression_only
+      status: compressed
+      output_spans:
+      - start: 1805
+        end: 1866
+      actual_size: 61
+      deviations: []
+      source_trace:
+      - outline_level: series
+        document_key: outline-pipeline-fixture|main|series||||main
+        document_id: outline-series-eeeadcb40d7a-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\series\main.yaml
+        version: '1.0'
+      - outline_level: volume
+        document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+        document_id: outline-volume-e0ab32dd1165-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+        version: '1.0'
+      - outline_level: chapter
+        document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+        document_id: outline-chapter-0c9b429958be-v1.0
+        path: D:\Novel\.test-tmp\generator-manual-a6f65fe9ff0a41d7ac9f516ca56b8b50\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+        version: '1.0'
+    inherited_from_skeleton: null
+  budget_validation:
+    total_target: 4002
+    total_actual: 1911
+    tolerance: 0.35
+    by_node:
+    - node_id: plan-node-01
+      importance: B
+      planned: 308
+      actual: 61
+      ratio: 0.1981
+      status: within_budget
+    - node_id: plan-node-02
+      importance: B
+      planned: 205
+      actual: 61
+      ratio: 0.2976
+      status: within_budget
+    - node_id: plan-node-03
+      importance: B
+      planned: 308
+      actual: 123
+      ratio: 0.3994
+      status: within_budget
+    - node_id: plan-node-04
+      importance: B
+      planned: 308
+      actual: 123
+      ratio: 0.3994
+      status: within_budget
+    - node_id: plan-node-05
+      importance: A
+      planned: 513
+      actual: 256
+      ratio: 0.499
+      status: within_budget
+    - node_id: plan-node-06
+      importance: B
+      planned: 308
+      actual: 123
+      ratio: 0.3994
+      status: within_budget
+    - node_id: plan-node-07
+      importance: A
+      planned: 513
+      actual: 256
+      ratio: 0.499
+      status: within_budget
+    - node_id: plan-node-08
+      importance: S
+      planned: 821
+      actual: 591
+      ratio: 0.7199
+      status: within_budget
+    - node_id: plan-node-09
+      importance: A
+      planned: 513
+      actual: 256
+      ratio: 0.499
+      status: within_budget
+    - node_id: plan-node-10
+      importance: B
+      planned: 205
+      actual: 61
+      ratio: 0.2976
+      status: within_budget
+    stage: skeleton
+  declarations:
+    must_happen_ids: []
+    forbidden_reveals_absent: true
+    introduced_settings: []
+    relationship_changes: []
+    introduced_symbols: []
+    introduced_memories: []
+    workflow_exposed: false
+  content_sha256: 0a69d13bbe6dcccc7cf3bf8c7faee9fb41e958198367953fd911a48e2f49083c
+  next_stage: generator_rendering
+  rendering_executed: false
+  stop_reason: STOP_BEFORE_RENDERING

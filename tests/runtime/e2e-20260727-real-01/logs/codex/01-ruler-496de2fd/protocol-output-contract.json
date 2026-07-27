@@ -1,0 +1,53 @@
+{
+  "type": "object",
+  "required": [
+    "execution_contract"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "execution_contract": {
+      "type": "object",
+      "required": [
+        "identity",
+        "task",
+        "source_resolution",
+        "must_happen",
+        "must_preserve",
+        "must_not_happen",
+        "forbidden_reveals",
+        "canon_limits",
+        "character_limits",
+        "continuity_limits",
+        "active_generation_rules",
+        "active_style_rules",
+        "allowed_inventions",
+        "unresolved_but_nonblocking",
+        "blocking_unknowns",
+        "exception_permissions",
+        "authority_notes",
+        "downstream_requirements"
+      ],
+      "properties": {
+        "identity": {},
+        "task": {},
+        "source_resolution": {},
+        "must_happen": {},
+        "must_preserve": {},
+        "must_not_happen": {},
+        "forbidden_reveals": {},
+        "canon_limits": {},
+        "character_limits": {},
+        "continuity_limits": {},
+        "active_generation_rules": {},
+        "active_style_rules": {},
+        "allowed_inventions": {},
+        "unresolved_but_nonblocking": {},
+        "blocking_unknowns": {},
+        "exception_permissions": {},
+        "authority_notes": {},
+        "downstream_requirements": {}
+      },
+      "additionalProperties": true
+    }
+  }
+}

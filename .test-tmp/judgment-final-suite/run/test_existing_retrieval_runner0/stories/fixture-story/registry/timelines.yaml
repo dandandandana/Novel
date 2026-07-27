@@ -1,0 +1,9 @@
+timelines:
+- story_id: fixture-story
+  timeline_id: main
+  name: 主世界线
+  status: active
+- story_id: fixture-story
+  timeline_id: alternate
+  name: IF
+  status: alternate

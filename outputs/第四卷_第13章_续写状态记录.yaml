@@ -1,0 +1,89 @@
+metadata:
+  story_id: overturned-world-fujimaru
+  timeline_id: main
+  document_type: draft_state_record
+  title: 第四卷第11至13章续写状态记录
+  status: canon
+  canon_scope: timeline
+  generated_at: '2026-07-13'
+  source_draft: D:\Novel\outputs\第四卷_第11至13章_续写.txt
+  note: 用户于2026-07-14明确要求将第11至13章回写为canon，现已写入正式RAG history并更新current state。
+
+coverage:
+  chapters:
+    - 11
+    - 12
+    - 13
+  start_point: 第四卷第10章场景4之后
+  end_point: 伊耶那岐金地决战开始，藤丸立香小组沿祭道推进
+
+confirmed_in_draft:
+  - 杨浞对外仅使用东方帝王、蜀帝身份，不在新续写中主动公开真名
+  - 杨浞现界引发修武星，修武星照破伪装并压制虚假存在
+  - 众人返回月读命金地并面见伊耶娜美
+  - 伊耶娜美确认伊耶那岐金地有九十六名法相、一名天照命世尊，弥勒坐镇核心
+  - 地下存在与伊耶娜美相似的人形容器和人格汇聚实验痕迹
+  - 作战计划分为东门组、地下组和中枢组
+  - 杨浞与吉尔伽美什负责牵制天照命世尊
+  - 千子村正与祁荒负责潜入并唤醒创造之禊祓
+  - 藤丸立香、言峰士郎、玛修负责降格弥勒、放置信标和主炮校准
+  - 言峰士郎与藤丸立香完成战前深谈，但未直接表白
+  - 言峰士郎承诺完成信标任务后回来
+
+character_end_state:
+  fujimaru_ritsuka:
+    location: 伊耶那岐金地北侧旧祭道
+    status: 正在推进，准备实施弥勒降格术
+    goal: 在不预设任何同伴牺牲的前提下完成主炮破防与创造之禊祓压制
+  kotomine_shirou:
+    location: 伊耶那岐金地北侧旧祭道
+    status: 与立香、玛修同行，携带主炮信标
+    relationship_change: 向立香说明自己寻找受主定罪原因的困境，并承诺返回
+  mash_kyrielight:
+    location: 伊耶那岐金地北侧旧祭道
+    status: 担任正面防御与撤离链关键节点
+  yang_zhuo:
+    location: 伊耶那岐金地东门九层阵地
+    public_identity: 蜀帝
+    status: 与天照命世尊交战，负责假修武星与佛果侧
+  gilgamesh:
+    location: 伊耶那岐金地东门九层阵地
+    status: 与杨浞协同，负责黑日与太阳权能侧
+  sengo_muramasa:
+    location: 伊耶那岐金地地下封锁区
+    status: 与祁荒潜入，至少通过第二道封锁，通信已中断
+  qihuang:
+    location: 伊耶那岐金地地下封锁区
+    status: 与村正潜入，调查容器、法相和创造之禊祓关闭原因
+  izanami:
+    location: 月读命金地城主府
+    status: 留守并维持四千九百二十六名居民的生命联系
+    discovery: 确认神话记忆与亲历记忆不完全重合，地下存在大量失败人格容器
+
+world_end_state:
+  sky:
+    - 修武星持续照耀，正常昼夜被打乱
+    - 伊耶那岐金地存在一颗将所有存在判为虚假的假修武星
+  tsukuyomi_golden_land:
+    status: 城门关闭，居民集中避难
+    risk: 伊耶娜美死亡将导致与其相连的居民共同死亡
+  izanagi_golden_land:
+    status: 决战开始
+    enemy_order:
+      dharma_aspects: 96
+      world_honored: 1
+      ruler: 弥勒
+  underground:
+    main_cannon: 仅有一发，需在弥勒降格后十二秒内开火
+    creation_misogi: 处于自主闭锁状态，是否协助仍未知
+
+open_threads:
+  - 创造之禊祓为何主动关闭、会否同意协助
+  - 人格汇聚实验的制造者与目的
+  - 其余失踪容器去了哪里
+  - 假修武星及拥有杨浞同源记忆的个体是什么
+  - 天照命世尊是否自愿服从弥勒
+  - 伊耶娜美与月读命金地居民的生命联系能否解除
+  - 终末人理圆满装置隐瞒的最终目的
+  - 第三层以后地下封锁的内容
+  - 主炮、降格术、信标与创造之禊祓能否按时衔接

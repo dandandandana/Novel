@@ -1,0 +1,46 @@
+metadata:
+  document_id: generator-rendering-v1.0
+  story_id: __shared__
+  timeline_id: global
+  document_type: generator_spec
+  module_type: generator
+  generator_id: generator-rendering
+  title: 受控文风渲染协议
+  generator_scope: global
+  task_type: all
+  scene_type: all
+  priority: highest
+  enforcement: mandatory
+  version: '1.0'
+  status: active
+  supersedes: null
+  created_at: '2026-07-26'
+  updated_at: '2026-07-26'
+generator:
+  purpose: 只在 Judgment 授权位置强化已验证骨架，不改变事实、节点顺序、合并关系和人物知识。
+  required_inputs: [generator_input, validated_skeleton]
+  preconditions: [skeleton validation passed]
+  stage: {type: rendering}
+  applicable_when:
+    task_types: [all]
+    scene_types: [all]
+    importance_levels: [S, A, B, C]
+    treatments: [expand, preserve, compress, merge, omit]
+  skeleton_protocol: []
+  rendering_protocol:
+  - S 级可进行核心强化
+  - A 级仅在明确授权时受控强化
+  - B 级维持或压缩，C 级继续缺席
+  - 渲染 coverage 必须继承骨架顺序与合并映射
+  dialogue_protocol: [保持角色私有语言和中文母语感]
+  action_protocol: [不以无功能动作增加篇幅]
+  emotion_protocol: [强化只落在计划指定的蓄力、峰值与后果位置]
+  exposition_protocol: [不以风格为由提前解释后台真相]
+  budget_policy: {tolerance: 0.35, b_growth_limit: 1.2, unauthorized_a_growth_limit: 1.1}
+  node_coverage_policy: {inherit_skeleton: true, order_immutable: true, merged_same_span: true}
+  style_application_policy: {facts_override_style: true, c_return_forbidden: true}
+  output_contract:
+    root: rendering_output
+    required_sections: [draft_metadata, content, draft_coverage, declarations, factual_events]
+  prohibited_actions: [重新拆开 merged 节点, 新增象征或回忆, 新增重大设定, 新增关系变化, 改变人物认知]
+  completion_checks: [节点顺序不变, 事实事件不变, 未授权 A 未强化, B 未膨胀, STOP_BEFORE_AUDIT]

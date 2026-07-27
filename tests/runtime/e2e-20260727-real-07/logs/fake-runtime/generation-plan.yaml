@@ -1,0 +1,507 @@
+metadata:
+  status: runtime
+  document_type: runtime_artifact
+  artifact_type: generation_plan
+  task_id: planning-f2c449f66e17c07c
+  story_id: codex-e2e-fixture
+  timeline_id: main
+  volume: 4
+  chapter: 18
+  scene: null
+generation_plan:
+  chapter_core:
+    chapter_goal: 战后休整完成，并以关系确认和下一次远征准备收束
+    dramatic_question: 众人如何从战后余波走向下一阶段
+    emotional_center: 立香与士郎在休整中确认彼此
+    information_center: 故尊复现来源与灵子转移限制
+    primary_character_change: 立香与士郎确定关系
+    required_end_state: 千子村正加入，队伍准备下一特异点
+  scene_order:
+  - scene-opening
+  - scene-information
+  - scene-relationship-and-close
+  scenes:
+  - scene_id: scene-opening
+    goal: 完成该段节点的因果转变
+    viewpoint: 藤丸立香
+    opening_state: 承接前段
+    ending_state: 进入下一段
+    emotional_curve:
+      opening_level: 2
+      peak_node: plan-node-03
+      ending_level: 3
+    nodes:
+    - node_id: plan-node-01
+      source_event_id: node-a4aff6f781f9bd3b
+      event: 立香等人返回迦勒底并报告情况。
+      primary_function: 行动推进
+      secondary_functions: []
+      importance: B
+      judgment_basis: 'fixture wiring: source order 1 的功能与因果位置'
+      treatment: compress
+      merge_with: null
+      relative_weight: 2
+      max_sentences: 3
+      max_paragraphs: 1
+      required_effect: 立香等人返回迦勒底并报告情况。
+      information_release: 按源顺序显露
+      rendering_authorization: null
+      allowed_detail:
+      - 动作结果
+      - 人物反应
+      forbidden_treatment:
+      - 提前泄底
+      - 人物卡式说明
+    - node_id: plan-node-02
+      source_event_id: node-8a7845f55789869f
+      event: 奥尔加玛丽总结第一次与神琦灰交手，判断其深不可测。
+      primary_function: 行动推进
+      secondary_functions: []
+      importance: B
+      judgment_basis: 'fixture wiring: source order 2 的功能与因果位置'
+      treatment: merge
+      merge_with: plan-node-01
+      relative_weight: 3
+      max_sentences: 3
+      max_paragraphs: 1
+      required_effect: 奥尔加玛丽总结第一次与神琦灰交手，判断其深不可测。
+      information_release: 按源顺序显露
+      rendering_authorization: null
+      allowed_detail:
+      - 动作结果
+      - 人物反应
+      forbidden_treatment:
+      - 提前泄底
+      - 人物卡式说明
+    - node_id: plan-node-03
+      source_event_id: node-ef5eebca532551d7
+      event: 奥尔加玛丽、爱尔奎特与雅典娜研究未来文明遗物，发现悖论引擎。
+      primary_function: 行动推进
+      secondary_functions: []
+      importance: A
+      judgment_basis: 'fixture wiring: source order 3 的功能与因果位置'
+      treatment: preserve
+      merge_with: null
+      relative_weight: 5
+      max_sentences: 8
+      max_paragraphs: 3
+      required_effect: 奥尔加玛丽、爱尔奎特与雅典娜研究未来文明遗物，发现悖论引擎。
+      information_release: 按源顺序显露
+      rendering_authorization: null
+      allowed_detail:
+      - 动作结果
+      - 人物反应
+      forbidden_treatment:
+      - 提前泄底
+      - 人物卡式说明
+  - scene_id: scene-information
+    goal: 完成该段节点的因果转变
+    viewpoint: 藤丸立香
+    opening_state: 承接前段
+    ending_state: 进入下一段
+    emotional_curve:
+      opening_level: 2
+      peak_node: plan-node-07
+      ending_level: 3
+    nodes:
+    - node_id: plan-node-04
+      source_event_id: node-a02bd36528ccf13f
+      event: 迦勒底收到署名卡莲·奥尔黛西雅的来信。
+      primary_function: 行动推进
+      secondary_functions: []
+      importance: A
+      judgment_basis: 'fixture wiring: source order 4 的功能与因果位置'
+      treatment: preserve
+      merge_with: null
+      relative_weight: 5
+      max_sentences: 8
+      max_paragraphs: 3
+      required_effect: 迦勒底收到署名卡莲·奥尔黛西雅的来信。
+      information_release: 按源顺序显露
+      rendering_authorization: null
+      allowed_detail:
+      - 动作结果
+      - 人物反应
+      forbidden_treatment:
+      - 提前泄底
+      - 人物卡式说明
+    - node_id: plan-node-05
+      source_event_id: node-6581e404529e06ae
+      event: 原版神琦灰向立香下战书，要求她前往第二特异点。
+      primary_function: 行动推进
+      secondary_functions: []
+      importance: A
+      judgment_basis: 'fixture wiring: source order 5 的功能与因果位置'
+      treatment: preserve
+      merge_with: null
+      relative_weight: 5
+      max_sentences: 8
+      max_paragraphs: 3
+      required_effect: 原版神琦灰向立香下战书，要求她前往第二特异点。
+      information_release: 按源顺序显露
+      rendering_authorization: null
+      allowed_detail:
+      - 动作结果
+      - 人物反应
+      forbidden_treatment:
+      - 提前泄底
+      - 人物卡式说明
+    - node_id: plan-node-06
+      source_event_id: node-c790135a5ce49ac7
+      event: 士郎追问两名 Alterego 为何无法直接灵子转移。
+      primary_function: 行动推进
+      secondary_functions: []
+      importance: B
+      judgment_basis: 'fixture wiring: source order 6 的功能与因果位置'
+      treatment: compress
+      merge_with: null
+      relative_weight: 2
+      max_sentences: 3
+      max_paragraphs: 1
+      required_effect: 士郎追问两名 Alterego 为何无法直接灵子转移。
+      information_release: 按源顺序显露
+      rendering_authorization: null
+      allowed_detail:
+      - 动作结果
+      - 人物反应
+      forbidden_treatment:
+      - 提前泄底
+      - 人物卡式说明
+    - node_id: plan-node-07
+      source_event_id: node-77519e04c98f9c25
+      event: 神琦灰解释技术封锁与故尊复现存在原因；信息释放必须受控。
+      primary_function: 信息揭示
+      secondary_functions: []
+      importance: A
+      judgment_basis: 'fixture wiring: source order 7 的功能与因果位置'
+      treatment: preserve
+      merge_with: null
+      relative_weight: 5
+      max_sentences: 8
+      max_paragraphs: 3
+      required_effect: 神琦灰解释技术封锁与故尊复现存在原因；信息释放必须受控。
+      information_release: 到节点7才解释故尊复现来源
+      rendering_authorization: controlled
+      allowed_detail:
+      - 动作结果
+      - 人物反应
+      forbidden_treatment:
+      - 提前泄底
+      - 人物卡式说明
+  - scene_id: scene-relationship-and-close
+    goal: 完成该段节点的因果转变
+    viewpoint: 藤丸立香
+    opening_state: 承接前段
+    ending_state: 进入下一段
+    emotional_curve:
+      opening_level: 2
+      peak_node: plan-node-10
+      ending_level: 3
+    nodes:
+    - node_id: plan-node-08
+      source_event_id: node-a1de2773ddaa6a73
+      event: 接近两个月的休整中，立香与士郎互诉心意并确定关系；这是关系核心。
+      primary_function: 关系核心
+      secondary_functions: []
+      importance: S
+      judgment_basis: 'fixture wiring: source order 8 的功能与因果位置'
+      treatment: expand
+      merge_with: null
+      relative_weight: 8
+      max_sentences: 18
+      max_paragraphs: 7
+      required_effect: 接近两个月的休整中，立香与士郎互诉心意并确定关系；这是关系核心。
+      information_release: 按源顺序显露
+      rendering_authorization: null
+      allowed_detail:
+      - 动作结果
+      - 人物反应
+      forbidden_treatment:
+      - 提前泄底
+      - 人物卡式说明
+    - node_id: plan-node-09
+      source_event_id: node-d24e0ab43a24fbb7
+      event: 临行前一周，立香召唤千子村正。
+      primary_function: 行动推进
+      secondary_functions: []
+      importance: B
+      judgment_basis: 'fixture wiring: source order 9 的功能与因果位置'
+      treatment: merge
+      merge_with: plan-node-10
+      relative_weight: 3
+      max_sentences: 3
+      max_paragraphs: 1
+      required_effect: 临行前一周，立香召唤千子村正。
+      information_release: 按源顺序显露
+      rendering_authorization: null
+      allowed_detail:
+      - 动作结果
+      - 人物反应
+      forbidden_treatment:
+      - 提前泄底
+      - 人物卡式说明
+    - node_id: plan-node-10
+      source_event_id: node-1817ebc06e3fa82c
+      event: 村正看出两人关系，调侃后投入训练，众人准备出发。
+      primary_function: 行动推进
+      secondary_functions: []
+      importance: B
+      judgment_basis: 'fixture wiring: source order 10 的功能与因果位置'
+      treatment: compress
+      merge_with: null
+      relative_weight: 2
+      max_sentences: 3
+      max_paragraphs: 1
+      required_effect: 村正看出两人关系，调侃后投入训练，众人准备出发。
+      information_release: 按源顺序显露
+      rendering_authorization: null
+      allowed_detail:
+      - 动作结果
+      - 人物反应
+      forbidden_treatment:
+      - 提前泄底
+      - 人物卡式说明
+  global_budget:
+    target_length: null
+    core_scene_ratio: 0.5
+    transition_ratio: 0.1
+    dialogue_ratio: 0.45
+    description_ratio: 0.25
+  protected_elements:
+  - 节点1至10的结果
+  - 立香与士郎确定关系
+  compression_targets:
+  - 节点2的重复汇报
+  - 节点10的调侃
+  deletion_targets: []
+  style_permissions:
+  - 中文母语感对白
+  - 有限视角信息显露
+  final_validation_targets:
+  - 节点覆盖
+  - 非平均预算
+  - STOP_BEFORE_GENERATOR
+  outline_coverage:
+    expected_node_count: 10
+    covered_node_count: 10
+    nodes:
+    - outline_node_id: node-a4aff6f781f9bd3b
+      source_order: 1
+      source_text: 立香等人返回迦勒底并报告情况。
+      disposition: compressed
+      plan_scene_id: scene-opening
+      plan_node_ids:
+      - plan-node-01
+      merge_target: null
+      importance: B
+      treatment: compress
+      required_effect: 立香等人返回迦勒底并报告情况。
+      judgment_basis: 'fixture wiring: source order 1 的功能与因果位置'
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-07\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-07/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-a4aff6f781f9bd3b
+        source_span: yaml-document-1
+        relation: introduced
+    - outline_node_id: node-8a7845f55789869f
+      source_order: 2
+      source_text: 奥尔加玛丽总结第一次与神琦灰交手，判断其深不可测。
+      disposition: merged
+      plan_scene_id: scene-opening
+      plan_node_ids:
+      - plan-node-02
+      merge_target: node-a4aff6f781f9bd3b
+      importance: B
+      treatment: merge
+      required_effect: 奥尔加玛丽总结第一次与神琦灰交手，判断其深不可测。
+      judgment_basis: 'fixture wiring: source order 2 的功能与因果位置'
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-07\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-07/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-8a7845f55789869f
+        source_span: yaml-document-1
+        relation: introduced
+    - outline_node_id: node-ef5eebca532551d7
+      source_order: 3
+      source_text: 奥尔加玛丽、爱尔奎特与雅典娜研究未来文明遗物，发现悖论引擎。
+      disposition: preserved
+      plan_scene_id: scene-opening
+      plan_node_ids:
+      - plan-node-03
+      merge_target: null
+      importance: A
+      treatment: preserve
+      required_effect: 奥尔加玛丽、爱尔奎特与雅典娜研究未来文明遗物，发现悖论引擎。
+      judgment_basis: 'fixture wiring: source order 3 的功能与因果位置'
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-07\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-07/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-ef5eebca532551d7
+        source_span: yaml-document-1
+        relation: introduced
+    - outline_node_id: node-a02bd36528ccf13f
+      source_order: 4
+      source_text: 迦勒底收到署名卡莲·奥尔黛西雅的来信。
+      disposition: preserved
+      plan_scene_id: scene-information
+      plan_node_ids:
+      - plan-node-04
+      merge_target: null
+      importance: A
+      treatment: preserve
+      required_effect: 迦勒底收到署名卡莲·奥尔黛西雅的来信。
+      judgment_basis: 'fixture wiring: source order 4 的功能与因果位置'
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-07\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-07/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-a02bd36528ccf13f
+        source_span: yaml-document-1
+        relation: introduced
+    - outline_node_id: node-6581e404529e06ae
+      source_order: 5
+      source_text: 原版神琦灰向立香下战书，要求她前往第二特异点。
+      disposition: preserved
+      plan_scene_id: scene-information
+      plan_node_ids:
+      - plan-node-05
+      merge_target: null
+      importance: A
+      treatment: preserve
+      required_effect: 原版神琦灰向立香下战书，要求她前往第二特异点。
+      judgment_basis: 'fixture wiring: source order 5 的功能与因果位置'
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-07\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-07/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-6581e404529e06ae
+        source_span: yaml-document-1
+        relation: introduced
+    - outline_node_id: node-c790135a5ce49ac7
+      source_order: 6
+      source_text: 士郎追问两名 Alterego 为何无法直接灵子转移。
+      disposition: compressed
+      plan_scene_id: scene-information
+      plan_node_ids:
+      - plan-node-06
+      merge_target: null
+      importance: B
+      treatment: compress
+      required_effect: 士郎追问两名 Alterego 为何无法直接灵子转移。
+      judgment_basis: 'fixture wiring: source order 6 的功能与因果位置'
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-07\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-07/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-c790135a5ce49ac7
+        source_span: yaml-document-1
+        relation: introduced
+    - outline_node_id: node-77519e04c98f9c25
+      source_order: 7
+      source_text: 神琦灰解释技术封锁与故尊复现存在原因；信息释放必须受控。
+      disposition: preserved
+      plan_scene_id: scene-information
+      plan_node_ids:
+      - plan-node-07
+      merge_target: null
+      importance: A
+      treatment: preserve
+      required_effect: 神琦灰解释技术封锁与故尊复现存在原因；信息释放必须受控。
+      judgment_basis: 'fixture wiring: source order 7 的功能与因果位置'
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-07\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-07/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-77519e04c98f9c25
+        source_span: yaml-document-1
+        relation: introduced
+    - outline_node_id: node-a1de2773ddaa6a73
+      source_order: 8
+      source_text: 接近两个月的休整中，立香与士郎互诉心意并确定关系；这是关系核心。
+      disposition: expanded
+      plan_scene_id: scene-relationship-and-close
+      plan_node_ids:
+      - plan-node-08
+      merge_target: null
+      importance: S
+      treatment: expand
+      required_effect: 接近两个月的休整中，立香与士郎互诉心意并确定关系；这是关系核心。
+      judgment_basis: 'fixture wiring: source order 8 的功能与因果位置'
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-07\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-07/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-a1de2773ddaa6a73
+        source_span: yaml-document-1
+        relation: introduced
+    - outline_node_id: node-d24e0ab43a24fbb7
+      source_order: 9
+      source_text: 临行前一周，立香召唤千子村正。
+      disposition: merged
+      plan_scene_id: scene-relationship-and-close
+      plan_node_ids:
+      - plan-node-09
+      merge_target: node-1817ebc06e3fa82c
+      importance: B
+      treatment: merge
+      required_effect: 临行前一周，立香召唤千子村正。
+      judgment_basis: 'fixture wiring: source order 9 的功能与因果位置'
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-07\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-07/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-d24e0ab43a24fbb7
+        source_span: yaml-document-1
+        relation: introduced
+    - outline_node_id: node-1817ebc06e3fa82c
+      source_order: 10
+      source_text: 村正看出两人关系，调侃后投入训练，众人准备出发。
+      disposition: compressed
+      plan_scene_id: scene-relationship-and-close
+      plan_node_ids:
+      - plan-node-10
+      merge_target: null
+      importance: B
+      treatment: compress
+      required_effect: 村正看出两人关系，调侃后投入训练，众人准备出发。
+      judgment_basis: 'fixture wiring: source order 10 的功能与因果位置'
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-07\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-07/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-1817ebc06e3fa82c
+        source_span: yaml-document-1
+        relation: introduced

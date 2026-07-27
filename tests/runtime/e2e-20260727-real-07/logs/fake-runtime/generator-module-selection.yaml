@@ -1,0 +1,102 @@
+metadata:
+  status: runtime
+  document_type: runtime_artifact
+  artifact_type: generator_module_selection
+  task_id: planning-f2c449f66e17c07c
+  story_id: codex-e2e-fixture
+  timeline_id: main
+  volume: 4
+  chapter: 18
+  scene: null
+generator_module_selection:
+  identity:
+    story_id: codex-e2e-fixture
+    timeline_id: main
+    task_type: chapter_generation
+    scene_types:
+    - recovery
+    - relationship
+    - high_information
+  selected:
+  - document_id: generator-action-v1.0
+    generator_id: generator-action
+    version: '1.0'
+    scope: global
+    task_type: all
+    scene_type: all
+    priority: high
+    enforcement: mandatory
+    source_path: D:\Novel\tests\runtime\e2e-20260727-real-07\fixture-library\shared\generator\active\global\generator-action-v1.0.yaml
+    reason: module-map active + selector 精确匹配
+  - document_id: generator-dialogue-v1.0
+    generator_id: generator-dialogue
+    version: '1.0'
+    scope: global
+    task_type: all
+    scene_type: all
+    priority: high
+    enforcement: mandatory
+    source_path: D:\Novel\tests\runtime\e2e-20260727-real-07\fixture-library\shared\generator\active\global\generator-dialogue-v1.0.yaml
+    reason: module-map active + selector 精确匹配
+  - document_id: generator-emotion-v1.0
+    generator_id: generator-emotion
+    version: '1.0'
+    scope: global
+    task_type: all
+    scene_type: all
+    priority: high
+    enforcement: mandatory
+    source_path: D:\Novel\tests\runtime\e2e-20260727-real-07\fixture-library\shared\generator\active\global\generator-emotion-v1.0.yaml
+    reason: module-map active + selector 精确匹配
+  - document_id: generator-exposition-v1.0
+    generator_id: generator-exposition
+    version: '1.0'
+    scope: global
+    task_type: all
+    scene_type: all
+    priority: high
+    enforcement: mandatory
+    source_path: D:\Novel\tests\runtime\e2e-20260727-real-07\fixture-library\shared\generator\active\global\generator-exposition-v1.0.yaml
+    reason: module-map active + selector 精确匹配
+  - document_id: generator-global-v1.0
+    generator_id: generator-global
+    version: '1.0'
+    scope: global
+    task_type: all
+    scene_type: all
+    priority: highest
+    enforcement: mandatory
+    source_path: D:\Novel\tests\runtime\e2e-20260727-real-07\fixture-library\shared\generator\active\global\generator-global-v1.0.yaml
+    reason: module-map active + selector 精确匹配
+  - document_id: generator-rendering-v1.0
+    generator_id: generator-rendering
+    version: '1.0'
+    scope: global
+    task_type: all
+    scene_type: all
+    priority: highest
+    enforcement: mandatory
+    source_path: D:\Novel\tests\runtime\e2e-20260727-real-07\fixture-library\shared\generator\active\global\generator-rendering-v1.0.yaml
+    reason: module-map active + selector 精确匹配
+  - document_id: generator-skeleton-v1.0
+    generator_id: generator-skeleton
+    version: '1.0'
+    scope: global
+    task_type: all
+    scene_type: all
+    priority: highest
+    enforcement: mandatory
+    source_path: D:\Novel\tests\runtime\e2e-20260727-real-07\fixture-library\shared\generator\active\global\generator-skeleton-v1.0.yaml
+    reason: module-map active + selector 精确匹配
+  excluded:
+  - document_id: generator-manifest-v1.0
+    generator_id: generator-manifest
+    version: '1.0'
+    scope: global
+    task_type: all
+    scene_type: all
+    priority: registry
+    enforcement: advisory
+    source_path: D:\Novel\tests\runtime\e2e-20260727-real-07\fixture-library\shared\generator\manifest.yaml
+    reason: 未被当前 module-map 选择
+  conflicts: []

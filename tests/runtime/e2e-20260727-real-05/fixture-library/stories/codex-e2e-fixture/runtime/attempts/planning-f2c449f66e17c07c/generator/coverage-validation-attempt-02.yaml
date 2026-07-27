@@ -1,0 +1,131 @@
+coverage_validation:
+  valid: false
+  contract_version: generator-draft-coverage-v1.0
+  stage: skeleton
+  node_count: 10
+  expected_node_count: 10
+  issues:
+  - code: GENERATOR_COVERAGE_PLAN_MISMATCH
+    path: draft_coverage.nodes[0].merge_with
+    message: merge_with differs from generation_plan
+    retryable: true
+    plan_node_ids:
+    - node-a4aff6f781f9bd3b
+    source_ids:
+    - node-a4aff6f781f9bd3b
+  - code: GENERATOR_COVERAGE_PLAN_MISMATCH
+    path: draft_coverage.nodes[1].merge_with
+    message: merge_with differs from generation_plan
+    retryable: true
+    plan_node_ids:
+    - node-8a7845f55789869f
+    source_ids:
+    - node-8a7845f55789869f
+  - code: GENERATOR_COVERAGE_PLAN_MISMATCH
+    path: draft_coverage.nodes[2].merge_with
+    message: merge_with differs from generation_plan
+    retryable: true
+    plan_node_ids:
+    - node-ef5eebca532551d7
+    source_ids:
+    - node-ef5eebca532551d7
+  - code: GENERATOR_COVERAGE_PLAN_MISMATCH
+    path: draft_coverage.nodes[3].merge_with
+    message: merge_with differs from generation_plan
+    retryable: true
+    plan_node_ids:
+    - node-a02bd36528ccf13f
+    source_ids:
+    - node-a02bd36528ccf13f
+  - code: GENERATOR_COVERAGE_PLAN_MISMATCH
+    path: draft_coverage.nodes[4].merge_with
+    message: merge_with differs from generation_plan
+    retryable: true
+    plan_node_ids:
+    - node-6581e404529e06ae
+    source_ids:
+    - node-6581e404529e06ae
+  - code: GENERATOR_COVERAGE_PLAN_MISMATCH
+    path: draft_coverage.nodes[5].merge_with
+    message: merge_with differs from generation_plan
+    retryable: true
+    plan_node_ids:
+    - node-c790135a5ce49ac7
+    source_ids:
+    - node-c790135a5ce49ac7
+  - code: GENERATOR_COVERAGE_PLAN_MISMATCH
+    path: draft_coverage.nodes[6].merge_with
+    message: merge_with differs from generation_plan
+    retryable: true
+    plan_node_ids:
+    - node-77519e04c98f9c25
+    source_ids:
+    - node-77519e04c98f9c25
+  - code: GENERATOR_COVERAGE_PLAN_MISMATCH
+    path: draft_coverage.nodes[7].merge_with
+    message: merge_with differs from generation_plan
+    retryable: true
+    plan_node_ids:
+    - node-a1de2773ddaa6a73
+    source_ids:
+    - node-a1de2773ddaa6a73
+  - code: GENERATOR_COVERAGE_PLAN_MISMATCH
+    path: draft_coverage.nodes[8].merge_with
+    message: merge_with differs from generation_plan
+    retryable: true
+    plan_node_ids:
+    - node-d24e0ab43a24fbb7
+    source_ids:
+    - node-d24e0ab43a24fbb7
+  - code: GENERATOR_COVERAGE_PLAN_MISMATCH
+    path: draft_coverage.nodes[9].merge_with
+    message: merge_with differs from generation_plan
+    retryable: true
+    plan_node_ids:
+    - node-1817ebc06e3fa82c
+    source_ids:
+    - node-1817ebc06e3fa82c
+  - code: GENERATOR_COVERAGE_PLAN_MISMATCH
+    path: draft_coverage.nodes
+    message: merged node does not share its target span
+    retryable: true
+    plan_node_ids:
+    - node-a4aff6f781f9bd3b
+    - '[''node-8a7845f55789869f'']'
+    source_ids:
+    - node-a4aff6f781f9bd3b
+  - code: GENERATOR_COVERAGE_PLAN_MISMATCH
+    path: draft_coverage.nodes
+    message: merged node does not share its target span
+    retryable: true
+    plan_node_ids:
+    - node-a02bd36528ccf13f
+    - '[''node-6581e404529e06ae'']'
+    source_ids:
+    - node-a02bd36528ccf13f
+  - code: GENERATOR_COVERAGE_PLAN_MISMATCH
+    path: draft_coverage.nodes
+    message: merged node does not share its target span
+    retryable: true
+    plan_node_ids:
+    - node-c790135a5ce49ac7
+    - '[''node-77519e04c98f9c25'']'
+    source_ids:
+    - node-c790135a5ce49ac7
+  coverage_check_mode:
+    structural: failed
+    semantic: deferred_to_generator_semantic_validation_and_audit
+skeleton_invariants:
+  valid: true
+  draft_hash_changed: false
+  generation_plan_changed: false
+  node_order_changed: false
+  importance_changed: false
+  treatment_changed: false
+  merge_mapping_changed: false
+  compression_mapping_changed: false
+  node7_information_release_changed: false
+  node8_priority_changed: false
+  forbidden_reveals_changed: false
+  non_coverage_stage_fields_changed: false
+  plan_projection_changed: false

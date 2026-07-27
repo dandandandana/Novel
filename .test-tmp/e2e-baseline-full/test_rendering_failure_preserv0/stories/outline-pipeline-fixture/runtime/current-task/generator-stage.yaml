@@ -1,0 +1,30 @@
+metadata:
+  status: runtime
+  document_type: runtime_artifact
+  artifact_type: generator_stage
+  task_id: planning-9776cfec4664d2f4
+  story_id: outline-pipeline-fixture
+  timeline_id: main
+  volume: 4
+  chapter: 18
+  scene: null
+generator_stage:
+  task_id: planning-9776cfec4664d2f4
+  status: passed
+  stage: skeleton
+  stage_order:
+  - planning_handoff_validation
+  - generator_spec_selection
+  - generator_input
+  - generator_input_validation
+  - generator_skeleton
+  - skeleton_validation
+  - stop_before_rendering
+  next_stage: generator_rendering
+  rendering_executed: false
+  audit_executed: false
+  stop_reason: STOP_BEFORE_RENDERING
+  executor:
+    backend: deterministic-generator-test
+    deterministic_test_backend: true
+    real_stage_execution: false

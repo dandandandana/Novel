@@ -1,0 +1,10 @@
+{
+  "stage": "ruler",
+  "model": "gpt-5.6-sol",
+  "reasoning_effort": "high",
+  "prompt_sha256": "7810649272cc743b6515eb561206f43784e617c157a47db1290839ddce9a98a2",
+  "system_spec_sha256": "6dad4c4caa552b2abaf99e75a1259839614f082b00e3d92a2a90a8774249cc1b",
+  "payload_sha256": "936b87d5f38ae9c4cb1c2852626771473e00061b6e3998afe35425fda88eba34",
+  "schema_sha256": "a8602693af2dd363d217d325c96393958e97c780bd8eb359673728cc9602410f",
+  "provider_schema_mode": "prompt_json_plus_pipeline_validation"
+}

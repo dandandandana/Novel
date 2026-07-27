@@ -1,0 +1,11 @@
+judgment: {}
+metadata:
+  document_type: judgment_spec
+  enforcement: mandatory
+  module_type: ruler
+  priority: global
+  status: active
+  story_id: s
+  timeline_id: main
+  title: 判断
+  version: '1.0'

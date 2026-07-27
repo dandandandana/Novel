@@ -1,0 +1,36 @@
+metadata:
+  document_id: generator-action-v1.0
+  story_id: __shared__
+  timeline_id: global
+  document_type: generator_spec
+  module_type: generator
+  generator_id: generator-action
+  title: Generator 动作与因果执行协议
+  generator_scope: global
+  task_type: all
+  scene_type: all
+  priority: high
+  enforcement: mandatory
+  version: '1.0'
+  status: active
+  supersedes: null
+  created_at: '2026-07-26'
+  updated_at: '2026-07-26'
+generator:
+  purpose: 保持空间、行动、反馈、判断和后续行动的可追踪因果。
+  required_inputs: [generation_plan.scenes, writing_context]
+  preconditions: [场景入口、人物位置和退出状态明确]
+  stage: {type: protocol}
+  applicable_when: {task_types: [all], scene_types: [all], importance_levels: [S, A, B], treatments: [expand, preserve, compress, merge]}
+  skeleton_protocol: [行动必须得到反馈, 反馈必须影响判断或下一行动, 上一场景未完成动作保持连续]
+  rendering_protocol: [关键动作可清晰强化, 普通移动继续压缩]
+  dialogue_protocol: []
+  action_protocol: [空间位置可追踪, 战斗服从能力代价与消耗, 不连续重复无功能动作]
+  emotion_protocol: [动作偏差可以承载情绪但不得重复表达]
+  exposition_protocol: []
+  budget_policy: {ordinary_movement: compressed}
+  node_coverage_policy: {action_result_required: true}
+  style_application_policy: {mechanical_sensory_pairing_forbidden: true}
+  output_contract: {applies_to: [skeleton_output, rendering_output], required_evidence: [action, feedback]}
+  prohibited_actions: [轮流释放技能, 伤势自动消失, 为反转临时增加规则]
+  completion_checks: [关键动作清楚, 结果改变后续, 连续性完整]

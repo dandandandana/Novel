@@ -1,0 +1,25 @@
+---
+metadata:
+  story_id: fixture-story
+  timeline_id: main
+  document_type: outline
+  outline_level: series
+  outline_id: main
+  title: YAML 总纲
+outline:
+  summary: YAML 多文档样本
+  forbidden_reveals:
+    - content: 不得提前公开答案
+---
+metadata:
+  story_id: fixture-story
+  timeline_id: main
+  document_type: outline
+  outline_level: volume
+  outline_id: volume-04
+  title: YAML 第四卷
+  volume: 4
+outline:
+  should_happen:
+    - content: 本卷完成阶段目标
+

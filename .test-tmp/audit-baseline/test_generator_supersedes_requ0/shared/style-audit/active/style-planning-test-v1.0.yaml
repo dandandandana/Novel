@@ -1,0 +1,17 @@
+metadata:
+  document_id: style-planning-test-v1.0
+  story_id: __shared__
+  timeline_id: global
+  document_type: style_audit
+  module_type: style
+  title: planning fixture style-planning-test-v1.0
+  status: active
+  version: '1.0'
+audit:
+  purpose: 仅供 Planning Pipeline 隔离结构测试。
+  required_actions:
+  - 保持来源追踪
+  - 不得生成正文
+  output_contract:
+    root: generation_plan
+    required_sections: []

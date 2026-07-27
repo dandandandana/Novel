@@ -1,0 +1,14 @@
+executor_status:
+  provider: codex
+  mode: real
+  available: true
+  authenticated: true
+  adapter: novel_rag.codex_executor.CodexStageExecutor
+  executable: C:\Users\dandandandana\AppData\Roaming\npm\codex.cmd
+  version: codex-cli 0.144.6
+  stages:
+    ruler: true
+    judgment: true
+    generator_skeleton: true
+    generator_rendering: true
+    audit: true

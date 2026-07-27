@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"019f9f4c-b891-77e0-952a-3ade549e7352"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"execution_contract\":{\"task_scope\":{\"story_id\":\"smoke\",\"timeline_id\":\"main\"},\"resolved_contract_id\":\"smoke-contract\",\"stack_sources\":[],\"inherited_constraint_ids\":[],\"outline_nodes\":[],\"coverage\":[],\"must_not_happen\":[],\"forbidden_reveals\":[],\"blocking_unknowns\":[],\"continuity_limits\":{\"stop_before\":\"Generator\"},\"downstream_requirements\":{\"generator_execution\":false}}}"}}
+{"type":"turn.completed","usage":{"input_tokens":12154,"cached_input_tokens":0,"output_tokens":605,"reasoning_output_tokens":516}}

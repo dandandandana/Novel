@@ -1,0 +1,40 @@
+metadata:
+  document_id: audit-structure-v1.0
+  story_id: __shared__
+  timeline_id: global
+  document_type: audit_spec
+  module_type: audit
+  audit_id: audit-structure
+  title: 场景结构与节奏审计协议
+  audit_scope: dimension
+  dimension: structure
+  task_type: all
+  scene_type: all
+  priority: highest
+  enforcement: mandatory
+  version: '1.0'
+  status: active
+  supersedes: null
+  created_at: '2026-07-26'
+  updated_at: '2026-07-26'
+audit:
+  purpose: 检查场景目标、因果链、转折、段落功能、节奏与章节收束是否有效。
+  required_inputs: [generation_plan, skeleton_draft, rendered_draft, draft_coverage]
+  applicable_when: {task_types: [all], scene_types: [all], dimensions: [structure]}
+  dimensions: [structure]
+  checks:
+  - {check_id: scene-causality, check_mode: semantic, default_severity: major, description: 场景由行动与结果推进而非素材堆叠}
+  - {check_id: turn-and-escalation, check_mode: semantic, default_severity: moderate, description: 转折和升级改变人物判断或行动}
+  - {check_id: pacing-distribution, check_mode: hybrid, default_severity: moderate, description: 篇幅分配与节点权重相符}
+  - {check_id: ending-function, check_mode: semantic, default_severity: moderate, description: 收束完成本章功能并保留有效后续张力}
+  evidence_policy: {required_fields: [draft_spans, plan_node_ids], source_trace_required: true}
+  severity_policy: {allowed: [critical, major, moderate, minor, cosmetic], default: moderate}
+  threshold_policy: {critical_allowed: 0, major_allowed: 0}
+  auto_fix_policy: {critical: false, major: false, moderate: plan_only, minor: local_plan_only, cosmetic: local_plan_only}
+  fallback_policy: {allowed: [judgment, generator_skeleton, generator_rendering, local_revision, none], default: generator_skeleton}
+  rerun_conditions: {weight_failure: judgment, causal_or_scene_failure: generator_skeleton, paragraph_pacing_failure: generator_rendering}
+  preserve_mandatory_checks: true
+  prohibited_fixes: [先做文风润色再修因果, 删除必要节点换取流畅, 擅自改变章节终点]
+  report_contract: {dimension: structure, evidence_required: true}
+  revision_contract: {major_fallback: generator_skeleton, preserve: [节点顺序, 章节起点, 章节终点]}
+  completion_criteria: [结构问题定位到具体节点或草稿范围, 结构修订先于文风和句词]

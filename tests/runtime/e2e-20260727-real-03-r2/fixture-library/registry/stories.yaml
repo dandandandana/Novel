@@ -1,0 +1,9 @@
+stories:
+- story_id: codex-e2e-fixture
+  title: Codex E2E Fixture
+  status: test
+  primary_timeline: main
+  current_volume: 4
+  current_chapter: 18
+  language: zh-CN
+  storage_path: stories/codex-e2e-fixture

@@ -1,0 +1,4 @@
+executor_status:
+  provider: codex
+  mode: real
+  requested: false

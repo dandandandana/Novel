@@ -1,0 +1,91 @@
+2026-07-27T04:26:30.478901Z ERROR codex_models_manager::cache: failed to load models cache: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-27T04:26:35.481756Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-27T04:26:35.481755Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-27T04:26:35.650009Z  WARN codex_core_skills::loader: ignoring interface.icon_small: icon path with '..' must resolve under plugin assets/
+2026-07-27T04:26:35.650051Z  WARN codex_core_skills::loader: ignoring interface.icon_large: icon path with '..' must resolve under plugin assets/
+2026-07-27T04:26:35.652344Z  WARN codex_core_plugins::manifest: ignoring interface.defaultPrompt: maximum of 3 prompts is supported path=file:///C:/Users/dandandandana/.codex/plugins/cache/openai-primary-runtime/template-creator/26.723.12215/.codex-plugin/plugin.json
+2026-07-27T04:26:35.656210Z  WARN codex_core_plugins::manifest: ignoring interface.defaultPrompt: maximum of 3 prompts is supported path=file:///C:/Users/dandandandana/.codex/plugins/cache/openai-primary-runtime/template-creator/26.723.12215/.codex-plugin/plugin.json
+2026-07-27T04:26:35.684712Z  WARN codex_core::shell_snapshot: Failed to create shell snapshot for powershell: Shell snapshot not supported yet for PowerShell
+2026-07-27T04:27:34.630564Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 2.8 seconds
+Output:
+python : 无法将“python”项识别为 cmdlet、函数、脚本文件或可运行程序的名称。请检查名称的拼写，如果包括路径，请确保路径正确，然后再试一次。
+所在位置 行:33 字符: 6
++ '@ | python -
++      ~~~~~~
+    + CategoryInfo          : ObjectNotFound: (python:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+2026-07-27T04:27:34.638676Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-27T04:28:03.326348Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.5 seconds
+Output:
+所在位置 行:7 字符: 3
++ @'接近两个月的休整没有切断外部压力。第二特异点的资料、训练和物资准备持续推进，立香与士郎也在这些日常配合中逐渐察觉，彼
+此的关心已经不能再 ...
++   ~
+here-string 标题后面和行尾之前不允许包含任何字符。
+所在位置 行:11 字符: 18
++ ... 担心你能不能完成任务。”立香说到一半停住，确认士郎还在听，才继续，“我会在意你是不是勉强自己，也会想在任务之外和你待
+在一起。不是因为你能帮 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+表达式或语句中包含意外的标记“立香说到一半停住，确认士郎还在听，才继续，“我会在意你是不是勉强自己，也会想在任务之外和你
+待在一起。不是因为你能帮我，也不是要你替我承担什么。””。
+所在位置 行:15 字符: 9
++ “是在提醒你。”士郎承接了她的问题，“因为我不想用一句喜欢，就让你以为那些问题已经解决了。”他停了一下，随后把答案说清楚：“
+但我也不想让你 ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+表达式或语句中包含意外的标记“士郎承接了她的问题，“因为我不想用一句喜欢，就让你以为那些问题已经解决了。”他停了一下，随后
+把答案说清楚：“但我也不想让你退开。我喜欢你，想继续和你在一起。””。
+所在位置 行:19 字符: 6
++ “愿意。”立香说，“我的责任不会消失，你要做的事也不会因为我被替换。但这不妨碍我们承认现在的选择。”士郎点头，明确接受了同样
+的边界。
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+表达式或语句中包含意外的标记“立香说，“我的责任不会消失，你要做的事也不会因为我被替换。但这不妨碍我们承认现在的选择。”士郎
+点头，明确接受了同样的边界。”。
+所在位置 行:28 字符: 106
++ ... [Text.Encoding]::UTF8.GetBytes($content)))).Replace('-','').ToLower()
++                                                           ~~~~~~~~~~~~~~~
+字符串缺少终止符: '。
+所在位置 行:23 字符: 2
++ '临行前一周，立香在召唤区域启动召唤程序。过程按既定步骤完成，反馈稳定后，千子村正在召唤阵中现身，在场成员据此确认召唤
+成功。立香说明第二特 ...
++  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+表达式或语句中包含意外的标记“临行前一周，立香在召唤区域启动召唤程序。过程按既定步骤完成，反馈稳定后，千子村正在召唤阵中
+现身，在场成员据此确认召唤成功。立香说明第二特异点的准备已经进入最后阶段，询问他能否立即参加协作训练。村正没有展开自身背
+景，只看过现有安排，答应先从配合开始。新成员被列入训练计划，休整期的准备因此取得了实际进展。',
+'训练开始前，村正从立香与士郎自然的配合中看出端倪，简短调侃他们已经不用再装作普通同伴。两人一时停顿，他没有继续追问，转
+身投入训练。器材与人员随后完成整备，众人进入前往第二特异点的出发状态。'
+)
+$content = $segments -join "`n`n"
+$sha = [System.Security.Cryptography.SHA256]::Create()
+$hash = ([BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($content)))).Replace('-','').ToLower(
+)
+$offset=0; $spans=@(); foreach($s in $segments){$spans += [pscustomobject]@{start=$offset;end=$offset+$s.Length;length=
+$s.Length};$offset += $s.Length+2}
+[pscustomobject]@{length=$content.Length;hash=$hash;spans=$spans}|ConvertTo-Json -Depth 5 -Compress”。
+所在位置 行:30 字符: 101
++ ... ent.Length;hash=$hash;spans=$spans}|ConvertTo-Json -Depth 5 -Compress
++                                                                           ~
+子表达式中缺少右“)”。
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : UnexpectedCharactersAfterHereStringHeader
+ 
+
+2026-07-27T04:28:03.333487Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-27T04:28:40.558902Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-27T04:28:49.230502Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.8 seconds
+Output:
+程序“rg.exe”无法运行: Access is denied所在位置 行:2 字符: 1
++ rg -n "complete|treatment.*preserve|_parse_stage_output|validate_draf ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~。
+所在位置 行:2 字符: 1
++ rg -n "complete|treatment.*preserve|_parse_stage_output|validate_draf ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 
+
+2026-07-27T04:28:49.237543Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5

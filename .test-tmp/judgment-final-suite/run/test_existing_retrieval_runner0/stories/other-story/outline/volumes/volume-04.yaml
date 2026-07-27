@@ -1,0 +1,56 @@
+metadata:
+  outline_level: volume
+  volume: 4
+  title: 第四卷卷纲
+  story_id: other-story
+  timeline_id: main
+  document_type: outline
+  version: '1.0'
+  status: active
+  outline_id: volume-04
+  source_file: tests/fixtures/outline/multi-level.md
+  source_span: lines-11-20
+  created_at: '2026-07-27'
+  updated_at: '2026-07-27'
+  supersedes: null
+  document_key: other-story|main|volume|4|||volume-04
+  document_id: outline-volume-4626bc2b3106-v1.0
+  source_hash: c7ebea1685ded0349541c38fa7608d1a4b7a12b64716e969a8dbc68b6c8aca26
+outline:
+  summary: ''
+  opening_state: ''
+  required_result: ''
+  ending_state: ''
+  goals: []
+  must_happen: []
+  must_preserve: []
+  should_happen: []
+  may_happen: []
+  must_not_happen: []
+  required_events: []
+  required_order: []
+  required_dialogue: []
+  required_images: []
+  required_reveals: []
+  forbidden_reveals: []
+  character_changes: []
+  relationship_changes: []
+  future_hooks: []
+  nodes:
+  - order: 1
+    title: ''
+    content: 队伍完成阶段战斗。
+    constraint_kind: ordinary
+    required_result: ''
+    tags: []
+    source_span: null
+    node_id: node-d199cdaf413baa14
+  - order: 2
+    title: ''
+    content: 众人返回迦勒底。
+    constraint_kind: ordinary
+    required_result: ''
+    tags: []
+    source_span: null
+    node_id: node-24451c91ac448f70
+  overrides: []

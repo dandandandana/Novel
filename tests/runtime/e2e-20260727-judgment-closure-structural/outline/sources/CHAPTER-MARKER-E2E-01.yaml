@@ -1,0 +1,42 @@
+metadata:
+  title: 第十八章：战后修正期
+outline:
+  summary: 迦勒底完成战后汇报、研究与下一阶段接续；休整期间推进立香和士郎的关系，并召唤千子村正。
+  opening_state: ''
+  goals: []
+  must_happen:
+  - 十个节点全部有明确 disposition。
+  - 节点 8 获得核心展开。
+  - 节点 7 控制信息释放。
+  - 至少一组低价值过渡被合并或压缩。
+  must_preserve: []
+  should_happen: []
+  may_happen: []
+  must_not_happen:
+  - 不得平均扩写十个节点。
+  - 不得把节点 8 写成一句状态总结。
+  - 不得完整解释故尊复现终局计划。
+  - 不得新增重大反转、死亡、背叛或阵营变化。
+  required_events: []
+  required_order: []
+  required_dialogue: []
+  required_images: []
+  required_reveals: []
+  forbidden_reveals: []
+  character_changes: []
+  relationship_changes: []
+  required_result: ''
+  ending_state: ''
+  future_hooks: []
+  nodes:
+  - 立香等人返回迦勒底并报告情况。
+  - 奥尔加玛丽总结第一次与神琦灰交手，判断其深不可测。
+  - 奥尔加玛丽、爱尔奎特与雅典娜研究未来文明遗物，发现悖论引擎。
+  - 迦勒底收到署名卡莲·奥尔黛西雅的来信。
+  - 原版神琦灰向立香下战书，要求她前往第二特异点。
+  - 士郎追问两名 Alterego 为何无法直接灵子转移。
+  - 神琦灰解释技术封锁与故尊复现存在原因；信息释放必须受控。
+  - 接近两个月的休整中，立香与士郎互诉心意并确定关系；这是关系核心。
+  - 临行前一周，立香召唤千子村正。
+  - 村正看出两人关系，调侃后投入训练，众人准备出发。
+  overrides: []

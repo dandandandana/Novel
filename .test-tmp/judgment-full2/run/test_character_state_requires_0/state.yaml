@@ -1,0 +1,9 @@
+character_state: {}
+metadata:
+  character_id: hero
+  document_type: character_state
+  status: active
+  story_id: s
+  timeline_id: main
+  title: 状态
+  version: '1.0'

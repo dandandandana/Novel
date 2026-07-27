@@ -1,0 +1,1057 @@
+metadata:
+  status: runtime
+  document_type: runtime_artifact
+  artifact_type: judgment_input
+  task_id: planning-9776cfec4664d2f4
+  story_id: outline-pipeline-fixture
+  timeline_id: main
+  volume: 4
+  chapter: 18
+  scene: null
+judgment_input:
+  execution_contract:
+    identity:
+      story_id: outline-pipeline-fixture
+      timeline_id: main
+      arc: ''
+      volume: 4
+      chapter: 18
+      scene: null
+    task:
+      task_type: chapter_generation
+      scene_types:
+      - dialogue
+      - information
+      - relationship
+      start_point: ''
+      end_point: ''
+      target_length: 4000
+      output_mode: planning
+      user_request: generator fixture
+    outline_binding:
+      resolved_contract_id: resolved-outline-d56412e36b58f5c8
+      stack_sources:
+      - outline_level: series
+        document_key: outline-pipeline-fixture|main|series||||main
+        document_id: outline-series-eeeadcb40d7a-v1.0
+        path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\series\main.yaml
+        version: '1.0'
+      - outline_level: volume
+        document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+        document_id: outline-volume-e0ab32dd1165-v1.0
+        path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+        version: '1.0'
+      - outline_level: chapter
+        document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+        document_id: outline-chapter-0c9b429958be-v1.0
+        path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+        version: '1.0'
+      inherited_constraint_ids:
+      - series-fixture-human-choice
+      - volume-fixture-rest-and-next-expedition
+      - series-fixture-no-early-expedition
+      - series-fixture-forbidden-identity
+      chapter_node_ids:
+      - node-d6b693dc2d1fb9b8
+      - node-a0afd11cf561ee82
+      - node-812ed9dc14a0f5c1
+      - node-83a83b135f6b8ff2
+      - node-39ecdeec302482c7
+      - node-be3b75eb4d74c77f
+      - node-b742f086891d178a
+      - node-d868fb89a1779853
+      - node-f19f741161dbb98e
+      - node-f40721d0bf13492e
+      chapter_nodes:
+      - node_id: node-d6b693dc2d1fb9b8
+        order: 1
+        title: ''
+        content: 立香等人被传送回迦勒底，报告了情况。
+        constraint_kind: ordinary
+        required_result: ''
+        tags: []
+        scope: chapter
+        source_trace:
+        - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          outline_level: chapter
+          path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          version: '1.0'
+          field: nodes
+          node_id: node-d6b693dc2d1fb9b8
+          source_span: full-file
+          relation: introduced
+      - node_id: node-a0afd11cf561ee82
+        order: 2
+        title: ''
+        content: 奥尔加玛丽总结为第一次和神琦灰交手，称她深不可测。
+        constraint_kind: ordinary
+        required_result: ''
+        tags: []
+        scope: chapter
+        source_trace:
+        - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          outline_level: chapter
+          path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          version: '1.0'
+          field: nodes
+          node_id: node-a0afd11cf561ee82
+          source_span: full-file
+          relation: introduced
+      - node_id: node-812ed9dc14a0f5c1
+        order: 3
+        title: ''
+        content: 休整期慢慢休整，奥尔加玛丽和爱尔奎特，雅典娜等人研究未来文明的东西，发现了能够操纵时空的悖论引擎，利用资源着手研究。
+        constraint_kind: ordinary
+        required_result: ''
+        tags: []
+        scope: chapter
+        source_trace:
+        - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          outline_level: chapter
+          path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          version: '1.0'
+          field: nodes
+          node_id: node-812ed9dc14a0f5c1
+          source_span: full-file
+          relation: introduced
+      - node_id: node-83a83b135f6b8ff2
+        order: 4
+        title: ''
+        content: 奥尔加玛丽表示收到了一封署名卡莲·奥尔黛西雅的人的信，士郎很惊讶，他觉得卡莲可能在享受废土生活呢。卡莲表示自己的好哥哥把自己忘了，她此时估计已经在某个特异点了。
+        constraint_kind: ordinary
+        required_result: ''
+        tags: []
+        scope: chapter
+        source_trace:
+        - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          outline_level: chapter
+          path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          version: '1.0'
+          field: nodes
+          node_id: node-83a83b135f6b8ff2
+          source_span: full-file
+          relation: introduced
+      - node_id: node-39ecdeec302482c7
+        order: 5
+        title: ''
+        content: 原版神琦灰正面给立香下战书，表示自己的御主纳鲁巴列克才是合格的御主（纳鲁巴列克在录像那里表示很无语），第二特异点需要她过来。
+        constraint_kind: ordinary
+        required_result: ''
+        tags: []
+        scope: chapter
+        source_trace:
+        - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          outline_level: chapter
+          path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          version: '1.0'
+          field: nodes
+          node_id: node-39ecdeec302482c7
+          source_span: full-file
+          relation: introduced
+      - node_id: node-be3b75eb4d74c77f
+        order: 6
+        title: ''
+        content: 士郎很疑惑为什么Alterego言峰士郎和Alterego阿尔托莉雅不能直接进行灵子转移。
+        constraint_kind: ordinary
+        required_result: ''
+        tags: []
+        scope: chapter
+        source_trace:
+        - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          outline_level: chapter
+          path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          version: '1.0'
+          field: nodes
+          node_id: node-be3b75eb4d74c77f
+          source_span: full-file
+          relation: introduced
+      - node_id: node-b742f086891d178a
+        order: 7
+        title: ''
+        content: 神琦灰解释自己把这项技术给故尊复现锁死了，同时解释故尊复现为什么会存在：自己因为热爱人类，导致自己自杀，根源过度思念自己产生了故尊复现。
+        constraint_kind: ordinary
+        required_result: ''
+        tags: []
+        scope: chapter
+        source_trace:
+        - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          outline_level: chapter
+          path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          version: '1.0'
+          field: nodes
+          node_id: node-b742f086891d178a
+          source_span: full-file
+          relation: introduced
+      - node_id: node-d868fb89a1779853
+        order: 8
+        title: ''
+        content: 并不算刻不容缓，立香和大家选择了休整接近两个月的时间，期间立香和士郎互诉心意：立香表示自己目前想要做的事情是不辜负大家的努力，如果可以就拯救世界，士郎表示自己一直在寻找答案，为什么自己要这样活着。立香说士郎你自己知道你本身就在寻找答案的过程中活了下来不是吗，既然如此就对自己好一点，同时表示自己也是经常有些小错误会犯错的类型，士郎认可立香对自己的总结，在气氛合适的情况下二人确定关系。
+        constraint_kind: ordinary
+        required_result: ''
+        tags: []
+        scope: chapter
+        source_trace:
+        - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          outline_level: chapter
+          path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          version: '1.0'
+          field: nodes
+          node_id: node-d868fb89a1779853
+          source_span: full-file
+          relation: introduced
+      - node_id: node-f19f741161dbb98e
+        order: 9
+        title: ''
+        content: 立香在修正完临行前一周进行英灵召唤，召唤了第一特异点的千子村正（女）作为助力。
+        constraint_kind: ordinary
+        required_result: ''
+        tags: []
+        scope: chapter
+        source_trace:
+        - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          outline_level: chapter
+          path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          version: '1.0'
+          field: nodes
+          node_id: node-f19f741161dbb98e
+          source_span: full-file
+          relation: introduced
+      - node_id: node-f40721d0bf13492e
+        order: 10
+        title: ''
+        content: 千子村正一眼就看出来立香和士郎确定关系了，调侃了几句训练去了，准备进发下一个特异点。
+        constraint_kind: ordinary
+        required_result: ''
+        tags: []
+        scope: chapter
+        source_trace:
+        - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          outline_level: chapter
+          path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          version: '1.0'
+          field: nodes
+          node_id: node-f40721d0bf13492e
+          source_span: full-file
+          relation: introduced
+      coverage:
+      - outline_node_id: node-d6b693dc2d1fb9b8
+        ruler_disposition: required
+        source_trace:
+        - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          outline_level: chapter
+          path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          version: '1.0'
+          field: nodes
+          node_id: node-d6b693dc2d1fb9b8
+          source_span: full-file
+          relation: introduced
+      - outline_node_id: node-a0afd11cf561ee82
+        ruler_disposition: required
+        source_trace:
+        - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          outline_level: chapter
+          path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          version: '1.0'
+          field: nodes
+          node_id: node-a0afd11cf561ee82
+          source_span: full-file
+          relation: introduced
+      - outline_node_id: node-812ed9dc14a0f5c1
+        ruler_disposition: required
+        source_trace:
+        - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          outline_level: chapter
+          path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          version: '1.0'
+          field: nodes
+          node_id: node-812ed9dc14a0f5c1
+          source_span: full-file
+          relation: introduced
+      - outline_node_id: node-83a83b135f6b8ff2
+        ruler_disposition: required
+        source_trace:
+        - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          outline_level: chapter
+          path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          version: '1.0'
+          field: nodes
+          node_id: node-83a83b135f6b8ff2
+          source_span: full-file
+          relation: introduced
+      - outline_node_id: node-39ecdeec302482c7
+        ruler_disposition: required
+        source_trace:
+        - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          outline_level: chapter
+          path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          version: '1.0'
+          field: nodes
+          node_id: node-39ecdeec302482c7
+          source_span: full-file
+          relation: introduced
+      - outline_node_id: node-be3b75eb4d74c77f
+        ruler_disposition: required
+        source_trace:
+        - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          outline_level: chapter
+          path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          version: '1.0'
+          field: nodes
+          node_id: node-be3b75eb4d74c77f
+          source_span: full-file
+          relation: introduced
+      - outline_node_id: node-b742f086891d178a
+        ruler_disposition: required
+        source_trace:
+        - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          outline_level: chapter
+          path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          version: '1.0'
+          field: nodes
+          node_id: node-b742f086891d178a
+          source_span: full-file
+          relation: introduced
+      - outline_node_id: node-d868fb89a1779853
+        ruler_disposition: required
+        source_trace:
+        - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          outline_level: chapter
+          path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          version: '1.0'
+          field: nodes
+          node_id: node-d868fb89a1779853
+          source_span: full-file
+          relation: introduced
+      - outline_node_id: node-f19f741161dbb98e
+        ruler_disposition: required
+        source_trace:
+        - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          outline_level: chapter
+          path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          version: '1.0'
+          field: nodes
+          node_id: node-f19f741161dbb98e
+          source_span: full-file
+          relation: introduced
+      - outline_node_id: node-f40721d0bf13492e
+        ruler_disposition: required
+        source_trace:
+        - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          outline_level: chapter
+          path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          version: '1.0'
+          field: nodes
+          node_id: node-f40721d0bf13492e
+          source_span: full-file
+          relation: introduced
+      hard_override_ids: []
+    source_resolution:
+      accepted_sources: []
+      excluded_sources: []
+    continuity_limits:
+      current_state_only: true
+    downstream_requirements:
+      stop_before_generator: true
+    must_happen: []
+    must_preserve: []
+    must_not_happen:
+    - constraint_id: series-fixture-no-early-expedition
+      kind: must_not_happen
+      content: 本章不得直接进入第二特异点
+      scope: series
+      strength: hard
+      source_trace:
+      - document_key: outline-pipeline-fixture|main|series||||main
+        outline_level: series
+        path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\series\main.yaml
+        version: '1.0'
+        field: must_not_happen
+        node_id: series-fixture-no-early-expedition
+        source_span: full-file
+        relation: introduced
+    forbidden_reveals:
+    - constraint_id: series-fixture-forbidden-identity
+      kind: forbidden_reveals
+      content: 不得在开场汇报提前揭示故尊复现来源
+      scope: series
+      strength: hard
+      source_trace:
+      - document_key: outline-pipeline-fixture|main|series||||main
+        outline_level: series
+        path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\series\main.yaml
+        version: '1.0'
+        field: forbidden_reveals
+        node_id: series-fixture-forbidden-identity
+        source_span: full-file
+        relation: introduced
+    canon_limits: []
+    character_limits: []
+    active_generation_rules: []
+    active_style_rules: []
+    allowed_inventions: []
+    unresolved_but_nonblocking: []
+    blocking_unknowns: []
+    exception_permissions: []
+    authority_notes: []
+  writing_context:
+    identity:
+      story_id: outline-pipeline-fixture
+      timeline_id: main
+      arc: ''
+      volume: 4
+      chapter: 18
+      scene: null
+    task:
+      task_type: chapter_generation
+      scene_types:
+      - dialogue
+      - information
+      - relationship
+      start_point: ''
+      end_point: ''
+      target_length: 4000
+      output_mode: planning
+      user_request: generator fixture
+    immediate_previous_scene: null
+    current_location: null
+    current_time: null
+    pov: null
+    participants: []
+    character_states: []
+    relevant_relationships: []
+    active_conflicts: []
+    unresolved_foreshadowing: []
+    required_outline:
+      must_happen: []
+      must_preserve: []
+      must_not_happen:
+      - constraint_id: series-fixture-no-early-expedition
+        kind: must_not_happen
+        content: 本章不得直接进入第二特异点
+        scope: series
+        strength: hard
+        source_trace:
+        - document_key: outline-pipeline-fixture|main|series||||main
+          outline_level: series
+          path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\series\main.yaml
+          version: '1.0'
+          field: must_not_happen
+          node_id: series-fixture-no-early-expedition
+          source_span: full-file
+          relation: introduced
+      forbidden_reveals:
+      - constraint_id: series-fixture-forbidden-identity
+        kind: forbidden_reveals
+        content: 不得在开场汇报提前揭示故尊复现来源
+        scope: series
+        strength: hard
+        source_trace:
+        - document_key: outline-pipeline-fixture|main|series||||main
+          outline_level: series
+          path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\series\main.yaml
+          version: '1.0'
+          field: forbidden_reveals
+          node_id: series-fixture-forbidden-identity
+          source_span: full-file
+          relation: introduced
+      outline_binding:
+        resolved_contract_id: resolved-outline-d56412e36b58f5c8
+        stack_sources:
+        - outline_level: series
+          document_key: outline-pipeline-fixture|main|series||||main
+          document_id: outline-series-eeeadcb40d7a-v1.0
+          path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\series\main.yaml
+          version: '1.0'
+        - outline_level: volume
+          document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+          document_id: outline-volume-e0ab32dd1165-v1.0
+          path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+          version: '1.0'
+        - outline_level: chapter
+          document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          document_id: outline-chapter-0c9b429958be-v1.0
+          path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          version: '1.0'
+        inherited_constraint_ids:
+        - series-fixture-human-choice
+        - volume-fixture-rest-and-next-expedition
+        - series-fixture-no-early-expedition
+        - series-fixture-forbidden-identity
+        chapter_node_ids:
+        - node-d6b693dc2d1fb9b8
+        - node-a0afd11cf561ee82
+        - node-812ed9dc14a0f5c1
+        - node-83a83b135f6b8ff2
+        - node-39ecdeec302482c7
+        - node-be3b75eb4d74c77f
+        - node-b742f086891d178a
+        - node-d868fb89a1779853
+        - node-f19f741161dbb98e
+        - node-f40721d0bf13492e
+        chapter_nodes:
+        - node_id: node-d6b693dc2d1fb9b8
+          order: 1
+          title: ''
+          content: 立香等人被传送回迦勒底，报告了情况。
+          constraint_kind: ordinary
+          required_result: ''
+          tags: []
+          scope: chapter
+          source_trace:
+          - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+            outline_level: chapter
+            path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+            version: '1.0'
+            field: nodes
+            node_id: node-d6b693dc2d1fb9b8
+            source_span: full-file
+            relation: introduced
+        - node_id: node-a0afd11cf561ee82
+          order: 2
+          title: ''
+          content: 奥尔加玛丽总结为第一次和神琦灰交手，称她深不可测。
+          constraint_kind: ordinary
+          required_result: ''
+          tags: []
+          scope: chapter
+          source_trace:
+          - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+            outline_level: chapter
+            path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+            version: '1.0'
+            field: nodes
+            node_id: node-a0afd11cf561ee82
+            source_span: full-file
+            relation: introduced
+        - node_id: node-812ed9dc14a0f5c1
+          order: 3
+          title: ''
+          content: 休整期慢慢休整，奥尔加玛丽和爱尔奎特，雅典娜等人研究未来文明的东西，发现了能够操纵时空的悖论引擎，利用资源着手研究。
+          constraint_kind: ordinary
+          required_result: ''
+          tags: []
+          scope: chapter
+          source_trace:
+          - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+            outline_level: chapter
+            path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+            version: '1.0'
+            field: nodes
+            node_id: node-812ed9dc14a0f5c1
+            source_span: full-file
+            relation: introduced
+        - node_id: node-83a83b135f6b8ff2
+          order: 4
+          title: ''
+          content: 奥尔加玛丽表示收到了一封署名卡莲·奥尔黛西雅的人的信，士郎很惊讶，他觉得卡莲可能在享受废土生活呢。卡莲表示自己的好哥哥把自己忘了，她此时估计已经在某个特异点了。
+          constraint_kind: ordinary
+          required_result: ''
+          tags: []
+          scope: chapter
+          source_trace:
+          - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+            outline_level: chapter
+            path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+            version: '1.0'
+            field: nodes
+            node_id: node-83a83b135f6b8ff2
+            source_span: full-file
+            relation: introduced
+        - node_id: node-39ecdeec302482c7
+          order: 5
+          title: ''
+          content: 原版神琦灰正面给立香下战书，表示自己的御主纳鲁巴列克才是合格的御主（纳鲁巴列克在录像那里表示很无语），第二特异点需要她过来。
+          constraint_kind: ordinary
+          required_result: ''
+          tags: []
+          scope: chapter
+          source_trace:
+          - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+            outline_level: chapter
+            path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+            version: '1.0'
+            field: nodes
+            node_id: node-39ecdeec302482c7
+            source_span: full-file
+            relation: introduced
+        - node_id: node-be3b75eb4d74c77f
+          order: 6
+          title: ''
+          content: 士郎很疑惑为什么Alterego言峰士郎和Alterego阿尔托莉雅不能直接进行灵子转移。
+          constraint_kind: ordinary
+          required_result: ''
+          tags: []
+          scope: chapter
+          source_trace:
+          - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+            outline_level: chapter
+            path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+            version: '1.0'
+            field: nodes
+            node_id: node-be3b75eb4d74c77f
+            source_span: full-file
+            relation: introduced
+        - node_id: node-b742f086891d178a
+          order: 7
+          title: ''
+          content: 神琦灰解释自己把这项技术给故尊复现锁死了，同时解释故尊复现为什么会存在：自己因为热爱人类，导致自己自杀，根源过度思念自己产生了故尊复现。
+          constraint_kind: ordinary
+          required_result: ''
+          tags: []
+          scope: chapter
+          source_trace:
+          - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+            outline_level: chapter
+            path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+            version: '1.0'
+            field: nodes
+            node_id: node-b742f086891d178a
+            source_span: full-file
+            relation: introduced
+        - node_id: node-d868fb89a1779853
+          order: 8
+          title: ''
+          content: 并不算刻不容缓，立香和大家选择了休整接近两个月的时间，期间立香和士郎互诉心意：立香表示自己目前想要做的事情是不辜负大家的努力，如果可以就拯救世界，士郎表示自己一直在寻找答案，为什么自己要这样活着。立香说士郎你自己知道你本身就在寻找答案的过程中活了下来不是吗，既然如此就对自己好一点，同时表示自己也是经常有些小错误会犯错的类型，士郎认可立香对自己的总结，在气氛合适的情况下二人确定关系。
+          constraint_kind: ordinary
+          required_result: ''
+          tags: []
+          scope: chapter
+          source_trace:
+          - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+            outline_level: chapter
+            path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+            version: '1.0'
+            field: nodes
+            node_id: node-d868fb89a1779853
+            source_span: full-file
+            relation: introduced
+        - node_id: node-f19f741161dbb98e
+          order: 9
+          title: ''
+          content: 立香在修正完临行前一周进行英灵召唤，召唤了第一特异点的千子村正（女）作为助力。
+          constraint_kind: ordinary
+          required_result: ''
+          tags: []
+          scope: chapter
+          source_trace:
+          - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+            outline_level: chapter
+            path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+            version: '1.0'
+            field: nodes
+            node_id: node-f19f741161dbb98e
+            source_span: full-file
+            relation: introduced
+        - node_id: node-f40721d0bf13492e
+          order: 10
+          title: ''
+          content: 千子村正一眼就看出来立香和士郎确定关系了，调侃了几句训练去了，准备进发下一个特异点。
+          constraint_kind: ordinary
+          required_result: ''
+          tags: []
+          scope: chapter
+          source_trace:
+          - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+            outline_level: chapter
+            path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+            version: '1.0'
+            field: nodes
+            node_id: node-f40721d0bf13492e
+            source_span: full-file
+            relation: introduced
+        coverage:
+        - outline_node_id: node-d6b693dc2d1fb9b8
+          ruler_disposition: required
+          source_trace:
+          - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+            outline_level: chapter
+            path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+            version: '1.0'
+            field: nodes
+            node_id: node-d6b693dc2d1fb9b8
+            source_span: full-file
+            relation: introduced
+        - outline_node_id: node-a0afd11cf561ee82
+          ruler_disposition: required
+          source_trace:
+          - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+            outline_level: chapter
+            path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+            version: '1.0'
+            field: nodes
+            node_id: node-a0afd11cf561ee82
+            source_span: full-file
+            relation: introduced
+        - outline_node_id: node-812ed9dc14a0f5c1
+          ruler_disposition: required
+          source_trace:
+          - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+            outline_level: chapter
+            path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+            version: '1.0'
+            field: nodes
+            node_id: node-812ed9dc14a0f5c1
+            source_span: full-file
+            relation: introduced
+        - outline_node_id: node-83a83b135f6b8ff2
+          ruler_disposition: required
+          source_trace:
+          - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+            outline_level: chapter
+            path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+            version: '1.0'
+            field: nodes
+            node_id: node-83a83b135f6b8ff2
+            source_span: full-file
+            relation: introduced
+        - outline_node_id: node-39ecdeec302482c7
+          ruler_disposition: required
+          source_trace:
+          - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+            outline_level: chapter
+            path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+            version: '1.0'
+            field: nodes
+            node_id: node-39ecdeec302482c7
+            source_span: full-file
+            relation: introduced
+        - outline_node_id: node-be3b75eb4d74c77f
+          ruler_disposition: required
+          source_trace:
+          - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+            outline_level: chapter
+            path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+            version: '1.0'
+            field: nodes
+            node_id: node-be3b75eb4d74c77f
+            source_span: full-file
+            relation: introduced
+        - outline_node_id: node-b742f086891d178a
+          ruler_disposition: required
+          source_trace:
+          - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+            outline_level: chapter
+            path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+            version: '1.0'
+            field: nodes
+            node_id: node-b742f086891d178a
+            source_span: full-file
+            relation: introduced
+        - outline_node_id: node-d868fb89a1779853
+          ruler_disposition: required
+          source_trace:
+          - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+            outline_level: chapter
+            path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+            version: '1.0'
+            field: nodes
+            node_id: node-d868fb89a1779853
+            source_span: full-file
+            relation: introduced
+        - outline_node_id: node-f19f741161dbb98e
+          ruler_disposition: required
+          source_trace:
+          - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+            outline_level: chapter
+            path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+            version: '1.0'
+            field: nodes
+            node_id: node-f19f741161dbb98e
+            source_span: full-file
+            relation: introduced
+        - outline_node_id: node-f40721d0bf13492e
+          ruler_disposition: required
+          source_trace:
+          - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+            outline_level: chapter
+            path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+            version: '1.0'
+            field: nodes
+            node_id: node-f40721d0bf13492e
+            source_span: full-file
+            relation: introduced
+        hard_override_ids: []
+      downstream_requirements:
+        stop_before_generator: true
+    relevant_canon: []
+    recurring_details: []
+    dialogue_patterns: []
+    style_parameters: []
+    source_index: []
+  outline_contract_summary:
+    contract_id: resolved-outline-d56412e36b58f5c8
+    identity:
+      story_id: outline-pipeline-fixture
+      timeline_id: main
+      volume: 4
+      chapter: 18
+      scene: null
+      arc: ''
+    stack:
+    - outline_level: series
+      document_key: outline-pipeline-fixture|main|series||||main
+      document_id: outline-series-eeeadcb40d7a-v1.0
+      path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\series\main.yaml
+      version: '1.0'
+    - outline_level: volume
+      document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+      document_id: outline-volume-e0ab32dd1165-v1.0
+      path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+      version: '1.0'
+    - outline_level: chapter
+      document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+      document_id: outline-chapter-0c9b429958be-v1.0
+      path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+      version: '1.0'
+    constraints:
+    - constraint_id: series-fixture-human-choice
+      kind: should_happen
+      content: 立香的长期成长方向必须保留‘为身边的人前进且不辜负他人付出’
+      scope: series
+      strength: normal
+      source_trace:
+      - document_key: outline-pipeline-fixture|main|series||||main
+        outline_level: series
+        path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\series\main.yaml
+        version: '1.0'
+        field: should_happen
+        node_id: series-fixture-human-choice
+        source_span: full-file
+        relation: introduced
+    - constraint_id: volume-fixture-rest-and-next-expedition
+      kind: should_happen
+      content: 本卷阶段从战后修正过渡到第二特异点准备，不能在本章直接进入下一个特异点
+      scope: volume
+      strength: normal
+      source_trace:
+      - document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+        outline_level: volume
+        path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+        version: '1.0'
+        field: should_happen
+        node_id: volume-fixture-rest-and-next-expedition
+        source_span: full-file
+        relation: introduced
+    - constraint_id: series-fixture-no-early-expedition
+      kind: must_not_happen
+      content: 本章不得直接进入第二特异点
+      scope: series
+      strength: hard
+      source_trace:
+      - document_key: outline-pipeline-fixture|main|series||||main
+        outline_level: series
+        path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\series\main.yaml
+        version: '1.0'
+        field: must_not_happen
+        node_id: series-fixture-no-early-expedition
+        source_span: full-file
+        relation: introduced
+    - constraint_id: series-fixture-forbidden-identity
+      kind: forbidden_reveals
+      content: 不得在开场汇报提前揭示故尊复现来源
+      scope: series
+      strength: hard
+      source_trace:
+      - document_key: outline-pipeline-fixture|main|series||||main
+        outline_level: series
+        path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\series\main.yaml
+        version: '1.0'
+        field: forbidden_reveals
+        node_id: series-fixture-forbidden-identity
+        source_span: full-file
+        relation: introduced
+    chapter_nodes:
+    - node_id: node-d6b693dc2d1fb9b8
+      order: 1
+      title: ''
+      content: 立香等人被传送回迦勒底，报告了情况。
+      constraint_kind: ordinary
+      required_result: ''
+      tags: []
+      scope: chapter
+      source_trace:
+      - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-d6b693dc2d1fb9b8
+        source_span: full-file
+        relation: introduced
+    - node_id: node-a0afd11cf561ee82
+      order: 2
+      title: ''
+      content: 奥尔加玛丽总结为第一次和神琦灰交手，称她深不可测。
+      constraint_kind: ordinary
+      required_result: ''
+      tags: []
+      scope: chapter
+      source_trace:
+      - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-a0afd11cf561ee82
+        source_span: full-file
+        relation: introduced
+    - node_id: node-812ed9dc14a0f5c1
+      order: 3
+      title: ''
+      content: 休整期慢慢休整，奥尔加玛丽和爱尔奎特，雅典娜等人研究未来文明的东西，发现了能够操纵时空的悖论引擎，利用资源着手研究。
+      constraint_kind: ordinary
+      required_result: ''
+      tags: []
+      scope: chapter
+      source_trace:
+      - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-812ed9dc14a0f5c1
+        source_span: full-file
+        relation: introduced
+    - node_id: node-83a83b135f6b8ff2
+      order: 4
+      title: ''
+      content: 奥尔加玛丽表示收到了一封署名卡莲·奥尔黛西雅的人的信，士郎很惊讶，他觉得卡莲可能在享受废土生活呢。卡莲表示自己的好哥哥把自己忘了，她此时估计已经在某个特异点了。
+      constraint_kind: ordinary
+      required_result: ''
+      tags: []
+      scope: chapter
+      source_trace:
+      - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-83a83b135f6b8ff2
+        source_span: full-file
+        relation: introduced
+    - node_id: node-39ecdeec302482c7
+      order: 5
+      title: ''
+      content: 原版神琦灰正面给立香下战书，表示自己的御主纳鲁巴列克才是合格的御主（纳鲁巴列克在录像那里表示很无语），第二特异点需要她过来。
+      constraint_kind: ordinary
+      required_result: ''
+      tags: []
+      scope: chapter
+      source_trace:
+      - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-39ecdeec302482c7
+        source_span: full-file
+        relation: introduced
+    - node_id: node-be3b75eb4d74c77f
+      order: 6
+      title: ''
+      content: 士郎很疑惑为什么Alterego言峰士郎和Alterego阿尔托莉雅不能直接进行灵子转移。
+      constraint_kind: ordinary
+      required_result: ''
+      tags: []
+      scope: chapter
+      source_trace:
+      - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-be3b75eb4d74c77f
+        source_span: full-file
+        relation: introduced
+    - node_id: node-b742f086891d178a
+      order: 7
+      title: ''
+      content: 神琦灰解释自己把这项技术给故尊复现锁死了，同时解释故尊复现为什么会存在：自己因为热爱人类，导致自己自杀，根源过度思念自己产生了故尊复现。
+      constraint_kind: ordinary
+      required_result: ''
+      tags: []
+      scope: chapter
+      source_trace:
+      - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-b742f086891d178a
+        source_span: full-file
+        relation: introduced
+    - node_id: node-d868fb89a1779853
+      order: 8
+      title: ''
+      content: 并不算刻不容缓，立香和大家选择了休整接近两个月的时间，期间立香和士郎互诉心意：立香表示自己目前想要做的事情是不辜负大家的努力，如果可以就拯救世界，士郎表示自己一直在寻找答案，为什么自己要这样活着。立香说士郎你自己知道你本身就在寻找答案的过程中活了下来不是吗，既然如此就对自己好一点，同时表示自己也是经常有些小错误会犯错的类型，士郎认可立香对自己的总结，在气氛合适的情况下二人确定关系。
+      constraint_kind: ordinary
+      required_result: ''
+      tags: []
+      scope: chapter
+      source_trace:
+      - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-d868fb89a1779853
+        source_span: full-file
+        relation: introduced
+    - node_id: node-f19f741161dbb98e
+      order: 9
+      title: ''
+      content: 立香在修正完临行前一周进行英灵召唤，召唤了第一特异点的千子村正（女）作为助力。
+      constraint_kind: ordinary
+      required_result: ''
+      tags: []
+      scope: chapter
+      source_trace:
+      - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-f19f741161dbb98e
+        source_span: full-file
+        relation: introduced
+    - node_id: node-f40721d0bf13492e
+      order: 10
+      title: ''
+      content: 千子村正一眼就看出来立香和士郎确定关系了，调侃了几句训练去了，准备进发下一个特异点。
+      constraint_kind: ordinary
+      required_result: ''
+      tags: []
+      scope: chapter
+      source_trace:
+      - document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-f40721d0bf13492e
+        source_span: full-file
+        relation: introduced
+    override_log: []
+  target_length: 4000
+  scene_types:
+  - dialogue
+  - information
+  - relationship
+  judgment_spec:
+  - document_id: judgment-planning-test-v1.0
+    document_type: judgment_spec
+    priority: global
+    enforcement: mandatory
+    version: '1.0'
+    source_file: D:\Novel\.test-tmp\e2e-baseline-generator\test_executor_failures_are_str2\shared\judgment\active\judgment-planning-test-v1.0.yaml
+    spec:
+      purpose: 仅供 Planning Pipeline 隔离结构测试。
+      required_actions:
+      - 保持来源追踪
+      - 不得生成正文
+  provenance:
+    resolved_contract_id: resolved-outline-d56412e36b58f5c8
+    execution_contract_binding: resolved-outline-d56412e36b58f5c8
+    judgment_module_ids:
+    - judgment-planning-test-v1.0
+    raw_outline_files_supplied: false

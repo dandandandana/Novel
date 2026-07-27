@@ -1,0 +1,10 @@
+{
+  "stage": "generator_skeleton_coverage_repair",
+  "model": "gpt-5.6-sol",
+  "reasoning_effort": "high",
+  "prompt_sha256": "e09c750ca7e03c7d219b239ad3893a5f08aadd8fb5f5ef4d61f9e3238d568bbc",
+  "system_spec_sha256": "8c13c7eb5a5cb112dcff7977e1182a51a1d8439ff188b7cf5f98b27bbfecfc80",
+  "payload_sha256": "e31788371735a5074a65b8c8b4b710f117bba4d931b94b0bc45f88dfb4fb759c",
+  "schema_sha256": "fb4e2c4cbb9a4c7c5364bc17e74606e6cb4b1171f931818ff7b6196c675ba9bf",
+  "provider_schema_mode": "prompt_json_plus_pipeline_validation"
+}

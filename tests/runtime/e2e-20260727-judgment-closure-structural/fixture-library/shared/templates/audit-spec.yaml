@@ -1,0 +1,39 @@
+metadata:
+  document_id:
+  story_id: __shared__
+  timeline_id: global
+  document_type: audit_spec
+  module_type: audit
+  audit_id:
+  title:
+  audit_scope: dimension
+  dimension:
+  task_type: all
+  scene_type: all
+  priority: normal
+  enforcement: mandatory
+  version: '1.0'
+  status: draft
+  supersedes: null
+  created_at:
+  updated_at:
+audit:
+  purpose:
+  required_inputs: []
+  applicable_when:
+    task_types: [all]
+    scene_types: [all]
+    dimensions: []
+  dimensions: []
+  checks: []
+  evidence_policy: {}
+  severity_policy: {}
+  threshold_policy: {}
+  auto_fix_policy: {}
+  fallback_policy: {}
+  rerun_conditions: {}
+  preserve_mandatory_checks: true
+  prohibited_fixes: []
+  report_contract: {}
+  revision_contract: {}
+  completion_criteria: []

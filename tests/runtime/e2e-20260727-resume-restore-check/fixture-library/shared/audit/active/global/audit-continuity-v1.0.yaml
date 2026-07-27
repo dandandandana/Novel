@@ -1,0 +1,40 @@
+metadata:
+  document_id: audit-continuity-v1.0
+  story_id: __shared__
+  timeline_id: global
+  document_type: audit_spec
+  module_type: audit
+  audit_id: audit-continuity
+  title: 连续性审计协议
+  audit_scope: dimension
+  dimension: continuity
+  task_type: all
+  scene_type: all
+  priority: highest
+  enforcement: mandatory
+  version: '1.0'
+  status: active
+  supersedes: null
+  created_at: '2026-07-26'
+  updated_at: '2026-07-26'
+audit:
+  purpose: 检查时间、地点、伤势、道具、能力消耗、知识、关系和上一场景动作的连续性。
+  required_inputs: [writing_context, rendered_draft, relevant_history, current_character_state, current_world_state]
+  applicable_when: {task_types: [all], scene_types: [all], dimensions: [continuity]}
+  dimensions: [continuity]
+  checks:
+  - {check_id: time-place, check_mode: semantic, default_severity: major, description: 时间地点与人物位置连续}
+  - {check_id: injury-item-cost, check_mode: semantic, default_severity: major, description: 伤势道具与能力消耗没有无因恢复}
+  - {check_id: knowledge-boundary, check_mode: hybrid, default_severity: critical, description: 人物没有使用未知或其他世界线信息}
+  - {check_id: previous-action, check_mode: semantic, default_severity: moderate, description: 上一场景未完成动作得到承接}
+  evidence_policy: {required_fields: [draft_spans, source_ids], source_trace_required: true}
+  severity_policy: {allowed: [critical, major, moderate, minor, cosmetic], default: major}
+  threshold_policy: {critical_allowed: 0, major_allowed: 0}
+  auto_fix_policy: {critical: false, major: false, moderate: plan_only, minor: local_plan_only, cosmetic: local_plan_only}
+  fallback_policy: {allowed: [ruler, judgment, generator_skeleton, generator_rendering, local_revision, none], default: generator_skeleton}
+  rerun_conditions: {state_source_conflict: ruler, scene_entry_invalid: generator_skeleton, local_transition: generator_rendering}
+  preserve_mandatory_checks: true
+  prohibited_fixes: [删除伤势证据以规避连续性, 把未来状态写回当前 State, 修改 History]
+  report_contract: {dimension: continuity, evidence_required: true}
+  revision_contract: {major_fallback: generator_skeleton, preserve: [已发生事件, 当前知识边界]}
+  completion_criteria: [每项连续性判断均能定位来源, 知识越界按 critical 处理]

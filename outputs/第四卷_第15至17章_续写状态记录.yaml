@@ -1,0 +1,161 @@
+metadata:
+  story_id: overturned-world-fujimaru
+  timeline_id: main
+  document_type: draft_state_record
+  title: 第四卷第15至17章续写状态记录
+  status: draft
+  canon_scope: none
+  generated_at: '2026-07-17'
+  source_drafts:
+    - D:\Novel\outputs\第四卷_第15章_续写.txt
+    - D:\Novel\outputs\第四卷_第16章_续写.txt
+    - D:\Novel\outputs\第四卷_第17章_续写.txt
+  note: 基于三章最终草稿生成；未经用户确认，不写入正式RAG history或current state。
+
+coverage:
+  volume: 4
+  chapters: [15, 16, 17]
+  start_point: 第十四章末，天照命败北，弥勒尚未降格
+  end_point: 弥勒死亡，金地封锁解除，神琦灰故尊复现出现降临征兆，卫宫白准备沿祁荒坐标前来
+
+events_completed:
+  - 藤丸立香在祁荒守护坐标与阵型、千子村正维持创造之禊祓的条件下成功降格弥勒；降格仅移除其高维、遍在、思潮复活等不可交战性质
+  - 伊耶那岐金地居民首次看见弥勒的真实佛身，Alterego言峰士郎与Alterego阿尔托莉雅完成主炮轴线疏散
+  - 终末人理圆满装置解放第二宝具，主炮从地底贯穿弥勒佛身；弥勒存活并压缩回人形
+  - 藤丸立香确认本世界未来不能由外来者单方面裁决，留在祁荒阵心负责支援
+  - 藤丸立香消耗一道令咒，以英杰之帜强化玛修；章末剩余一道令咒
+  - 人形弥勒先压制Alterego组，言峰士郎与玛修随后加入
+  - 弥勒识破言峰士郎的拟造躯壳与投影装填用途，并判断Alterego版本只比其当前存在高一层
+  - 杨浞提示次显锻白再明王戟存在于王之财宝，吉尔伽美什取出原件供言峰士郎读取
+  - 言峰士郎投影王戟并装填李周巍参数与武艺痕迹，短暂抵达真君级，以两拳击碎剩余法相头颅并改用霸道近战
+  - 千子村正参战，明确自己为天照命金地与父亲千子村正给予的一生争取未来
+  - 玛修、Alterego阿尔托莉雅、Alterego言峰士郎分别解放宝具，与弥勒的众生止步·极乐一掌正面对轰
+  - 千子村正以怨仇之禊祓吸收灼阳、清净与创造三种禊祓，将斩尽三千繁华梦升格为天羽羽斩
+  - 伊耶那岐神尸回应并交出斩裂星球意向；千子村正斩断弥勒佛身、极乐大源与思潮连接，并把剩余对星余量导入神尸
+  - 弥勒死前确认人类自由，拒绝求取原谅或赎罪，自愿下十八层地狱任人唾弃
+  - 弥勒生命与思潮信号归零，金地封锁解除
+  - 祁荒与卫宫白同时感知神琦灰故尊复现的降临征兆；卫宫白尚未抵达，仅开始沿祁荒坐标准备跨界
+
+character_end_state:
+  fujimaru_ritsuka:
+    location: 伊耶那岐宫废墟外围
+    physical_state:
+      - 降格与主炮余波造成重度疲劳
+      - 脸侧有文明兵装擦伤
+    resources:
+      command_spells_remaining: 1
+      degradation: 已对弥勒使用并完成
+      banner: 已对玛修使用一道英杰之帜
+    current_goal: 确认特异点异常迁移与神琦灰故尊复现征兆
+
+  kotomine_shirou:
+    location: 伊耶那岐宫废墟
+    physical_state:
+      - 右肩胛与右臂遭王戟碰撞反作用重创，章末右臂完全失去知觉
+      - 鼻梁、胸腔与全身投影回路存在新增伤势
+    ability_state:
+      - 次显锻白再明王戟投影已崩散
+      - 投影装填的李周巍参数与武艺为临时覆盖，不构成李周巍现界
+    inventory:
+      - 王戟原件仍属于吉尔伽美什王之财宝
+
+  mash_kyrielight:
+    location: 伊耶那岐宫废墟
+    physical_state:
+      - 左肩与左臂多次重创，章末完全垂下
+      - 宝具炮击后坐造成全身负担
+    ability_state:
+      - 接受英杰之帜并短暂达到灵基顶峰
+      - 英杰之帜强化持续时限未明确
+      - 多功能武装炮形态在最终对轰后向后炸开，受损程度待确认
+
+  kotomine_shirou_ae:
+    location: 伊耶那岐宫废墟
+    physical_state:
+      - 下颌受创、右耳失聪、左侧肋骨骨折
+      - 最终宝具后双手暂时无法握物
+    ability_state:
+      - 已解放天丛云村正·伪
+
+  artoria_pendragon_alter:
+    location: 伊耶那岐宫废墟
+    physical_state:
+      - 胸甲与腕部受创
+      - 黑金长剑在最终对轰后断去前半
+    ability_state:
+      - 已解放誓约胜利之剑
+      - 潘多拉臂铠保持闭合
+      - 七道承伤刻纹中已消耗四道
+
+  sengo_muramasa:
+    location: 伊耶那岐宫废墟
+    physical_state:
+      - 右臂大半皮肉烧尽，骨骼布满黑色裂纹
+      - 右肋存在弥勒拳击造成的撕裂伤
+      - 心口禊祓火纹章末熄灭
+    ability_state:
+      - 怨仇之禊祓已吸收灼阳、清净与创造之禊祓并完成最终破坏转换
+      - 已依次解放斩尽三千繁华梦与天羽羽斩
+      - 四种禊祓章末的可用状态与恢复时间未明确
+
+  qihuang:
+    location: 伊耶那岐宫废墟外围
+    physical_state:
+      - 主炮余波与阵型承压令双手虎口裂开
+    ability_state:
+      - 杨枝净瓶中收纳了从创造白火分离的弥勒佛果，章末已停止冲撞
+      - 仍能使用寻声救苦并感知远端坐标
+    new_information:
+      - 神琦灰故尊复现正利用弥勒死亡后的特异点空位准备降临
+
+  yang_zhuo:
+    location: 地下第三层创造室外侧
+    physical_state: 延续第十四章重伤，接受稳定治疗，未返回正面战场
+    contribution: 识别并提示王之财宝中的次显锻白再明王戟
+
+  gilgamesh:
+    location: 地下第三层创造室外侧
+    physical_state: 延续第十四章重伤，未返回正面战场
+    contribution: 从王之财宝取出次显锻白再明王戟原件供言峰士郎读取
+
+  maitreya:
+    location: 伊耶那岐宫废墟
+    status: 死亡
+    final_state:
+      - 降格后被主炮重创，再由三件宝具打空正面余力
+      - 天羽羽斩斩断佛身、极乐大源与思潮连接
+      - 主动停止维持祈愿核心，生命与思潮信号归零
+
+  emiya_white:
+    location: 远离特异点的另一世界
+    status: 已感知神琦灰故尊复现与祁荒坐标异常，正在开启跨界通道；尚未抵达
+
+world_end_state:
+  - 弥勒死亡，伊耶那岐金地封锁解除
+  - 伊耶那岐宫毁灭，佛像因失去支撑而断首倒塌
+  - 天羽羽斩在天空留下可见星光的空间裂隙
+  - 伊耶那岐神尸以胸前新增贯通伤承受对星斩击余量，行星未被斩裂
+  - 终末人理圆满装置主炮过热，下一次发射时间无法计算
+  - 特异点正在发生异常迁移，弥勒死亡留下的空位可能成为神琦灰故尊复现降临通道
+  - 居民已获得自行决定未来的自由，但金地毁损、安置与后续选择尚未解决
+
+open_threads:
+  - 卫宫白能否及时沿祁荒坐标抵达
+  - 神琦灰故尊复现降临后的目标与身份完整性
+  - 终末人理圆满装置隐瞒的最终目的
+  - 伊耶那岐神尸新增贯通伤与金地稳定性
+  - 弥勒佛果在杨枝净瓶中的后续处理
+  - 四种禊祓、王戟投影装填与三件宝具造成的伤势恢复
+  - 伊耶那岐金地居民如何处理自由、废墟与星空裂隙
+
+validation:
+  chars_no_whitespace: 22602
+  cjk: 19573
+  outline_order: PASS
+  ruler_compliance: PASS
+  judgment_structure: PASS
+  continuity_and_ooc: PASS
+  native_chinese_dialogue: PASS
+  style_continuity_sound: PASS
+  utf8_no_bom_lf: PASS
+  duplicate_paragraphs: 0

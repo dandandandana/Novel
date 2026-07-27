@@ -1,0 +1,1137 @@
+repair_input:
+  stage: judgment_output_repair
+  task_id: repair-test
+  attempt: 2
+  judgment_contract:
+    judgment_contract_version: generation-plan-v1.1
+    root_shape:
+      single_root: generation_plan
+    outline_coverage_shape:
+      type: mapping
+      required_fields:
+      - expected_node_count
+      - covered_node_count
+      - nodes
+    required_root_fields:
+    - chapter_core
+    - scene_order
+    - scenes
+    - global_budget
+    - protected_elements
+    - compression_targets
+    - deletion_targets
+    - style_permissions
+    - final_validation_targets
+    - outline_coverage
+    optional_root_fields:
+    - generator_directives
+    required_scene_fields:
+    - scene_id
+    - goal
+    - viewpoint
+    - nodes
+    required_node_fields:
+    - node_id
+    - source_event_id
+    - event
+    - primary_function
+    - secondary_functions
+    - importance
+    - judgment_basis
+    - treatment
+    - merge_with
+    - relative_weight
+    - max_sentences
+    - max_paragraphs
+    - information_release
+    - allowed_detail
+    - required_effect
+    - forbidden_treatment
+    required_coverage_fields:
+    - outline_node_id
+    - source_order
+    - source_text
+    - disposition
+    - plan_scene_id
+    - plan_node_ids
+    - merge_target
+    - importance
+    - treatment
+    - required_effect
+    - judgment_basis
+    - source_trace
+    enums:
+      importance:
+      - S
+      - A
+      - B
+      - C
+      disposition:
+      - expanded
+      - preserved
+      - compressed
+      - merged
+      - deferred
+      - deleted
+      - blocked
+      treatment:
+      - expand
+      - complete
+      - preserve
+      - compress
+      - merge
+      - delete
+      primary_function:
+      - causal_progress
+      - information_delivery
+      - character_revelation
+      - relationship_change
+      - emotional_build
+      - threat_escalation
+      - decision
+      - turning_point
+      - payoff
+      - foreshadowing
+      - transition
+      - atmosphere_support
+      - consequence
+      - setup
+      - 关系核心
+      - 信息揭示
+      - 行动推进
+      information_release:
+      - direct_reveal
+      - partial_reveal
+      - behavioral_hint
+      - environmental_hint
+      - character_misread
+      - result_without_explanation
+      - defer
+    count_fields:
+    - expected_node_count
+    - covered_node_count
+    coverage_identity_fields:
+    - outline_node_id
+    merge_requirements:
+    - merge_target
+    - plan_node_ids
+    compression_requirements:
+    - required_effect
+    forbidden_combinations:
+    - disposition=complete
+  validation_errors:
+  - code: JUDGMENT_OUTPUT_INVALID_ENUM
+    path: outline_coverage.nodes[0].disposition
+    message: '非法 disposition: complete'
+    repairable: true
+  original_response: '{"generation_plan": {"chapter_core": {"chapter_goal": "x", "dramatic_question": "x", "emotional_center":
+    "x", "information_center": "x", "primary_character_change": "x", "required_end_state": "x"}, "scene_order": ["node-a4aff6f781f9bd3b",
+    "node-ef5eebca532551d7", "node-a02bd36528ccf13f", "node-a1de2773ddaa6a73", "node-d24e0ab43a24fbb7"], "scenes": [{"scene_id":
+    "node-a4aff6f781f9bd3b", "location": "x", "time": "x", "viewpoint": "x", "participants": [], "opening_state": "x", "goal":
+    "x", "immediate_obstacle": "x", "turning_point": "x", "ending_state": "x", "transition_to_next": "x", "emotional_curve":
+    {}, "nodes": [{"node_id": "node-a4aff6f781f9bd3b", "source_event_id": "node-a4aff6f781f9bd3b", "event": "x", "primary_function":
+    "transition", "secondary_functions": [], "importance": "B", "judgment_basis": "x", "treatment": "merge", "merge_with":
+    ["node-8a7845f55789869f"], "required_result": "x", "relative_weight": 0.5, "max_sentences": 3, "max_paragraphs": 1, "information_release":
+    {"mode": "result_without_explanation", "reader_knows": "x", "viewpoint_knows": "x", "other_characters_know": "x", "withheld_information":
+    ["x"]}, "allowed_detail": {}, "required_effect": ["x"], "forbidden_treatment": ["x"], "dialogue_plan": {"enabled": true,
+    "speaker": "立香及报告参与者", "listener": "奥尔加玛丽及迦勒底相关人员", "relationship_state": "共同承担行动后果的同伴与指挥协作关系。", "power_balance": "奥尔加玛丽主持判断，立香提供亲历信息；立香不具备全知权威。",
+    "speaker_intent": "准确交代已知情况并暴露无法判断的部分。", "directness": "直接、简短。", "trigger_from_previous_line": "承接对具体经历、损失或异常的询问。", "required_functions":
+    ["actual_information", "response_to_previous_line"], "subtext": "安全返回不等于威胁解除。", "rhythm_permissions": ["省略", "停顿", "长短句混合"],
+    "particle_permissions": [], "action_support": "仅在报告停顿或信息缺口需要强调时使用。", "forbidden_treatments": ["轮流播报信息", "逐字复盘战斗", "标准普通话人格",
+    "机械添加语气词", "每句台词追加动作说明"]}}, {"node_id": "node-8a7845f55789869f", "source_event_id": "node-8a7845f55789869f", "event":
+    "x", "primary_function": "consequence", "secondary_functions": [], "importance": "B", "judgment_basis": "x", "treatment":
+    "compress", "merge_with": [], "required_result": "x", "relative_weight": 1, "max_sentences": 3, "max_paragraphs": 1, "information_release":
+    {"mode": "partial_reveal", "reader_knows": "x", "viewpoint_knows": "x", "other_characters_know": "x", "withheld_information":
+    ["x"]}, "allowed_detail": {}, "required_effect": ["x"], "forbidden_treatment": ["x"], "dialogue_plan": {"enabled": true,
+    "speaker": "奥尔加玛丽", "listener": "立香及报告参与者", "relationship_state": "承担决策责任的指挥者面对行动成员。", "power_balance": "奥尔加玛丽掌握总结权，但判断受证据不足限制。",
+    "speaker_intent": "统一风险认知并阻止众人低估对手。", "directness": "结论直接，依据克制。", "trigger_from_previous_line": "承接报告中无法解释的交手表现或评估空白。",
+    "required_functions": ["actual_information", "current_emotion", "advance_avoid_probe_refute_soften_or_pull"], "subtext":
+    "她必须作出判断，却不能假装已经理解敌人。", "rhythm_permissions": ["短句", "停顿", "重复关键词"], "particle_permissions": [], "action_support": "仅用于表现结论落下后的停顿或他人接受风险判断。",
+    "forbidden_treatments": ["完整解释神琦灰", "概念堆砌", "连续同结构陈述句", "机械语气词修补", "每句附加神态"]}}]}, {"scene_id": "node-ef5eebca532551d7",
+    "location": "x", "time": "x", "viewpoint": "x", "participants": [], "opening_state": "x", "goal": "x", "immediate_obstacle":
+    "x", "turning_point": "x", "ending_state": "x", "transition_to_next": "x", "emotional_curve": {}, "nodes": [{"node_id":
+    "node-ef5eebca532551d7", "source_event_id": "node-ef5eebca532551d7", "event": "x", "primary_function": "information_delivery",
+    "secondary_functions": [], "importance": "A", "judgment_basis": "x", "treatment": "complete", "merge_with": [], "required_result":
+    "x", "relative_weight": 2.5, "max_sentences": null, "max_paragraphs": 4, "information_release": {"mode": "partial_reveal",
+    "reader_knows": "x", "viewpoint_knows": "x", "other_characters_know": "x", "withheld_information": ["x"]}, "allowed_detail":
+    {}, "required_effect": ["x"], "forbidden_treatment": ["x"], "dialogue_plan": {"enabled": true, "speaker": "奥尔加玛丽、爱尔奎特与雅典娜",
+    "listener": "同场研究者", "relationship_state": "以共同检验为目标的协作关系。", "power_balance": "三人依据各自观察交叉确认，不设未经大纲支持的绝对知识权威。", "speaker_intent":
+    "核对证据、排除误读并界定能够确认的结论。", "directness": "研究结论直接，超出证据的部分明确保留。", "trigger_from_previous_line": "后一句必须承接上一项观察、术语、疑问或保留意见。",
+    "required_functions": ["actual_information", "response_to_previous_line", "advance_avoid_probe_refute_soften_or_pull"],
+    "subtext": "发现越明确，未知技术体系的规模越令人不安。", "rhythm_permissions": ["省略", "反问", "改口", "长短句混合", "打断与沉默"], "particle_permissions":
+    [], "action_support": "只在观察结果改变判断或需要区分推测与确认时使用。", "forbidden_treatments": ["轮流朗读设定", "所有角色共享同一说话方式", "抽象名词堆叠", "机械语气词",
+    "逐句动作说明"]}}]}, {"scene_id": "node-a02bd36528ccf13f", "location": "x", "time": "x", "viewpoint": "x", "participants": [],
+    "opening_state": "x", "goal": "x", "immediate_obstacle": "x", "turning_point": "x", "ending_state": "x", "transition_to_next":
+    "x", "emotional_curve": {}, "nodes": [{"node_id": "node-a02bd36528ccf13f", "source_event_id": "node-a02bd36528ccf13f",
+    "event": "x", "primary_function": "setup", "secondary_functions": [], "importance": "B", "judgment_basis": "x", "treatment":
+    "merge", "merge_with": ["node-6581e404529e06ae"], "required_result": "x", "relative_weight": 0.5, "max_sentences": 2,
+    "max_paragraphs": 1, "information_release": {"mode": "result_without_explanation", "reader_knows": "x", "viewpoint_knows":
+    "x", "other_characters_know": "x", "withheld_information": ["x"]}, "allowed_detail": {}, "required_effect": ["x"], "forbidden_treatment":
+    ["x"], "dialogue_plan": {"enabled": false, "speaker": null, "listener": null, "relationship_state": null, "power_balance":
+    null, "speaker_intent": null, "directness": null, "trigger_from_previous_line": null, "required_functions": [], "subtext":
+    null, "rhythm_permissions": [], "particle_permissions": [], "action_support": null, "forbidden_treatments": []}}, {"node_id":
+    "node-6581e404529e06ae", "source_event_id": "node-6581e404529e06ae", "event": "x", "primary_function": "threat_escalation",
+    "secondary_functions": [], "importance": "A", "judgment_basis": "x", "treatment": "complete", "merge_with": [], "required_result":
+    "x", "relative_weight": 2.5, "max_sentences": null, "max_paragraphs": 3, "information_release": {"mode": "direct_reveal",
+    "reader_knows": "x", "viewpoint_knows": "x", "other_characters_know": "x", "withheld_information": ["x"]}, "allowed_detail":
+    {}, "required_effect": ["x"], "forbidden_treatment": ["x"], "dialogue_plan": {"enabled": true, "speaker": "立香及迦勒底相关成员",
+    "listener": "同场讨论者", "relationship_state": "共同面对外部挑战的行动团队。", "power_balance": "立香是被点名者但不是全知领袖，风险判断由团队共同形成。", "speaker_intent":
+    "确认挑战含义并判断现实行动条件。", "directness": "对明示内容直接，对动机保留怀疑。", "trigger_from_previous_line": "承接战书中的地点、点名或命令式措辞。", "required_functions":
+    ["actual_information", "current_emotion", "response_to_previous_line"], "subtext": "立香必须承担被点名的压力，却不能把未知包装成把握。", "rhythm_permissions":
+    ["反问", "停顿", "短句", "抓住措辞回应"], "particle_permissions": [], "action_support": "用于表现被点名后的停顿和团队风险判断变化。", "forbidden_treatments":
+    ["轮流发表完整立场", "让立香宣告已看穿一切", "翻译腔命令句", "机械语气词", "每句附加动作"]}}, {"node_id": "node-c790135a5ce49ac7", "source_event_id": "node-c790135a5ce49ac7",
+    "event": "x", "primary_function": "setup", "secondary_functions": [], "importance": "B", "judgment_basis": "x", "treatment":
+    "merge", "merge_with": ["node-77519e04c98f9c25"], "required_result": "x", "relative_weight": 0.5, "max_sentences": 2,
+    "max_paragraphs": 1, "information_release": {"mode": "defer", "reader_knows": "x", "viewpoint_knows": "x", "other_characters_know":
+    "x", "withheld_information": ["x"]}, "allowed_detail": {}, "required_effect": ["x"], "forbidden_treatment": ["x"], "dialogue_plan":
+    {"enabled": true, "speaker": "士郎", "listener": "神琦灰及同场人员", "relationship_state": "士郎以同行者身份向掌握部分信息者追问，双方存在信息不对称。", "power_balance":
+    "神琦灰掌握较多信息；士郎以具体障碍迫使话题落到可回答范围。", "speaker_intent": "获得前往第二特异点所需的实际解释。", "directness": "直接追问，不宣称已经知道答案。", "trigger_from_previous_line":
+    "承接战书要求与现有灵子转移条件之间的矛盾。", "required_functions": ["actual_information", "advance_avoid_probe_refute_soften_or_pull", "response_to_previous_line"],
+    "subtext": "若不能说明转移障碍，挑战就缺少可执行路径。", "rhythm_permissions": ["短句", "反问", "停顿", "补问"], "particle_permissions": [], "action_support":
+    "只在神琦灰回避或停顿时辅助表现追问压力。", "forbidden_treatments": ["用抽象技术名词代替自然提问", "一次说完全部推理", "标准普通话人格", "机械语气词", "逐句动作说明"]}}, {"node_id":
+    "node-77519e04c98f9c25", "source_event_id": "node-77519e04c98f9c25", "event": "x", "primary_function": "information_delivery",
+    "secondary_functions": [], "importance": "A", "judgment_basis": "x", "treatment": "complete", "merge_with": [], "required_result":
+    "x", "relative_weight": 3, "max_sentences": null, "max_paragraphs": 4, "information_release": {"mode": "partial_reveal",
+    "reader_knows": "x", "viewpoint_knows": "x", "other_characters_know": "x", "withheld_information": ["x"]}, "allowed_detail":
+    {}, "required_effect": ["x"], "forbidden_treatment": ["x"], "dialogue_plan": {"enabled": true, "speaker": "神琦灰", "listener":
+    "士郎、立香及同场人员", "relationship_state": "掌握部分答案者面对需要行动依据的追问者，信任与信息均受限制。", "power_balance": "神琦灰控制可释放信息；士郎以具体问题争取最低必要答案。",
+    "speaker_intent": "解释转移受阻确与技术封锁及故尊复现有关，同时阻止听者接触最终计划。", "directness": "对关联直接，对机制和目的部分回应或明确保留。", "trigger_from_previous_line":
+    "承接士郎关于两名Alterego无法直接灵子转移的具体追问。", "required_functions": ["actual_information", "response_to_previous_line", "subtext",
+    "advance_avoid_probe_refute_soften_or_pull"], "subtext": "她愿意让众人继续行动，但不愿或不能交出完整真相。", "rhythm_permissions": ["停顿", "半句话",
+    "改口", "答非所问", "抓住措辞回应", "长短句混合", "打断与沉默"], "particle_permissions": ["仅在回避压力或收束话题时按角色语气少量使用"], "action_support": "用于表现信息被刻意截断、听者察觉回避或关系张力变化。",
+    "forbidden_treatments": ["完整设定演说", "英文式逻辑长句", "概念化表达替代自然回应", "把心理报告写成台词", "机械语气词修补", "每句台词附动作"]}}]}, {"scene_id": "node-a1de2773ddaa6a73",
+    "location": "x", "time": "x", "viewpoint": "x", "participants": [], "opening_state": "x", "goal": "x", "immediate_obstacle":
+    "x", "turning_point": "x", "ending_state": "x", "transition_to_next": "x", "emotional_curve": {}, "nodes": [{"node_id":
+    "node-a1de2773ddaa6a73", "source_event_id": "node-a1de2773ddaa6a73", "event": "x", "primary_function": "relationship_change",
+    "secondary_functions": [], "importance": "S", "judgment_basis": "x", "treatment": "expand", "merge_with": [], "required_result":
+    "x", "relative_weight": 6, "max_sentences": null, "max_paragraphs": 9, "information_release": {"mode": "direct_reveal",
+    "reader_knows": "x", "viewpoint_knows": "x", "other_characters_know": "x", "withheld_information": ["x"]}, "allowed_detail":
+    {}, "required_effect": ["x"], "forbidden_treatment": ["x"], "dialogue_plan": {"enabled": true, "speaker": "立香与士郎", "listener":
+    "彼此", "relationship_state": "长期同行、互相依赖但尚未明确关系，谈话后转为双方确认的亲密关系。", "power_balance": "总体对等；双方都承担暴露真实心意的风险，不设置单方面支配。", "speaker_intent":
+    "确认对方是否愿意把彼此放进继续同行的个人选择中，并给出自己的明确回应。", "directness": "从含蓄试探逐步转为直接确认，避免一开始便完整报告心理。", "trigger_from_previous_line": "每次回应必须承接对方上一句中的具体措辞、回避、称呼、停顿或对未来同行的表述。",
+    "required_functions": ["current_emotion", "relationship_signal", "response_to_previous_line", "subtext", "advance_avoid_probe_refute_soften_or_pull"],
+    "subtext": "两人想要靠近，也担心把自己的负担变成对方必须承担的义务。", "rhythm_permissions": ["省略", "倒装", "重复", "改口", "停顿", "半句话", "反问", "答非所问", "先否认再承认",
+    "动作代替后半句", "长短句混合", "打断与沉默"], "particle_permissions": ["仅按害羞、犹豫或缓和语气少量使用，不平均分配"], "action_support": "用于口是心非、关系发生变化、轻声表达含义很重或情绪突然停顿的时刻。",
+    "forbidden_treatments": ["逐字保留英文式逻辑结构", "抽象标签代替日常表达", "双方共享同一说话人格", "连续同长度完整陈述句", "把心理报告写成台词", "删除全部口语缓冲", "每句追加动作说明",
+    "机械添加语气词"]}}]}, {"scene_id": "node-d24e0ab43a24fbb7", "location": "x", "time": "x", "viewpoint": "x", "participants":
+    [], "opening_state": "x", "goal": "x", "immediate_obstacle": "x", "turning_point": "x", "ending_state": "x", "transition_to_next":
+    "x", "emotional_curve": {}, "nodes": [{"node_id": "node-d24e0ab43a24fbb7", "source_event_id": "node-d24e0ab43a24fbb7",
+    "event": "x", "primary_function": "setup", "secondary_functions": [], "importance": "A", "judgment_basis": "x", "treatment":
+    "complete", "merge_with": [], "required_result": "x", "relative_weight": 2.5, "max_sentences": null, "max_paragraphs":
+    4, "information_release": {"mode": "direct_reveal", "reader_knows": "x", "viewpoint_knows": "x", "other_characters_know":
+    "x", "withheld_information": ["x"]}, "allowed_detail": {}, "required_effect": ["x"], "forbidden_treatment": ["x"], "dialogue_plan":
+    {"enabled": true, "speaker": "立香与千子村正", "listener": "彼此及同场成员", "relationship_state": "召唤者与新加入成员的初次行动确认。", "power_balance":
+    "立香负责当前任务说明，村正保有独立判断；不得把立香写成全知支配者。", "speaker_intent": "确认召唤结果、当前目标和参与准备的意愿。", "directness": "直接、务实。", "trigger_from_previous_line":
+    "承接身份确认或临行准备的具体要求。", "required_functions": ["actual_information", "relationship_signal", "response_to_previous_line"],
+    "subtext": "新成员加入是为了即将到来的行动，而非展示额外设定。", "rhythm_permissions": ["短句", "省略", "长短句混合"], "particle_permissions": [], "action_support":
+    "仅用于确认召唤完成和行动意向。", "forbidden_treatments": ["长篇自我介绍", "能力清单", "标准普通话人格", "机械语气词", "逐句动作说明"]}}, {"node_id": "node-1817ebc06e3fa82c",
+    "source_event_id": "node-1817ebc06e3fa82c", "event": "x", "primary_function": "consequence", "secondary_functions": [],
+    "importance": "B", "judgment_basis": "x", "treatment": "compress", "merge_with": [], "required_result": "x", "relative_weight":
+    0.75, "max_sentences": 3, "max_paragraphs": 1, "information_release": {"mode": "behavioral_hint", "reader_knows": "x",
+    "viewpoint_knows": "x", "other_characters_know": "x", "withheld_information": ["x"]}, "allowed_detail": {}, "required_effect":
+    ["x"], "forbidden_treatment": ["x"], "dialogue_plan": {"enabled": true, "speaker": "千子村正、立香与士郎", "listener": "彼此", "relationship_state":
+    "村正作为新加入者察觉两名同行者已经确认的亲密关系。", "power_balance": "村正以观察者身份轻度调侃；立香与士郎不需要重新证明关系。", "speaker_intent": "以简短调侃确认观察，随即把话题拉回训练和出发。",
+    "directness": "调侃可含蓄，行动安排直接。", "trigger_from_previous_line": "承接两人自然流露的熟稔表现或村正捕捉到的称呼、语气变化。", "required_functions": ["relationship_signal",
+    "current_emotion", "response_to_previous_line", "advance_avoid_probe_refute_soften_or_pull"], "subtext": "关系变化已融入日常，但当前共同目标仍是出发。",
+    "rhythm_permissions": ["故意曲解", "短句", "省略", "动作代替后半句"], "particle_permissions": ["仅允许村正按自身语气少量使用"], "action_support": "调侃结束后以投入训练的动作直接收束话题。",
+    "forbidden_treatments": ["多人连续起哄", "把两人心理报告写成台词", "统一口癖", "机械语气词", "每句附动作"]}}]}], "global_budget": {}, "protected_elements":
+    [], "compression_targets": [], "deletion_targets": [], "style_permissions": [], "final_validation_targets": [], "generator_directives":
+    {}, "outline_coverage": [{"outline_node_id": "node-a4aff6f781f9bd3b", "source_order": 1, "source_text": "x", "disposition":
+    "complete", "plan_scene_id": "node-a4aff6f781f9bd3b", "plan_node_ids": ["node-a4aff6f781f9bd3b"], "merge_target": "node-8a7845f55789869f",
+    "importance": "B", "treatment": "merge", "required_effect": ["x"], "judgment_basis": "x", "source_trace": ["x"]}, {"outline_node_id":
+    "node-8a7845f55789869f", "source_order": 2, "source_text": "x", "disposition": "compressed", "plan_scene_id": "node-a4aff6f781f9bd3b",
+    "plan_node_ids": ["node-8a7845f55789869f"], "merge_target": null, "importance": "B", "treatment": "compress", "required_effect":
+    ["x"], "judgment_basis": "x", "source_trace": ["x"]}, {"outline_node_id": "node-ef5eebca532551d7", "source_order": 3,
+    "source_text": "x", "disposition": "preserved", "plan_scene_id": "node-ef5eebca532551d7", "plan_node_ids": ["node-ef5eebca532551d7"],
+    "merge_target": null, "importance": "A", "treatment": "complete", "required_effect": ["x"], "judgment_basis": "x", "source_trace":
+    ["x"]}, {"outline_node_id": "node-a02bd36528ccf13f", "source_order": 4, "source_text": "x", "disposition": "merged", "plan_scene_id":
+    "node-a02bd36528ccf13f", "plan_node_ids": ["node-a02bd36528ccf13f"], "merge_target": "node-6581e404529e06ae", "importance":
+    "B", "treatment": "merge", "required_effect": ["x"], "judgment_basis": "x", "source_trace": ["x"]}, {"outline_node_id":
+    "node-6581e404529e06ae", "source_order": 5, "source_text": "x", "disposition": "preserved", "plan_scene_id": "node-a02bd36528ccf13f",
+    "plan_node_ids": ["node-6581e404529e06ae"], "merge_target": null, "importance": "A", "treatment": "complete", "required_effect":
+    ["x"], "judgment_basis": "x", "source_trace": ["x"]}, {"outline_node_id": "node-c790135a5ce49ac7", "source_order": 6,
+    "source_text": "x", "disposition": "merged", "plan_scene_id": "node-a02bd36528ccf13f", "plan_node_ids": ["node-c790135a5ce49ac7"],
+    "merge_target": "node-77519e04c98f9c25", "importance": "B", "treatment": "merge", "required_effect": ["x"], "judgment_basis":
+    "x", "source_trace": ["x"]}, {"outline_node_id": "node-77519e04c98f9c25", "source_order": 7, "source_text": "x", "disposition":
+    "preserved", "plan_scene_id": "node-a02bd36528ccf13f", "plan_node_ids": ["node-77519e04c98f9c25"], "merge_target": null,
+    "importance": "A", "treatment": "complete", "required_effect": ["x"], "judgment_basis": "x", "source_trace": ["x"]}, {"outline_node_id":
+    "node-a1de2773ddaa6a73", "source_order": 8, "source_text": "x", "disposition": "expanded", "plan_scene_id": "node-a1de2773ddaa6a73",
+    "plan_node_ids": ["node-a1de2773ddaa6a73"], "merge_target": null, "importance": "S", "treatment": "expand", "required_effect":
+    ["x"], "judgment_basis": "x", "source_trace": ["x"]}, {"outline_node_id": "node-d24e0ab43a24fbb7", "source_order": 9,
+    "source_text": "x", "disposition": "preserved", "plan_scene_id": "node-d24e0ab43a24fbb7", "plan_node_ids": ["node-d24e0ab43a24fbb7"],
+    "merge_target": null, "importance": "A", "treatment": "complete", "required_effect": ["x"], "judgment_basis": "x", "source_trace":
+    ["x"]}, {"outline_node_id": "node-1817ebc06e3fa82c", "source_order": 10, "source_text": "x", "disposition": "compressed",
+    "plan_scene_id": "node-d24e0ab43a24fbb7", "plan_node_ids": ["node-1817ebc06e3fa82c"], "merge_target": null, "importance":
+    "B", "treatment": "compress", "required_effect": ["x"], "judgment_basis": "x", "source_trace": ["x"]}]}}'
+  canonical_attempt_01:
+    chapter_core:
+      chapter_goal: x
+      dramatic_question: x
+      emotional_center: x
+      information_center: x
+      primary_character_change: x
+      required_end_state: x
+    scene_order:
+    - node-a4aff6f781f9bd3b
+    - node-ef5eebca532551d7
+    - node-a02bd36528ccf13f
+    - node-a1de2773ddaa6a73
+    - node-d24e0ab43a24fbb7
+    scenes:
+    - scene_id: node-a4aff6f781f9bd3b
+      location: x
+      time: x
+      viewpoint: x
+      participants: []
+      opening_state: x
+      goal: x
+      immediate_obstacle: x
+      turning_point: x
+      ending_state: x
+      transition_to_next: x
+      emotional_curve: {}
+      nodes:
+      - node_id: node-a4aff6f781f9bd3b
+        source_event_id: node-a4aff6f781f9bd3b
+        event: x
+        primary_function: transition
+        secondary_functions: []
+        importance: B
+        judgment_basis: x
+        treatment: merge
+        merge_with:
+        - node-8a7845f55789869f
+        required_result: x
+        relative_weight: 0.5
+        max_sentences: 3
+        max_paragraphs: 1
+        information_release:
+          mode: result_without_explanation
+          reader_knows: x
+          viewpoint_knows: x
+          other_characters_know: x
+          withheld_information:
+          - x
+        allowed_detail: {}
+        required_effect:
+        - x
+        forbidden_treatment:
+        - x
+        dialogue_plan:
+          enabled: true
+          speaker: 立香及报告参与者
+          listener: 奥尔加玛丽及迦勒底相关人员
+          relationship_state: 共同承担行动后果的同伴与指挥协作关系。
+          power_balance: 奥尔加玛丽主持判断，立香提供亲历信息；立香不具备全知权威。
+          speaker_intent: 准确交代已知情况并暴露无法判断的部分。
+          directness: 直接、简短。
+          trigger_from_previous_line: 承接对具体经历、损失或异常的询问。
+          required_functions:
+          - actual_information
+          - response_to_previous_line
+          subtext: 安全返回不等于威胁解除。
+          rhythm_permissions:
+          - 省略
+          - 停顿
+          - 长短句混合
+          particle_permissions: []
+          action_support: 仅在报告停顿或信息缺口需要强调时使用。
+          forbidden_treatments:
+          - 轮流播报信息
+          - 逐字复盘战斗
+          - 标准普通话人格
+          - 机械添加语气词
+          - 每句台词追加动作说明
+      - node_id: node-8a7845f55789869f
+        source_event_id: node-8a7845f55789869f
+        event: x
+        primary_function: consequence
+        secondary_functions: []
+        importance: B
+        judgment_basis: x
+        treatment: compress
+        merge_with: []
+        required_result: x
+        relative_weight: 1
+        max_sentences: 3
+        max_paragraphs: 1
+        information_release:
+          mode: partial_reveal
+          reader_knows: x
+          viewpoint_knows: x
+          other_characters_know: x
+          withheld_information:
+          - x
+        allowed_detail: {}
+        required_effect:
+        - x
+        forbidden_treatment:
+        - x
+        dialogue_plan:
+          enabled: true
+          speaker: 奥尔加玛丽
+          listener: 立香及报告参与者
+          relationship_state: 承担决策责任的指挥者面对行动成员。
+          power_balance: 奥尔加玛丽掌握总结权，但判断受证据不足限制。
+          speaker_intent: 统一风险认知并阻止众人低估对手。
+          directness: 结论直接，依据克制。
+          trigger_from_previous_line: 承接报告中无法解释的交手表现或评估空白。
+          required_functions:
+          - actual_information
+          - current_emotion
+          - advance_avoid_probe_refute_soften_or_pull
+          subtext: 她必须作出判断，却不能假装已经理解敌人。
+          rhythm_permissions:
+          - 短句
+          - 停顿
+          - 重复关键词
+          particle_permissions: []
+          action_support: 仅用于表现结论落下后的停顿或他人接受风险判断。
+          forbidden_treatments:
+          - 完整解释神琦灰
+          - 概念堆砌
+          - 连续同结构陈述句
+          - 机械语气词修补
+          - 每句附加神态
+    - scene_id: node-ef5eebca532551d7
+      location: x
+      time: x
+      viewpoint: x
+      participants: []
+      opening_state: x
+      goal: x
+      immediate_obstacle: x
+      turning_point: x
+      ending_state: x
+      transition_to_next: x
+      emotional_curve: {}
+      nodes:
+      - node_id: node-ef5eebca532551d7
+        source_event_id: node-ef5eebca532551d7
+        event: x
+        primary_function: information_delivery
+        secondary_functions: []
+        importance: A
+        judgment_basis: x
+        treatment: complete
+        merge_with: []
+        required_result: x
+        relative_weight: 2.5
+        max_sentences: null
+        max_paragraphs: 4
+        information_release:
+          mode: partial_reveal
+          reader_knows: x
+          viewpoint_knows: x
+          other_characters_know: x
+          withheld_information:
+          - x
+        allowed_detail: {}
+        required_effect:
+        - x
+        forbidden_treatment:
+        - x
+        dialogue_plan:
+          enabled: true
+          speaker: 奥尔加玛丽、爱尔奎特与雅典娜
+          listener: 同场研究者
+          relationship_state: 以共同检验为目标的协作关系。
+          power_balance: 三人依据各自观察交叉确认，不设未经大纲支持的绝对知识权威。
+          speaker_intent: 核对证据、排除误读并界定能够确认的结论。
+          directness: 研究结论直接，超出证据的部分明确保留。
+          trigger_from_previous_line: 后一句必须承接上一项观察、术语、疑问或保留意见。
+          required_functions:
+          - actual_information
+          - response_to_previous_line
+          - advance_avoid_probe_refute_soften_or_pull
+          subtext: 发现越明确，未知技术体系的规模越令人不安。
+          rhythm_permissions:
+          - 省略
+          - 反问
+          - 改口
+          - 长短句混合
+          - 打断与沉默
+          particle_permissions: []
+          action_support: 只在观察结果改变判断或需要区分推测与确认时使用。
+          forbidden_treatments:
+          - 轮流朗读设定
+          - 所有角色共享同一说话方式
+          - 抽象名词堆叠
+          - 机械语气词
+          - 逐句动作说明
+    - scene_id: node-a02bd36528ccf13f
+      location: x
+      time: x
+      viewpoint: x
+      participants: []
+      opening_state: x
+      goal: x
+      immediate_obstacle: x
+      turning_point: x
+      ending_state: x
+      transition_to_next: x
+      emotional_curve: {}
+      nodes:
+      - node_id: node-a02bd36528ccf13f
+        source_event_id: node-a02bd36528ccf13f
+        event: x
+        primary_function: setup
+        secondary_functions: []
+        importance: B
+        judgment_basis: x
+        treatment: merge
+        merge_with:
+        - node-6581e404529e06ae
+        required_result: x
+        relative_weight: 0.5
+        max_sentences: 2
+        max_paragraphs: 1
+        information_release:
+          mode: result_without_explanation
+          reader_knows: x
+          viewpoint_knows: x
+          other_characters_know: x
+          withheld_information:
+          - x
+        allowed_detail: {}
+        required_effect:
+        - x
+        forbidden_treatment:
+        - x
+        dialogue_plan:
+          enabled: false
+          speaker: null
+          listener: null
+          relationship_state: null
+          power_balance: null
+          speaker_intent: null
+          directness: null
+          trigger_from_previous_line: null
+          required_functions: []
+          subtext: null
+          rhythm_permissions: []
+          particle_permissions: []
+          action_support: null
+          forbidden_treatments: []
+      - node_id: node-6581e404529e06ae
+        source_event_id: node-6581e404529e06ae
+        event: x
+        primary_function: threat_escalation
+        secondary_functions: []
+        importance: A
+        judgment_basis: x
+        treatment: complete
+        merge_with: []
+        required_result: x
+        relative_weight: 2.5
+        max_sentences: null
+        max_paragraphs: 3
+        information_release:
+          mode: direct_reveal
+          reader_knows: x
+          viewpoint_knows: x
+          other_characters_know: x
+          withheld_information:
+          - x
+        allowed_detail: {}
+        required_effect:
+        - x
+        forbidden_treatment:
+        - x
+        dialogue_plan:
+          enabled: true
+          speaker: 立香及迦勒底相关成员
+          listener: 同场讨论者
+          relationship_state: 共同面对外部挑战的行动团队。
+          power_balance: 立香是被点名者但不是全知领袖，风险判断由团队共同形成。
+          speaker_intent: 确认挑战含义并判断现实行动条件。
+          directness: 对明示内容直接，对动机保留怀疑。
+          trigger_from_previous_line: 承接战书中的地点、点名或命令式措辞。
+          required_functions:
+          - actual_information
+          - current_emotion
+          - response_to_previous_line
+          subtext: 立香必须承担被点名的压力，却不能把未知包装成把握。
+          rhythm_permissions:
+          - 反问
+          - 停顿
+          - 短句
+          - 抓住措辞回应
+          particle_permissions: []
+          action_support: 用于表现被点名后的停顿和团队风险判断变化。
+          forbidden_treatments:
+          - 轮流发表完整立场
+          - 让立香宣告已看穿一切
+          - 翻译腔命令句
+          - 机械语气词
+          - 每句附加动作
+      - node_id: node-c790135a5ce49ac7
+        source_event_id: node-c790135a5ce49ac7
+        event: x
+        primary_function: setup
+        secondary_functions: []
+        importance: B
+        judgment_basis: x
+        treatment: merge
+        merge_with:
+        - node-77519e04c98f9c25
+        required_result: x
+        relative_weight: 0.5
+        max_sentences: 2
+        max_paragraphs: 1
+        information_release:
+          mode: defer
+          reader_knows: x
+          viewpoint_knows: x
+          other_characters_know: x
+          withheld_information:
+          - x
+        allowed_detail: {}
+        required_effect:
+        - x
+        forbidden_treatment:
+        - x
+        dialogue_plan:
+          enabled: true
+          speaker: 士郎
+          listener: 神琦灰及同场人员
+          relationship_state: 士郎以同行者身份向掌握部分信息者追问，双方存在信息不对称。
+          power_balance: 神琦灰掌握较多信息；士郎以具体障碍迫使话题落到可回答范围。
+          speaker_intent: 获得前往第二特异点所需的实际解释。
+          directness: 直接追问，不宣称已经知道答案。
+          trigger_from_previous_line: 承接战书要求与现有灵子转移条件之间的矛盾。
+          required_functions:
+          - actual_information
+          - advance_avoid_probe_refute_soften_or_pull
+          - response_to_previous_line
+          subtext: 若不能说明转移障碍，挑战就缺少可执行路径。
+          rhythm_permissions:
+          - 短句
+          - 反问
+          - 停顿
+          - 补问
+          particle_permissions: []
+          action_support: 只在神琦灰回避或停顿时辅助表现追问压力。
+          forbidden_treatments:
+          - 用抽象技术名词代替自然提问
+          - 一次说完全部推理
+          - 标准普通话人格
+          - 机械语气词
+          - 逐句动作说明
+      - node_id: node-77519e04c98f9c25
+        source_event_id: node-77519e04c98f9c25
+        event: x
+        primary_function: information_delivery
+        secondary_functions: []
+        importance: A
+        judgment_basis: x
+        treatment: complete
+        merge_with: []
+        required_result: x
+        relative_weight: 3
+        max_sentences: null
+        max_paragraphs: 4
+        information_release:
+          mode: partial_reveal
+          reader_knows: x
+          viewpoint_knows: x
+          other_characters_know: x
+          withheld_information:
+          - x
+        allowed_detail: {}
+        required_effect:
+        - x
+        forbidden_treatment:
+        - x
+        dialogue_plan:
+          enabled: true
+          speaker: 神琦灰
+          listener: 士郎、立香及同场人员
+          relationship_state: 掌握部分答案者面对需要行动依据的追问者，信任与信息均受限制。
+          power_balance: 神琦灰控制可释放信息；士郎以具体问题争取最低必要答案。
+          speaker_intent: 解释转移受阻确与技术封锁及故尊复现有关，同时阻止听者接触最终计划。
+          directness: 对关联直接，对机制和目的部分回应或明确保留。
+          trigger_from_previous_line: 承接士郎关于两名Alterego无法直接灵子转移的具体追问。
+          required_functions:
+          - actual_information
+          - response_to_previous_line
+          - subtext
+          - advance_avoid_probe_refute_soften_or_pull
+          subtext: 她愿意让众人继续行动，但不愿或不能交出完整真相。
+          rhythm_permissions:
+          - 停顿
+          - 半句话
+          - 改口
+          - 答非所问
+          - 抓住措辞回应
+          - 长短句混合
+          - 打断与沉默
+          particle_permissions:
+          - 仅在回避压力或收束话题时按角色语气少量使用
+          action_support: 用于表现信息被刻意截断、听者察觉回避或关系张力变化。
+          forbidden_treatments:
+          - 完整设定演说
+          - 英文式逻辑长句
+          - 概念化表达替代自然回应
+          - 把心理报告写成台词
+          - 机械语气词修补
+          - 每句台词附动作
+    - scene_id: node-a1de2773ddaa6a73
+      location: x
+      time: x
+      viewpoint: x
+      participants: []
+      opening_state: x
+      goal: x
+      immediate_obstacle: x
+      turning_point: x
+      ending_state: x
+      transition_to_next: x
+      emotional_curve: {}
+      nodes:
+      - node_id: node-a1de2773ddaa6a73
+        source_event_id: node-a1de2773ddaa6a73
+        event: x
+        primary_function: relationship_change
+        secondary_functions: []
+        importance: S
+        judgment_basis: x
+        treatment: expand
+        merge_with: []
+        required_result: x
+        relative_weight: 6
+        max_sentences: null
+        max_paragraphs: 9
+        information_release:
+          mode: direct_reveal
+          reader_knows: x
+          viewpoint_knows: x
+          other_characters_know: x
+          withheld_information:
+          - x
+        allowed_detail: {}
+        required_effect:
+        - x
+        forbidden_treatment:
+        - x
+        dialogue_plan:
+          enabled: true
+          speaker: 立香与士郎
+          listener: 彼此
+          relationship_state: 长期同行、互相依赖但尚未明确关系，谈话后转为双方确认的亲密关系。
+          power_balance: 总体对等；双方都承担暴露真实心意的风险，不设置单方面支配。
+          speaker_intent: 确认对方是否愿意把彼此放进继续同行的个人选择中，并给出自己的明确回应。
+          directness: 从含蓄试探逐步转为直接确认，避免一开始便完整报告心理。
+          trigger_from_previous_line: 每次回应必须承接对方上一句中的具体措辞、回避、称呼、停顿或对未来同行的表述。
+          required_functions:
+          - current_emotion
+          - relationship_signal
+          - response_to_previous_line
+          - subtext
+          - advance_avoid_probe_refute_soften_or_pull
+          subtext: 两人想要靠近，也担心把自己的负担变成对方必须承担的义务。
+          rhythm_permissions:
+          - 省略
+          - 倒装
+          - 重复
+          - 改口
+          - 停顿
+          - 半句话
+          - 反问
+          - 答非所问
+          - 先否认再承认
+          - 动作代替后半句
+          - 长短句混合
+          - 打断与沉默
+          particle_permissions:
+          - 仅按害羞、犹豫或缓和语气少量使用，不平均分配
+          action_support: 用于口是心非、关系发生变化、轻声表达含义很重或情绪突然停顿的时刻。
+          forbidden_treatments:
+          - 逐字保留英文式逻辑结构
+          - 抽象标签代替日常表达
+          - 双方共享同一说话人格
+          - 连续同长度完整陈述句
+          - 把心理报告写成台词
+          - 删除全部口语缓冲
+          - 每句追加动作说明
+          - 机械添加语气词
+    - scene_id: node-d24e0ab43a24fbb7
+      location: x
+      time: x
+      viewpoint: x
+      participants: []
+      opening_state: x
+      goal: x
+      immediate_obstacle: x
+      turning_point: x
+      ending_state: x
+      transition_to_next: x
+      emotional_curve: {}
+      nodes:
+      - node_id: node-d24e0ab43a24fbb7
+        source_event_id: node-d24e0ab43a24fbb7
+        event: x
+        primary_function: setup
+        secondary_functions: []
+        importance: A
+        judgment_basis: x
+        treatment: complete
+        merge_with: []
+        required_result: x
+        relative_weight: 2.5
+        max_sentences: null
+        max_paragraphs: 4
+        information_release:
+          mode: direct_reveal
+          reader_knows: x
+          viewpoint_knows: x
+          other_characters_know: x
+          withheld_information:
+          - x
+        allowed_detail: {}
+        required_effect:
+        - x
+        forbidden_treatment:
+        - x
+        dialogue_plan:
+          enabled: true
+          speaker: 立香与千子村正
+          listener: 彼此及同场成员
+          relationship_state: 召唤者与新加入成员的初次行动确认。
+          power_balance: 立香负责当前任务说明，村正保有独立判断；不得把立香写成全知支配者。
+          speaker_intent: 确认召唤结果、当前目标和参与准备的意愿。
+          directness: 直接、务实。
+          trigger_from_previous_line: 承接身份确认或临行准备的具体要求。
+          required_functions:
+          - actual_information
+          - relationship_signal
+          - response_to_previous_line
+          subtext: 新成员加入是为了即将到来的行动，而非展示额外设定。
+          rhythm_permissions:
+          - 短句
+          - 省略
+          - 长短句混合
+          particle_permissions: []
+          action_support: 仅用于确认召唤完成和行动意向。
+          forbidden_treatments:
+          - 长篇自我介绍
+          - 能力清单
+          - 标准普通话人格
+          - 机械语气词
+          - 逐句动作说明
+      - node_id: node-1817ebc06e3fa82c
+        source_event_id: node-1817ebc06e3fa82c
+        event: x
+        primary_function: consequence
+        secondary_functions: []
+        importance: B
+        judgment_basis: x
+        treatment: compress
+        merge_with: []
+        required_result: x
+        relative_weight: 0.75
+        max_sentences: 3
+        max_paragraphs: 1
+        information_release:
+          mode: behavioral_hint
+          reader_knows: x
+          viewpoint_knows: x
+          other_characters_know: x
+          withheld_information:
+          - x
+        allowed_detail: {}
+        required_effect:
+        - x
+        forbidden_treatment:
+        - x
+        dialogue_plan:
+          enabled: true
+          speaker: 千子村正、立香与士郎
+          listener: 彼此
+          relationship_state: 村正作为新加入者察觉两名同行者已经确认的亲密关系。
+          power_balance: 村正以观察者身份轻度调侃；立香与士郎不需要重新证明关系。
+          speaker_intent: 以简短调侃确认观察，随即把话题拉回训练和出发。
+          directness: 调侃可含蓄，行动安排直接。
+          trigger_from_previous_line: 承接两人自然流露的熟稔表现或村正捕捉到的称呼、语气变化。
+          required_functions:
+          - relationship_signal
+          - current_emotion
+          - response_to_previous_line
+          - advance_avoid_probe_refute_soften_or_pull
+          subtext: 关系变化已融入日常，但当前共同目标仍是出发。
+          rhythm_permissions:
+          - 故意曲解
+          - 短句
+          - 省略
+          - 动作代替后半句
+          particle_permissions:
+          - 仅允许村正按自身语气少量使用
+          action_support: 调侃结束后以投入训练的动作直接收束话题。
+          forbidden_treatments:
+          - 多人连续起哄
+          - 把两人心理报告写成台词
+          - 统一口癖
+          - 机械语气词
+          - 每句附动作
+    global_budget: {}
+    protected_elements: []
+    compression_targets: []
+    deletion_targets: []
+    style_permissions: []
+    final_validation_targets: []
+    generator_directives: {}
+    outline_coverage:
+      expected_node_count: 10
+      covered_node_count: 10
+      nodes:
+      - outline_node_id: node-a4aff6f781f9bd3b
+        source_order: 1
+        source_text: x
+        disposition: complete
+        plan_scene_id: node-a4aff6f781f9bd3b
+        plan_node_ids:
+        - node-a4aff6f781f9bd3b
+        merge_target: node-8a7845f55789869f
+        importance: B
+        treatment: merge
+        required_effect:
+        - x
+        judgment_basis: x
+        source_trace:
+        - x
+      - outline_node_id: node-8a7845f55789869f
+        source_order: 2
+        source_text: x
+        disposition: compressed
+        plan_scene_id: node-a4aff6f781f9bd3b
+        plan_node_ids:
+        - node-8a7845f55789869f
+        merge_target: null
+        importance: B
+        treatment: compress
+        required_effect: &id001
+        - x
+        judgment_basis: x
+        source_trace:
+        - x
+      - outline_node_id: node-ef5eebca532551d7
+        source_order: 3
+        source_text: x
+        disposition: preserved
+        plan_scene_id: node-ef5eebca532551d7
+        plan_node_ids:
+        - node-ef5eebca532551d7
+        merge_target: null
+        importance: A
+        treatment: complete
+        required_effect:
+        - x
+        judgment_basis: x
+        source_trace:
+        - x
+      - outline_node_id: node-a02bd36528ccf13f
+        source_order: 4
+        source_text: x
+        disposition: merged
+        plan_scene_id: node-a02bd36528ccf13f
+        plan_node_ids:
+        - node-a02bd36528ccf13f
+        merge_target: node-6581e404529e06ae
+        importance: B
+        treatment: merge
+        required_effect:
+        - x
+        judgment_basis: x
+        source_trace:
+        - x
+      - outline_node_id: node-6581e404529e06ae
+        source_order: 5
+        source_text: x
+        disposition: preserved
+        plan_scene_id: node-a02bd36528ccf13f
+        plan_node_ids:
+        - node-6581e404529e06ae
+        merge_target: null
+        importance: A
+        treatment: complete
+        required_effect:
+        - x
+        judgment_basis: x
+        source_trace:
+        - x
+      - outline_node_id: node-c790135a5ce49ac7
+        source_order: 6
+        source_text: x
+        disposition: merged
+        plan_scene_id: node-a02bd36528ccf13f
+        plan_node_ids:
+        - node-c790135a5ce49ac7
+        merge_target: node-77519e04c98f9c25
+        importance: B
+        treatment: merge
+        required_effect:
+        - x
+        judgment_basis: x
+        source_trace:
+        - x
+      - outline_node_id: node-77519e04c98f9c25
+        source_order: 7
+        source_text: x
+        disposition: preserved
+        plan_scene_id: node-a02bd36528ccf13f
+        plan_node_ids:
+        - node-77519e04c98f9c25
+        merge_target: null
+        importance: A
+        treatment: complete
+        required_effect:
+        - x
+        judgment_basis: x
+        source_trace:
+        - x
+      - outline_node_id: node-a1de2773ddaa6a73
+        source_order: 8
+        source_text: x
+        disposition: expanded
+        plan_scene_id: node-a1de2773ddaa6a73
+        plan_node_ids:
+        - node-a1de2773ddaa6a73
+        merge_target: null
+        importance: S
+        treatment: expand
+        required_effect:
+        - x
+        judgment_basis: x
+        source_trace:
+        - x
+      - outline_node_id: node-d24e0ab43a24fbb7
+        source_order: 9
+        source_text: x
+        disposition: preserved
+        plan_scene_id: node-d24e0ab43a24fbb7
+        plan_node_ids:
+        - node-d24e0ab43a24fbb7
+        merge_target: null
+        importance: A
+        treatment: complete
+        required_effect:
+        - x
+        judgment_basis: x
+        source_trace:
+        - x
+      - outline_node_id: node-1817ebc06e3fa82c
+        source_order: 10
+        source_text: x
+        disposition: compressed
+        plan_scene_id: node-d24e0ab43a24fbb7
+        plan_node_ids:
+        - node-1817ebc06e3fa82c
+        merge_target: null
+        importance: B
+        treatment: compress
+        required_effect: &id002
+        - x
+        judgment_basis: x
+        source_trace:
+        - x
+  invariants:
+    chapter_core:
+      chapter_goal: x
+      dramatic_question: x
+      emotional_center: x
+      information_center: x
+      primary_character_change: x
+      required_end_state: x
+    scene_count: 5
+    scene_order:
+    - node-a4aff6f781f9bd3b
+    - node-ef5eebca532551d7
+    - node-a02bd36528ccf13f
+    - node-a1de2773ddaa6a73
+    - node-d24e0ab43a24fbb7
+    node_order:
+    - node-a4aff6f781f9bd3b
+    - node-8a7845f55789869f
+    - node-ef5eebca532551d7
+    - node-a02bd36528ccf13f
+    - node-6581e404529e06ae
+    - node-c790135a5ce49ac7
+    - node-77519e04c98f9c25
+    - node-a1de2773ddaa6a73
+    - node-d24e0ab43a24fbb7
+    - node-1817ebc06e3fa82c
+    importance:
+    - B
+    - B
+    - A
+    - B
+    - A
+    - B
+    - A
+    - S
+    - A
+    - B
+    node7_information_release:
+      mode: partial_reveal
+      reader_knows: x
+      viewpoint_knows: x
+      other_characters_know: x
+      withheld_information:
+      - x
+    node8_priority:
+      importance: S
+      relative_weight: 6
+    merge_mapping:
+    - - node-a4aff6f781f9bd3b
+      - node-8a7845f55789869f
+    - - node-8a7845f55789869f
+      - null
+    - - node-ef5eebca532551d7
+      - null
+    - - node-a02bd36528ccf13f
+      - node-6581e404529e06ae
+    - - node-6581e404529e06ae
+      - null
+    - - node-c790135a5ce49ac7
+      - node-77519e04c98f9c25
+    - - node-77519e04c98f9c25
+      - null
+    - - node-a1de2773ddaa6a73
+      - null
+    - - node-d24e0ab43a24fbb7
+      - null
+    - - node-1817ebc06e3fa82c
+      - null
+    compression_mapping:
+    - - node-8a7845f55789869f
+      - *id001
+    - - node-1817ebc06e3fa82c
+      - *id002
+    relative_weight:
+    - 0.5
+    - 1
+    - 2.5
+    - 0.5
+    - 2.5
+    - 0.5
+    - 3
+    - 6
+    - 2.5
+    - 0.75
+    forbidden_reveals:
+    - - x
+    - - x
+    - - x
+    - - x
+    - - x
+    - - x
+    - - x
+    - - x
+    - - x
+    - - x
+    protected_elements: []
+  repair_constraints:
+  - Only change validator-reported paths, wrapper fields, or derived count fields.
+  - Do not delete, reorder, merge, split, reprioritize, or reinterpret scenes or nodes.
+  - Do not map an illegal enum by guess; choose only from the supplied contract while preserving intent.
+  - Return exactly one generation_plan root object and no explanation.

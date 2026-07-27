@@ -1,0 +1,110 @@
+metadata:
+  status: runtime
+  document_type: runtime_artifact
+  artifact_type: audit_report
+  task_id: planning-9776cfec4664d2f4
+  audit_run_id: audit-960975185910429b9bb8020207eb2718
+  story_id: outline-pipeline-fixture
+  timeline_id: main
+  volume: 4
+  chapter: 18
+  scene: null
+audit_report:
+  metadata:
+    task_id: planning-9776cfec4664d2f4
+    audit_run_id: audit-960975185910429b9bb8020207eb2718
+    status: runtime
+    result: fail
+    highest_severity: critical
+    created_at: '2026-07-26T00:00:00+00:00'
+  summary:
+    issue_count: 1
+    blocking_count: 1
+    rerun_required: true
+    recommended_fallback_stage: ruler
+    severity_counts:
+      critical: 1
+      major: 0
+      moderate: 0
+      minor: 0
+      cosmetic: 0
+  dimension_results:
+  - dimension: ruler_compliance
+    status: fail
+    checks_total: 1
+    checks_passed: 0
+    issues:
+    - issue-ruler_violation
+  - dimension: outline_canon
+    status: pass
+    checks_total: 1
+    checks_passed: 1
+    issues: []
+  - dimension: continuity
+    status: pass
+    checks_total: 1
+    checks_passed: 1
+    issues: []
+  - dimension: character
+    status: pass
+    checks_total: 1
+    checks_passed: 1
+    issues: []
+  - dimension: judgment_execution
+    status: pass
+    checks_total: 1
+    checks_passed: 1
+    issues: []
+  - dimension: structure
+    status: pass
+    checks_total: 1
+    checks_passed: 1
+    issues: []
+  - dimension: style
+    status: pass
+    checks_total: 1
+    checks_passed: 1
+    issues: []
+  - dimension: wording
+    status: pass
+    checks_total: 1
+    checks_passed: 1
+    issues: []
+  issues:
+  - issue_id: issue-ruler_violation
+    dimension: ruler_compliance
+    severity: critical
+    check_mode: hybrid
+    code: RULER_FORBIDDEN_REVEAL
+    title: fixture ruler_violation
+    description: 'Detected fixture condition: ruler_violation'
+    evidence:
+      draft_spans:
+      - start: 0
+        end: 16
+      source_ids: &id001
+      - fixture-source
+      plan_node_ids:
+      - plan-node-01
+      contract_items:
+      - fixture-contract
+    expected: fixture expected behavior
+    actual: fixture observed behavior
+    affected_scope:
+      draft_spans:
+      - start: 0
+        end: 16
+    fix_scope:
+      dimension: ruler_compliance
+      plan_node_ids:
+      - plan-node-01
+    auto_fix_allowed: false
+    fallback_stage: ruler
+    blocks_release: true
+    dependencies: []
+    source_trace: *id001
+  completion:
+    mandatory_checks_complete: true
+    unresolved_critical: 1
+    unresolved_major: 0
+    release_allowed: false

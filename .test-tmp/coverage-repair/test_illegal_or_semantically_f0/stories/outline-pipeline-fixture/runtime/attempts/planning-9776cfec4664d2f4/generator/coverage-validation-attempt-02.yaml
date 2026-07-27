@@ -1,0 +1,32 @@
+coverage_validation:
+  valid: false
+  contract_version: generator-draft-coverage-v1.0
+  stage: skeleton
+  node_count: 10
+  expected_node_count: 10
+  issues:
+  - code: GENERATOR_COVERAGE_PLAN_MISMATCH
+    path: draft_coverage.nodes[0].importance
+    message: importance differs from generation_plan
+    retryable: true
+    plan_node_ids:
+    - plan-node-01
+    source_ids:
+    - node-d6b693dc2d1fb9b8
+  coverage_check_mode:
+    structural: failed
+    semantic: deferred_to_generator_semantic_validation_and_audit
+skeleton_invariants:
+  valid: true
+  draft_hash_changed: false
+  generation_plan_changed: false
+  node_order_changed: false
+  importance_changed: false
+  treatment_changed: false
+  merge_mapping_changed: false
+  compression_mapping_changed: false
+  node7_information_release_changed: false
+  node8_priority_changed: false
+  forbidden_reveals_changed: false
+  non_coverage_stage_fields_changed: false
+  plan_projection_changed: false

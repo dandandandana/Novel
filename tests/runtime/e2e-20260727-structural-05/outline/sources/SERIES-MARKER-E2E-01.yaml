@@ -1,0 +1,33 @@
+metadata:
+  title: Codex E2E Fixture 总纲
+outline:
+  summary: 一个普通人在世界毁灭危机中成长求生，并逐渐成为能够主动选择未来的御主。
+  opening_state: ''
+  goals:
+  - 立香从被动卷入事件成长为能够主动承担选择的人。
+  - 士郎在同行中寻找继续活下去的答案。
+  must_happen: []
+  must_preserve: []
+  should_happen: []
+  may_happen: []
+  must_not_happen:
+  - 不得让立香突然成为全知全能的领袖。
+  - 不得让士郎一次谈话便彻底解决全部创伤。
+  required_events: []
+  required_order: []
+  required_dialogue: []
+  required_images: []
+  required_reveals: []
+  forbidden_reveals:
+  - 不得在本章完整揭示故尊复现的最终计划。
+  - 不得提前说明终局世界重塑的具体结果。
+  character_changes: []
+  relationship_changes: []
+  required_result: ''
+  ending_state: ''
+  future_hooks:
+  - 卡莲与第二特异点。
+  - 故尊复现的技术封锁。
+  - 千子村正加入队伍。
+  nodes: []
+  overrides: []

@@ -1,0 +1,38 @@
+metadata:
+  status: runtime
+  document_type: runtime_artifact
+  artifact_type: generator_stage
+  task_id: planning-f2c449f66e17c07c
+  story_id: codex-e2e-fixture
+  timeline_id: main
+  volume: 4
+  chapter: 18
+  scene: null
+generator_stage:
+  task_id: planning-f2c449f66e17c07c
+  status: passed
+  stage: rendered
+  stage_order:
+  - planning_handoff_validation
+  - generator_spec_selection
+  - generator_input_validation
+  - skeleton_validation
+  - generator_rendering
+  - coverage_canonicalization
+  - coverage_validation
+  - optional_coverage_only_repair
+  - rendering_validation
+  - stop_before_audit
+  next_stage: audit
+  rendering_executed: true
+  audit_executed: false
+  stop_reason: STOP_BEFORE_AUDIT
+  executor:
+    backend: deterministic-generator-test
+    deterministic_test_backend: true
+    real_stage_execution: false
+  coverage_repair:
+    attempted: false
+    applied: false
+    attempt_count: 1
+    contract_version: generator-draft-coverage-v1.0

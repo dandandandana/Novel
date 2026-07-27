@@ -1,0 +1,57 @@
+metadata:
+  outline_level: chapter
+  volume: 4
+  chapter: 18
+  title: 战后修正期
+  story_id: other-story
+  timeline_id: main
+  document_type: outline
+  version: '1.0'
+  status: active
+  outline_id: volume-04-chapter-018
+  source_file: tests/fixtures/outline/multi-level.md
+  source_span: lines-21-31
+  created_at: '2026-07-27'
+  updated_at: '2026-07-27'
+  supersedes: null
+  document_key: other-story|main|chapter|4|18||volume-04-chapter-018
+  document_id: outline-chapter-73a78a4c853a-v1.0
+  source_hash: a00ab44830115458b8dc795cee930137d829d2fa64e067a6e810e8054687408c
+outline:
+  summary: ''
+  opening_state: ''
+  required_result: ''
+  ending_state: ''
+  goals: []
+  must_happen: []
+  must_preserve: []
+  should_happen: []
+  may_happen: []
+  must_not_happen: []
+  required_events: []
+  required_order: []
+  required_dialogue: []
+  required_images: []
+  required_reveals: []
+  forbidden_reveals: []
+  character_changes: []
+  relationship_changes: []
+  future_hooks: []
+  nodes:
+  - order: 1
+    title: ''
+    content: 立香报告情况。
+    constraint_kind: ordinary
+    required_result: ''
+    tags: []
+    source_span: null
+    node_id: node-e51422dee805c4e7
+  - order: 2
+    title: ''
+    content: 众人决定休整。
+    constraint_kind: ordinary
+    required_result: ''
+    tags: []
+    source_span: null
+    node_id: node-291ae5a4eb0f315b
+  overrides: []

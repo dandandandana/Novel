@@ -1,0 +1,40 @@
+metadata:
+  document_id: audit-character-v1.0
+  story_id: __shared__
+  timeline_id: global
+  document_type: audit_spec
+  module_type: audit
+  audit_id: audit-character
+  title: 人物一致性审计协议
+  audit_scope: dimension
+  dimension: character
+  task_type: all
+  scene_type: all
+  priority: highest
+  enforcement: mandatory
+  version: '1.0'
+  status: active
+  supersedes: null
+  created_at: '2026-07-26'
+  updated_at: '2026-07-26'
+audit:
+  purpose: 检查人物动机、知识、能力、关系、语气与状态变化是否由当前证据支撑。
+  required_inputs: [writing_context, rendered_draft, current_character_state, relevant_history, active_style_rules]
+  applicable_when: {task_types: [all], scene_types: [all], dimensions: [character]}
+  dimensions: [character]
+  checks:
+  - {check_id: motivation-choice, check_mode: semantic, default_severity: major, description: 行动和选择符合当前动机与压力}
+  - {check_id: knowledge-ability, check_mode: hybrid, default_severity: critical, description: 人物没有越过知识与能力边界}
+  - {check_id: relationship-response, check_mode: semantic, default_severity: moderate, description: 人物回应体现既有关系及本场变化}
+  - {check_id: voice-consistency, check_mode: semantic, default_severity: moderate, description: 言语习惯可辨且不被统一成标准人格}
+  evidence_policy: {required_fields: [draft_spans, source_ids, plan_node_ids], source_trace_required: true}
+  severity_policy: {allowed: [critical, major, moderate, minor, cosmetic], default: major}
+  threshold_policy: {critical_allowed: 0, major_allowed: 0}
+  auto_fix_policy: {critical: false, major: false, moderate: plan_only, minor: local_plan_only, cosmetic: local_plan_only}
+  fallback_policy: {allowed: [ruler, judgment, generator_skeleton, generator_rendering, local_revision, none], default: generator_rendering}
+  rerun_conditions: {canon_or_state_conflict: ruler, core_motivation_failure: judgment, action_choice_failure: generator_skeleton, local_voice_failure: generator_rendering}
+  preserve_mandatory_checks: true
+  prohibited_fixes: [替人物定义未意识到的情绪, 修改人物卡以迁就草稿, 用口癖掩盖人物同质化]
+  report_contract: {dimension: character, evidence_required: true}
+  revision_contract: {major_fallback: judgment, preserve: [既有动机, 知识边界, 关系阶段]}
+  completion_criteria: [每项人物判断均可追溯到状态或文本证据, 人物差异不只依赖口癖]

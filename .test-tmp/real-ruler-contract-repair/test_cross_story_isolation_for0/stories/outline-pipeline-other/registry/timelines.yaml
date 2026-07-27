@@ -1,0 +1,5 @@
+timelines:
+- story_id: outline-pipeline-other
+  timeline_id: main
+  name: 主世界线
+  status: active

@@ -1,0 +1,17 @@
+versions:
+- document_family: outline:other-story|main|series||||main
+  current: outline-series-6b1e1de95f6c-v1.0
+  supersedes: []
+  reason: Outline MVP 导入或显式版本更新
+- document_family: outline:other-story|main|volume|4|||volume-04
+  current: outline-volume-4626bc2b3106-v1.0
+  supersedes: []
+  reason: Outline MVP 导入或显式版本更新
+- document_family: outline:other-story|main|chapter|4|18||volume-04-chapter-018
+  current: outline-chapter-73a78a4c853a-v1.0
+  supersedes: []
+  reason: Outline MVP 导入或显式版本更新
+- document_family: outline:other-story|main|scene|4|18|2|volume-04-chapter-018-scene-002
+  current: outline-scene-9b8fb29a2928-v1.0
+  supersedes: []
+  reason: Outline MVP 导入或显式版本更新

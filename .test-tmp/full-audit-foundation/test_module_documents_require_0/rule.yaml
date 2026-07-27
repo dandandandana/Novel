@@ -1,0 +1,8 @@
+metadata:
+  document_type: rule
+  status: active
+  story_id: s
+  timeline_id: main
+  title: 规则
+  version: '1.0'
+rule: {}

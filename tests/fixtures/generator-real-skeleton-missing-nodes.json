@@ -1,0 +1,24 @@
+{
+  "fixture_metadata": {
+    "source_run": "e2e-20260727-real-03-final",
+    "source_response_sha256": "e25bf507fa998847ede50cd2e49549ea3caa09d56abb1e389cd07626a5906ae3",
+    "sanitized": true,
+    "preserved_failure": "draft_coverage was a naked list, so draft_coverage.nodes was missing"
+  },
+  "skeleton_output": {
+    "content": "立香等人返回迦勒底，在报告区交代了能够确认的情况。众人据此维持警戒，转入遗物研究。",
+    "draft_coverage": [
+      {
+        "plan_node_id": "node-redacted-01",
+        "outline_node_id": "node-redacted-01",
+        "importance": "B",
+        "treatment": "merge",
+        "status": "merged",
+        "content_span": {"start": 0, "end": 43},
+        "actual_size": 43,
+        "deviations": [],
+        "source_trace": ["sanitized-source"]
+      }
+    ]
+  }
+}

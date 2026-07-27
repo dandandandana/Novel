@@ -1,0 +1,373 @@
+stage: skeleton
+draft_coverage:
+  nodes:
+  - plan_node_id: plan-node-01
+    outline_node_ids:
+    - node-d6b693dc2d1fb9b8
+    importance: B
+    treatment: compress
+    merge_with: null
+    budget:
+      planned_chars: 200
+      max_sentences: 3
+      max_paragraphs: 1
+      relative_weight: 2
+    authorization: compression_only
+    status: compressed
+    output_spans:
+    - start: 0
+      end: 60
+    actual_size: 60
+    deviations: []
+    source_trace:
+    - outline_level: series
+      document_key: outline-pipeline-fixture|main|series||||main
+      document_id: outline-series-eeeadcb40d7a-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\series\main.yaml
+      source_file: .test-tmp/full-coverage-closure/test_sanitized_real_failure_sh0/outline-pipeline-fixture-series.txt
+      version: '1.0'
+    - outline_level: volume
+      document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+      document_id: outline-volume-e0ab32dd1165-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+      source_file: .test-tmp/full-coverage-closure/test_sanitized_real_failure_sh0/outline-pipeline-fixture-volume.txt
+      version: '1.0'
+    - outline_level: chapter
+      document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+      document_id: outline-chapter-0c9b429958be-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+      source_file: tests/fixtures/planning/postwar-chapter.txt
+      version: '1.0'
+  - plan_node_id: plan-node-02
+    outline_node_ids:
+    - node-a0afd11cf561ee82
+    importance: B
+    treatment: merge
+    merge_with: plan-node-01
+    budget:
+      planned_chars: 300
+      max_sentences: 3
+      max_paragraphs: 1
+      relative_weight: 3
+    authorization: compression_only
+    status: merged
+    output_spans:
+    - start: 0
+      end: 60
+    actual_size: 60
+    deviations: []
+    source_trace:
+    - outline_level: series
+      document_key: outline-pipeline-fixture|main|series||||main
+      document_id: outline-series-eeeadcb40d7a-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\series\main.yaml
+      source_file: .test-tmp/full-coverage-closure/test_sanitized_real_failure_sh0/outline-pipeline-fixture-series.txt
+      version: '1.0'
+    - outline_level: volume
+      document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+      document_id: outline-volume-e0ab32dd1165-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+      source_file: .test-tmp/full-coverage-closure/test_sanitized_real_failure_sh0/outline-pipeline-fixture-volume.txt
+      version: '1.0'
+    - outline_level: chapter
+      document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+      document_id: outline-chapter-0c9b429958be-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+      source_file: tests/fixtures/planning/postwar-chapter.txt
+      version: '1.0'
+  - plan_node_id: plan-node-03
+    outline_node_ids:
+    - node-812ed9dc14a0f5c1
+    importance: A
+    treatment: preserve
+    merge_with: null
+    budget:
+      planned_chars: 500
+      max_sentences: 8
+      max_paragraphs: 3
+      relative_weight: 5
+    authorization: preserve_only
+    status: covered
+    output_spans:
+    - start: 62
+      end: 312
+    actual_size: 250
+    deviations: []
+    source_trace:
+    - outline_level: series
+      document_key: outline-pipeline-fixture|main|series||||main
+      document_id: outline-series-eeeadcb40d7a-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\series\main.yaml
+      source_file: .test-tmp/full-coverage-closure/test_sanitized_real_failure_sh0/outline-pipeline-fixture-series.txt
+      version: '1.0'
+    - outline_level: volume
+      document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+      document_id: outline-volume-e0ab32dd1165-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+      source_file: .test-tmp/full-coverage-closure/test_sanitized_real_failure_sh0/outline-pipeline-fixture-volume.txt
+      version: '1.0'
+    - outline_level: chapter
+      document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+      document_id: outline-chapter-0c9b429958be-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+      source_file: tests/fixtures/planning/postwar-chapter.txt
+      version: '1.0'
+  - plan_node_id: plan-node-04
+    outline_node_ids:
+    - node-83a83b135f6b8ff2
+    importance: A
+    treatment: preserve
+    merge_with: null
+    budget:
+      planned_chars: 500
+      max_sentences: 8
+      max_paragraphs: 3
+      relative_weight: 5
+    authorization: preserve_only
+    status: covered
+    output_spans:
+    - start: 314
+      end: 564
+    actual_size: 250
+    deviations: []
+    source_trace:
+    - outline_level: series
+      document_key: outline-pipeline-fixture|main|series||||main
+      document_id: outline-series-eeeadcb40d7a-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\series\main.yaml
+      source_file: .test-tmp/full-coverage-closure/test_sanitized_real_failure_sh0/outline-pipeline-fixture-series.txt
+      version: '1.0'
+    - outline_level: volume
+      document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+      document_id: outline-volume-e0ab32dd1165-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+      source_file: .test-tmp/full-coverage-closure/test_sanitized_real_failure_sh0/outline-pipeline-fixture-volume.txt
+      version: '1.0'
+    - outline_level: chapter
+      document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+      document_id: outline-chapter-0c9b429958be-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+      source_file: tests/fixtures/planning/postwar-chapter.txt
+      version: '1.0'
+  - plan_node_id: plan-node-05
+    outline_node_ids:
+    - node-39ecdeec302482c7
+    importance: A
+    treatment: preserve
+    merge_with: null
+    budget:
+      planned_chars: 500
+      max_sentences: 8
+      max_paragraphs: 3
+      relative_weight: 5
+    authorization: preserve_only
+    status: covered
+    output_spans:
+    - start: 566
+      end: 816
+    actual_size: 250
+    deviations: []
+    source_trace:
+    - outline_level: series
+      document_key: outline-pipeline-fixture|main|series||||main
+      document_id: outline-series-eeeadcb40d7a-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\series\main.yaml
+      source_file: .test-tmp/full-coverage-closure/test_sanitized_real_failure_sh0/outline-pipeline-fixture-series.txt
+      version: '1.0'
+    - outline_level: volume
+      document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+      document_id: outline-volume-e0ab32dd1165-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+      source_file: .test-tmp/full-coverage-closure/test_sanitized_real_failure_sh0/outline-pipeline-fixture-volume.txt
+      version: '1.0'
+    - outline_level: chapter
+      document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+      document_id: outline-chapter-0c9b429958be-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+      source_file: tests/fixtures/planning/postwar-chapter.txt
+      version: '1.0'
+  - plan_node_id: plan-node-06
+    outline_node_ids:
+    - node-be3b75eb4d74c77f
+    importance: B
+    treatment: compress
+    merge_with: null
+    budget:
+      planned_chars: 200
+      max_sentences: 3
+      max_paragraphs: 1
+      relative_weight: 2
+    authorization: compression_only
+    status: compressed
+    output_spans:
+    - start: 818
+      end: 878
+    actual_size: 60
+    deviations: []
+    source_trace:
+    - outline_level: series
+      document_key: outline-pipeline-fixture|main|series||||main
+      document_id: outline-series-eeeadcb40d7a-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\series\main.yaml
+      source_file: .test-tmp/full-coverage-closure/test_sanitized_real_failure_sh0/outline-pipeline-fixture-series.txt
+      version: '1.0'
+    - outline_level: volume
+      document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+      document_id: outline-volume-e0ab32dd1165-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+      source_file: .test-tmp/full-coverage-closure/test_sanitized_real_failure_sh0/outline-pipeline-fixture-volume.txt
+      version: '1.0'
+    - outline_level: chapter
+      document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+      document_id: outline-chapter-0c9b429958be-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+      source_file: tests/fixtures/planning/postwar-chapter.txt
+      version: '1.0'
+  - plan_node_id: plan-node-07
+    outline_node_ids:
+    - node-b742f086891d178a
+    importance: A
+    treatment: preserve
+    merge_with: null
+    budget:
+      planned_chars: 500
+      max_sentences: 8
+      max_paragraphs: 3
+      relative_weight: 5
+    authorization: controlled_enhancement
+    status: covered
+    output_spans:
+    - start: 880
+      end: 1130
+    actual_size: 250
+    deviations: []
+    source_trace:
+    - outline_level: series
+      document_key: outline-pipeline-fixture|main|series||||main
+      document_id: outline-series-eeeadcb40d7a-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\series\main.yaml
+      source_file: .test-tmp/full-coverage-closure/test_sanitized_real_failure_sh0/outline-pipeline-fixture-series.txt
+      version: '1.0'
+    - outline_level: volume
+      document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+      document_id: outline-volume-e0ab32dd1165-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+      source_file: .test-tmp/full-coverage-closure/test_sanitized_real_failure_sh0/outline-pipeline-fixture-volume.txt
+      version: '1.0'
+    - outline_level: chapter
+      document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+      document_id: outline-chapter-0c9b429958be-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+      source_file: tests/fixtures/planning/postwar-chapter.txt
+      version: '1.0'
+  - plan_node_id: plan-node-08
+    outline_node_ids:
+    - node-d868fb89a1779853
+    importance: S
+    treatment: expand
+    merge_with: null
+    budget:
+      planned_chars: 800
+      max_sentences: 18
+      max_paragraphs: 7
+      relative_weight: 8
+    authorization: core_enhancement
+    status: covered
+    output_spans:
+    - start: 1132
+      end: 1708
+    actual_size: 576
+    deviations: []
+    source_trace:
+    - outline_level: series
+      document_key: outline-pipeline-fixture|main|series||||main
+      document_id: outline-series-eeeadcb40d7a-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\series\main.yaml
+      source_file: .test-tmp/full-coverage-closure/test_sanitized_real_failure_sh0/outline-pipeline-fixture-series.txt
+      version: '1.0'
+    - outline_level: volume
+      document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+      document_id: outline-volume-e0ab32dd1165-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+      source_file: .test-tmp/full-coverage-closure/test_sanitized_real_failure_sh0/outline-pipeline-fixture-volume.txt
+      version: '1.0'
+    - outline_level: chapter
+      document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+      document_id: outline-chapter-0c9b429958be-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+      source_file: tests/fixtures/planning/postwar-chapter.txt
+      version: '1.0'
+  - plan_node_id: plan-node-09
+    outline_node_ids:
+    - node-f19f741161dbb98e
+    importance: B
+    treatment: merge
+    merge_with: plan-node-10
+    budget:
+      planned_chars: 300
+      max_sentences: 3
+      max_paragraphs: 1
+      relative_weight: 3
+    authorization: compression_only
+    status: merged
+    output_spans:
+    - start: 1710
+      end: 1770
+    actual_size: 60
+    deviations: []
+    source_trace:
+    - outline_level: series
+      document_key: outline-pipeline-fixture|main|series||||main
+      document_id: outline-series-eeeadcb40d7a-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\series\main.yaml
+      source_file: .test-tmp/full-coverage-closure/test_sanitized_real_failure_sh0/outline-pipeline-fixture-series.txt
+      version: '1.0'
+    - outline_level: volume
+      document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+      document_id: outline-volume-e0ab32dd1165-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+      source_file: .test-tmp/full-coverage-closure/test_sanitized_real_failure_sh0/outline-pipeline-fixture-volume.txt
+      version: '1.0'
+    - outline_level: chapter
+      document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+      document_id: outline-chapter-0c9b429958be-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+      source_file: tests/fixtures/planning/postwar-chapter.txt
+      version: '1.0'
+  - plan_node_id: plan-node-10
+    outline_node_ids:
+    - node-f40721d0bf13492e
+    importance: B
+    treatment: compress
+    merge_with: null
+    budget:
+      planned_chars: 200
+      max_sentences: 3
+      max_paragraphs: 1
+      relative_weight: 2
+    authorization: compression_only
+    status: compressed
+    output_spans:
+    - start: 1710
+      end: 1770
+    actual_size: 60
+    deviations: []
+    source_trace:
+    - outline_level: series
+      document_key: outline-pipeline-fixture|main|series||||main
+      document_id: outline-series-eeeadcb40d7a-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\series\main.yaml
+      source_file: .test-tmp/full-coverage-closure/test_sanitized_real_failure_sh0/outline-pipeline-fixture-series.txt
+      version: '1.0'
+    - outline_level: volume
+      document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+      document_id: outline-volume-e0ab32dd1165-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+      source_file: .test-tmp/full-coverage-closure/test_sanitized_real_failure_sh0/outline-pipeline-fixture-volume.txt
+      version: '1.0'
+    - outline_level: chapter
+      document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+      document_id: outline-chapter-0c9b429958be-v1.0
+      path: D:\Novel\.test-tmp\full-coverage-closure\test_sanitized_real_failure_sh0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+      source_file: tests/fixtures/planning/postwar-chapter.txt
+      version: '1.0'

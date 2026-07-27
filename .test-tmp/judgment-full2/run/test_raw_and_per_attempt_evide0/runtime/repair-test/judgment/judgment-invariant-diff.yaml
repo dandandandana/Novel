@@ -1,0 +1,16 @@
+judgment_invariant_diff:
+  chapter_core_changed: false
+  scene_count_changed: false
+  scene_order_changed: false
+  node_order_changed: false
+  importance_changed: false
+  node7_information_release_changed: false
+  node8_priority_changed: false
+  merge_mapping_changed: false
+  compression_mapping_changed: false
+  relative_weight_changed: false
+  forbidden_reveals_changed: false
+  protected_elements_changed: false
+  allowed_error_paths:
+  - outline_coverage.nodes[0].disposition
+  semantic_drift: false

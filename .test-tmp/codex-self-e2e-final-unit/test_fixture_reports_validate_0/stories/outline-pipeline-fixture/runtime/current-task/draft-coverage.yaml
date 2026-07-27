@@ -1,0 +1,934 @@
+metadata:
+  status: runtime
+  document_type: runtime_artifact
+  artifact_type: draft_coverage
+  task_id: planning-9776cfec4664d2f4
+  story_id: outline-pipeline-fixture
+  timeline_id: main
+  volume: 4
+  chapter: 18
+  scene: null
+draft_coverage:
+  task_id: planning-9776cfec4664d2f4
+  skeleton:
+    coverage:
+      task_id: planning-9776cfec4664d2f4
+      stage: skeleton
+      nodes:
+      - plan_node_id: plan-node-01
+        outline_node_ids:
+        - node-d6b693dc2d1fb9b8
+        importance: B
+        treatment: compress
+        budget:
+          planned_chars: 200
+          max_sentences: 3
+          max_paragraphs: 1
+          relative_weight: 2
+        authorization: compression_only
+        status: compressed
+        output_spans:
+        - start: 0
+          end: 60
+        actual_size: 60
+        deviations: []
+        source_trace:
+        - outline_level: series
+          document_key: outline-pipeline-fixture|main|series||||main
+          document_id: outline-series-eeeadcb40d7a-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\series\main.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-series.txt
+          version: '1.0'
+        - outline_level: volume
+          document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+          document_id: outline-volume-e0ab32dd1165-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-volume.txt
+          version: '1.0'
+        - outline_level: chapter
+          document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          document_id: outline-chapter-0c9b429958be-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          source_file: tests/fixtures/planning/postwar-chapter.txt
+          version: '1.0'
+      - plan_node_id: plan-node-02
+        outline_node_ids:
+        - node-a0afd11cf561ee82
+        importance: B
+        treatment: merge
+        budget:
+          planned_chars: 300
+          max_sentences: 3
+          max_paragraphs: 1
+          relative_weight: 3
+        authorization: compression_only
+        status: merged
+        output_spans:
+        - start: 0
+          end: 60
+        actual_size: 60
+        deviations: []
+        source_trace:
+        - outline_level: series
+          document_key: outline-pipeline-fixture|main|series||||main
+          document_id: outline-series-eeeadcb40d7a-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\series\main.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-series.txt
+          version: '1.0'
+        - outline_level: volume
+          document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+          document_id: outline-volume-e0ab32dd1165-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-volume.txt
+          version: '1.0'
+        - outline_level: chapter
+          document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          document_id: outline-chapter-0c9b429958be-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          source_file: tests/fixtures/planning/postwar-chapter.txt
+          version: '1.0'
+      - plan_node_id: plan-node-03
+        outline_node_ids:
+        - node-812ed9dc14a0f5c1
+        importance: A
+        treatment: preserve
+        budget:
+          planned_chars: 500
+          max_sentences: 8
+          max_paragraphs: 3
+          relative_weight: 5
+        authorization: preserve_only
+        status: covered
+        output_spans:
+        - start: 62
+          end: 312
+        actual_size: 250
+        deviations: []
+        source_trace:
+        - outline_level: series
+          document_key: outline-pipeline-fixture|main|series||||main
+          document_id: outline-series-eeeadcb40d7a-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\series\main.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-series.txt
+          version: '1.0'
+        - outline_level: volume
+          document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+          document_id: outline-volume-e0ab32dd1165-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-volume.txt
+          version: '1.0'
+        - outline_level: chapter
+          document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          document_id: outline-chapter-0c9b429958be-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          source_file: tests/fixtures/planning/postwar-chapter.txt
+          version: '1.0'
+      - plan_node_id: plan-node-04
+        outline_node_ids:
+        - node-83a83b135f6b8ff2
+        importance: A
+        treatment: preserve
+        budget:
+          planned_chars: 500
+          max_sentences: 8
+          max_paragraphs: 3
+          relative_weight: 5
+        authorization: preserve_only
+        status: covered
+        output_spans:
+        - start: 314
+          end: 564
+        actual_size: 250
+        deviations: []
+        source_trace:
+        - outline_level: series
+          document_key: outline-pipeline-fixture|main|series||||main
+          document_id: outline-series-eeeadcb40d7a-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\series\main.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-series.txt
+          version: '1.0'
+        - outline_level: volume
+          document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+          document_id: outline-volume-e0ab32dd1165-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-volume.txt
+          version: '1.0'
+        - outline_level: chapter
+          document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          document_id: outline-chapter-0c9b429958be-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          source_file: tests/fixtures/planning/postwar-chapter.txt
+          version: '1.0'
+      - plan_node_id: plan-node-05
+        outline_node_ids:
+        - node-39ecdeec302482c7
+        importance: A
+        treatment: preserve
+        budget:
+          planned_chars: 500
+          max_sentences: 8
+          max_paragraphs: 3
+          relative_weight: 5
+        authorization: preserve_only
+        status: covered
+        output_spans:
+        - start: 566
+          end: 816
+        actual_size: 250
+        deviations: []
+        source_trace:
+        - outline_level: series
+          document_key: outline-pipeline-fixture|main|series||||main
+          document_id: outline-series-eeeadcb40d7a-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\series\main.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-series.txt
+          version: '1.0'
+        - outline_level: volume
+          document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+          document_id: outline-volume-e0ab32dd1165-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-volume.txt
+          version: '1.0'
+        - outline_level: chapter
+          document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          document_id: outline-chapter-0c9b429958be-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          source_file: tests/fixtures/planning/postwar-chapter.txt
+          version: '1.0'
+      - plan_node_id: plan-node-06
+        outline_node_ids:
+        - node-be3b75eb4d74c77f
+        importance: B
+        treatment: compress
+        budget:
+          planned_chars: 200
+          max_sentences: 3
+          max_paragraphs: 1
+          relative_weight: 2
+        authorization: compression_only
+        status: compressed
+        output_spans:
+        - start: 818
+          end: 878
+        actual_size: 60
+        deviations: []
+        source_trace:
+        - outline_level: series
+          document_key: outline-pipeline-fixture|main|series||||main
+          document_id: outline-series-eeeadcb40d7a-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\series\main.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-series.txt
+          version: '1.0'
+        - outline_level: volume
+          document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+          document_id: outline-volume-e0ab32dd1165-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-volume.txt
+          version: '1.0'
+        - outline_level: chapter
+          document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          document_id: outline-chapter-0c9b429958be-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          source_file: tests/fixtures/planning/postwar-chapter.txt
+          version: '1.0'
+      - plan_node_id: plan-node-07
+        outline_node_ids:
+        - node-b742f086891d178a
+        importance: A
+        treatment: preserve
+        budget:
+          planned_chars: 500
+          max_sentences: 8
+          max_paragraphs: 3
+          relative_weight: 5
+        authorization: controlled_enhancement
+        status: covered
+        output_spans:
+        - start: 880
+          end: 1130
+        actual_size: 250
+        deviations: []
+        source_trace:
+        - outline_level: series
+          document_key: outline-pipeline-fixture|main|series||||main
+          document_id: outline-series-eeeadcb40d7a-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\series\main.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-series.txt
+          version: '1.0'
+        - outline_level: volume
+          document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+          document_id: outline-volume-e0ab32dd1165-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-volume.txt
+          version: '1.0'
+        - outline_level: chapter
+          document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          document_id: outline-chapter-0c9b429958be-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          source_file: tests/fixtures/planning/postwar-chapter.txt
+          version: '1.0'
+      - plan_node_id: plan-node-08
+        outline_node_ids:
+        - node-d868fb89a1779853
+        importance: S
+        treatment: expand
+        budget:
+          planned_chars: 800
+          max_sentences: 18
+          max_paragraphs: 7
+          relative_weight: 8
+        authorization: core_enhancement
+        status: covered
+        output_spans:
+        - start: 1132
+          end: 1708
+        actual_size: 576
+        deviations: []
+        source_trace:
+        - outline_level: series
+          document_key: outline-pipeline-fixture|main|series||||main
+          document_id: outline-series-eeeadcb40d7a-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\series\main.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-series.txt
+          version: '1.0'
+        - outline_level: volume
+          document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+          document_id: outline-volume-e0ab32dd1165-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-volume.txt
+          version: '1.0'
+        - outline_level: chapter
+          document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          document_id: outline-chapter-0c9b429958be-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          source_file: tests/fixtures/planning/postwar-chapter.txt
+          version: '1.0'
+      - plan_node_id: plan-node-09
+        outline_node_ids:
+        - node-f19f741161dbb98e
+        importance: B
+        treatment: merge
+        budget:
+          planned_chars: 300
+          max_sentences: 3
+          max_paragraphs: 1
+          relative_weight: 3
+        authorization: compression_only
+        status: merged
+        output_spans:
+        - start: 1710
+          end: 1770
+        actual_size: 60
+        deviations: []
+        source_trace:
+        - outline_level: series
+          document_key: outline-pipeline-fixture|main|series||||main
+          document_id: outline-series-eeeadcb40d7a-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\series\main.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-series.txt
+          version: '1.0'
+        - outline_level: volume
+          document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+          document_id: outline-volume-e0ab32dd1165-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-volume.txt
+          version: '1.0'
+        - outline_level: chapter
+          document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          document_id: outline-chapter-0c9b429958be-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          source_file: tests/fixtures/planning/postwar-chapter.txt
+          version: '1.0'
+      - plan_node_id: plan-node-10
+        outline_node_ids:
+        - node-f40721d0bf13492e
+        importance: B
+        treatment: compress
+        budget:
+          planned_chars: 200
+          max_sentences: 3
+          max_paragraphs: 1
+          relative_weight: 2
+        authorization: compression_only
+        status: compressed
+        output_spans:
+        - start: 1710
+          end: 1770
+        actual_size: 60
+        deviations: []
+        source_trace:
+        - outline_level: series
+          document_key: outline-pipeline-fixture|main|series||||main
+          document_id: outline-series-eeeadcb40d7a-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\series\main.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-series.txt
+          version: '1.0'
+        - outline_level: volume
+          document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+          document_id: outline-volume-e0ab32dd1165-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-volume.txt
+          version: '1.0'
+        - outline_level: chapter
+          document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          document_id: outline-chapter-0c9b429958be-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          source_file: tests/fixtures/planning/postwar-chapter.txt
+          version: '1.0'
+      inherited_from_skeleton: null
+    budget_validation:
+      total_target: 4000
+      total_actual: 1876
+      tolerance: 0.35
+      by_node:
+      - node_id: plan-node-01
+        importance: B
+        planned: 200
+        actual: 60
+        ratio: 0.3
+        status: within_budget
+      - node_id: plan-node-02
+        importance: B
+        planned: 300
+        actual: 60
+        ratio: 0.2
+        status: within_budget
+      - node_id: plan-node-03
+        importance: A
+        planned: 500
+        actual: 250
+        ratio: 0.5
+        status: within_budget
+      - node_id: plan-node-04
+        importance: A
+        planned: 500
+        actual: 250
+        ratio: 0.5
+        status: within_budget
+      - node_id: plan-node-05
+        importance: A
+        planned: 500
+        actual: 250
+        ratio: 0.5
+        status: within_budget
+      - node_id: plan-node-06
+        importance: B
+        planned: 200
+        actual: 60
+        ratio: 0.3
+        status: within_budget
+      - node_id: plan-node-07
+        importance: A
+        planned: 500
+        actual: 250
+        ratio: 0.5
+        status: within_budget
+      - node_id: plan-node-08
+        importance: S
+        planned: 800
+        actual: 576
+        ratio: 0.72
+        status: within_budget
+      - node_id: plan-node-09
+        importance: B
+        planned: 300
+        actual: 60
+        ratio: 0.2
+        status: within_budget
+      - node_id: plan-node-10
+        importance: B
+        planned: 200
+        actual: 60
+        ratio: 0.3
+        status: within_budget
+      stage: skeleton
+    declarations:
+      must_happen_ids: []
+      forbidden_reveals_absent: true
+      introduced_settings: []
+      relationship_changes: []
+      introduced_symbols: []
+      introduced_memories: []
+      workflow_exposed: false
+    factual_events:
+    - plan_node_id: plan-node-01
+      event: 立香等人被传送回迦勒底，报告了情况。
+    - plan_node_id: plan-node-02
+      event: 奥尔加玛丽总结为第一次和神琦灰交手，称她深不可测。
+    - plan_node_id: plan-node-03
+      event: 休整期慢慢休整，奥尔加玛丽和爱尔奎特，雅典娜等人研究未来文明的东西，发现了能够操纵时空的悖论引擎，利用资源着手研究。
+    - plan_node_id: plan-node-04
+      event: 奥尔加玛丽表示收到了一封署名卡莲·奥尔黛西雅的人的信，士郎很惊讶，他觉得卡莲可能在享受废土生活呢。卡莲表示自己的好哥哥把自己忘了，她此时估计已经在某个特异点了。
+    - plan_node_id: plan-node-05
+      event: 原版神琦灰正面给立香下战书，表示自己的御主纳鲁巴列克才是合格的御主（纳鲁巴列克在录像那里表示很无语），第二特异点需要她过来。
+    - plan_node_id: plan-node-06
+      event: 士郎很疑惑为什么Alterego言峰士郎和Alterego阿尔托莉雅不能直接进行灵子转移。
+    - plan_node_id: plan-node-07
+      event: 神琦灰解释自己把这项技术给故尊复现锁死了，同时解释故尊复现为什么会存在：自己因为热爱人类，导致自己自杀，根源过度思念自己产生了故尊复现。
+    - plan_node_id: plan-node-08
+      event: 并不算刻不容缓，立香和大家选择了休整接近两个月的时间，期间立香和士郎互诉心意：立香表示自己目前想要做的事情是不辜负大家的努力，如果可以就拯救世界，士郎表示自己一直在寻找答案，为什么自己要这样活着。立香说士郎你自己知道你本身就在寻找答案的过程中活了下来不是吗，既然如此就对自己好一点，同时表示自己也是经常有些小错误会犯错的类型，士郎认可立香对自己的总结，在气氛合适的情况下二人确定关系。
+    - plan_node_id: plan-node-09
+      event: 立香在修正完临行前一周进行英灵召唤，召唤了第一特异点的千子村正（女）作为助力。
+    - plan_node_id: plan-node-10
+      event: 千子村正一眼就看出来立香和士郎确定关系了，调侃了几句训练去了，准备进发下一个特异点。
+  rendering:
+    coverage:
+      task_id: planning-9776cfec4664d2f4
+      stage: rendering
+      nodes:
+      - plan_node_id: plan-node-01
+        outline_node_ids:
+        - node-d6b693dc2d1fb9b8
+        importance: B
+        treatment: compress
+        budget:
+          planned_chars: 200
+          max_sentences: 3
+          max_paragraphs: 1
+          relative_weight: 2
+        authorization: compression_only
+        status: compressed
+        output_spans:
+        - start: 0
+          end: 60
+        actual_size: 60
+        deviations: []
+        source_trace:
+        - outline_level: series
+          document_key: outline-pipeline-fixture|main|series||||main
+          document_id: outline-series-eeeadcb40d7a-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\series\main.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-series.txt
+          version: '1.0'
+        - outline_level: volume
+          document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+          document_id: outline-volume-e0ab32dd1165-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-volume.txt
+          version: '1.0'
+        - outline_level: chapter
+          document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          document_id: outline-chapter-0c9b429958be-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          source_file: tests/fixtures/planning/postwar-chapter.txt
+          version: '1.0'
+      - plan_node_id: plan-node-02
+        outline_node_ids:
+        - node-a0afd11cf561ee82
+        importance: B
+        treatment: merge
+        budget:
+          planned_chars: 300
+          max_sentences: 3
+          max_paragraphs: 1
+          relative_weight: 3
+        authorization: compression_only
+        status: merged
+        output_spans:
+        - start: 0
+          end: 60
+        actual_size: 60
+        deviations: []
+        source_trace:
+        - outline_level: series
+          document_key: outline-pipeline-fixture|main|series||||main
+          document_id: outline-series-eeeadcb40d7a-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\series\main.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-series.txt
+          version: '1.0'
+        - outline_level: volume
+          document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+          document_id: outline-volume-e0ab32dd1165-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-volume.txt
+          version: '1.0'
+        - outline_level: chapter
+          document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          document_id: outline-chapter-0c9b429958be-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          source_file: tests/fixtures/planning/postwar-chapter.txt
+          version: '1.0'
+      - plan_node_id: plan-node-03
+        outline_node_ids:
+        - node-812ed9dc14a0f5c1
+        importance: A
+        treatment: preserve
+        budget:
+          planned_chars: 500
+          max_sentences: 8
+          max_paragraphs: 3
+          relative_weight: 5
+        authorization: preserve_only
+        status: covered
+        output_spans:
+        - start: 62
+          end: 312
+        actual_size: 250
+        deviations: []
+        source_trace:
+        - outline_level: series
+          document_key: outline-pipeline-fixture|main|series||||main
+          document_id: outline-series-eeeadcb40d7a-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\series\main.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-series.txt
+          version: '1.0'
+        - outline_level: volume
+          document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+          document_id: outline-volume-e0ab32dd1165-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-volume.txt
+          version: '1.0'
+        - outline_level: chapter
+          document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          document_id: outline-chapter-0c9b429958be-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          source_file: tests/fixtures/planning/postwar-chapter.txt
+          version: '1.0'
+      - plan_node_id: plan-node-04
+        outline_node_ids:
+        - node-83a83b135f6b8ff2
+        importance: A
+        treatment: preserve
+        budget:
+          planned_chars: 500
+          max_sentences: 8
+          max_paragraphs: 3
+          relative_weight: 5
+        authorization: preserve_only
+        status: covered
+        output_spans:
+        - start: 314
+          end: 564
+        actual_size: 250
+        deviations: []
+        source_trace:
+        - outline_level: series
+          document_key: outline-pipeline-fixture|main|series||||main
+          document_id: outline-series-eeeadcb40d7a-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\series\main.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-series.txt
+          version: '1.0'
+        - outline_level: volume
+          document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+          document_id: outline-volume-e0ab32dd1165-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-volume.txt
+          version: '1.0'
+        - outline_level: chapter
+          document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          document_id: outline-chapter-0c9b429958be-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          source_file: tests/fixtures/planning/postwar-chapter.txt
+          version: '1.0'
+      - plan_node_id: plan-node-05
+        outline_node_ids:
+        - node-39ecdeec302482c7
+        importance: A
+        treatment: preserve
+        budget:
+          planned_chars: 500
+          max_sentences: 8
+          max_paragraphs: 3
+          relative_weight: 5
+        authorization: preserve_only
+        status: covered
+        output_spans:
+        - start: 566
+          end: 816
+        actual_size: 250
+        deviations: []
+        source_trace:
+        - outline_level: series
+          document_key: outline-pipeline-fixture|main|series||||main
+          document_id: outline-series-eeeadcb40d7a-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\series\main.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-series.txt
+          version: '1.0'
+        - outline_level: volume
+          document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+          document_id: outline-volume-e0ab32dd1165-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-volume.txt
+          version: '1.0'
+        - outline_level: chapter
+          document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          document_id: outline-chapter-0c9b429958be-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          source_file: tests/fixtures/planning/postwar-chapter.txt
+          version: '1.0'
+      - plan_node_id: plan-node-06
+        outline_node_ids:
+        - node-be3b75eb4d74c77f
+        importance: B
+        treatment: compress
+        budget:
+          planned_chars: 200
+          max_sentences: 3
+          max_paragraphs: 1
+          relative_weight: 2
+        authorization: compression_only
+        status: compressed
+        output_spans:
+        - start: 818
+          end: 878
+        actual_size: 60
+        deviations: []
+        source_trace:
+        - outline_level: series
+          document_key: outline-pipeline-fixture|main|series||||main
+          document_id: outline-series-eeeadcb40d7a-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\series\main.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-series.txt
+          version: '1.0'
+        - outline_level: volume
+          document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+          document_id: outline-volume-e0ab32dd1165-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-volume.txt
+          version: '1.0'
+        - outline_level: chapter
+          document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          document_id: outline-chapter-0c9b429958be-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          source_file: tests/fixtures/planning/postwar-chapter.txt
+          version: '1.0'
+      - plan_node_id: plan-node-07
+        outline_node_ids:
+        - node-b742f086891d178a
+        importance: A
+        treatment: preserve
+        budget:
+          planned_chars: 500
+          max_sentences: 8
+          max_paragraphs: 3
+          relative_weight: 5
+        authorization: controlled_enhancement
+        status: covered
+        output_spans:
+        - start: 880
+          end: 1185
+        actual_size: 305
+        deviations: []
+        source_trace:
+        - outline_level: series
+          document_key: outline-pipeline-fixture|main|series||||main
+          document_id: outline-series-eeeadcb40d7a-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\series\main.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-series.txt
+          version: '1.0'
+        - outline_level: volume
+          document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+          document_id: outline-volume-e0ab32dd1165-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-volume.txt
+          version: '1.0'
+        - outline_level: chapter
+          document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          document_id: outline-chapter-0c9b429958be-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          source_file: tests/fixtures/planning/postwar-chapter.txt
+          version: '1.0'
+      - plan_node_id: plan-node-08
+        outline_node_ids:
+        - node-d868fb89a1779853
+        importance: S
+        treatment: expand
+        budget:
+          planned_chars: 800
+          max_sentences: 18
+          max_paragraphs: 7
+          relative_weight: 8
+        authorization: core_enhancement
+        status: covered
+        output_spans:
+        - start: 1187
+          end: 1935
+        actual_size: 748
+        deviations: []
+        source_trace:
+        - outline_level: series
+          document_key: outline-pipeline-fixture|main|series||||main
+          document_id: outline-series-eeeadcb40d7a-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\series\main.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-series.txt
+          version: '1.0'
+        - outline_level: volume
+          document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+          document_id: outline-volume-e0ab32dd1165-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-volume.txt
+          version: '1.0'
+        - outline_level: chapter
+          document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          document_id: outline-chapter-0c9b429958be-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          source_file: tests/fixtures/planning/postwar-chapter.txt
+          version: '1.0'
+      - plan_node_id: plan-node-09
+        outline_node_ids:
+        - node-f19f741161dbb98e
+        importance: B
+        treatment: merge
+        budget:
+          planned_chars: 300
+          max_sentences: 3
+          max_paragraphs: 1
+          relative_weight: 3
+        authorization: compression_only
+        status: merged
+        output_spans:
+        - start: 1937
+          end: 1997
+        actual_size: 60
+        deviations: []
+        source_trace:
+        - outline_level: series
+          document_key: outline-pipeline-fixture|main|series||||main
+          document_id: outline-series-eeeadcb40d7a-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\series\main.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-series.txt
+          version: '1.0'
+        - outline_level: volume
+          document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+          document_id: outline-volume-e0ab32dd1165-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-volume.txt
+          version: '1.0'
+        - outline_level: chapter
+          document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          document_id: outline-chapter-0c9b429958be-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          source_file: tests/fixtures/planning/postwar-chapter.txt
+          version: '1.0'
+      - plan_node_id: plan-node-10
+        outline_node_ids:
+        - node-f40721d0bf13492e
+        importance: B
+        treatment: compress
+        budget:
+          planned_chars: 200
+          max_sentences: 3
+          max_paragraphs: 1
+          relative_weight: 2
+        authorization: compression_only
+        status: compressed
+        output_spans:
+        - start: 1937
+          end: 1997
+        actual_size: 60
+        deviations: []
+        source_trace:
+        - outline_level: series
+          document_key: outline-pipeline-fixture|main|series||||main
+          document_id: outline-series-eeeadcb40d7a-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\series\main.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-series.txt
+          version: '1.0'
+        - outline_level: volume
+          document_key: outline-pipeline-fixture|main|volume|4|||volume-04
+          document_id: outline-volume-e0ab32dd1165-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\volumes\volume-04.yaml
+          source_file: .test-tmp/codex-self-e2e-final-unit/test_fixture_reports_validate_0/outline-pipeline-fixture-volume.txt
+          version: '1.0'
+        - outline_level: chapter
+          document_key: outline-pipeline-fixture|main|chapter|4|18||volume-04-chapter-018
+          document_id: outline-chapter-0c9b429958be-v1.0
+          path: D:\Novel\.test-tmp\codex-self-e2e-final-unit\test_fixture_reports_validate_0\stories\outline-pipeline-fixture\outline\chapters\volume-04\chapter-018.yaml
+          source_file: tests/fixtures/planning/postwar-chapter.txt
+          version: '1.0'
+      inherited_from_skeleton: 4c1246cc3f2001787f68050f2a50182897022bdf1f198b9540f915efa48d07e8
+    budget_validation:
+      total_target: 4000
+      total_actual: 2103
+      tolerance: 0.35
+      by_node:
+      - node_id: plan-node-01
+        importance: B
+        planned: 200
+        actual: 60
+        ratio: 0.3
+        status: within_budget
+      - node_id: plan-node-02
+        importance: B
+        planned: 300
+        actual: 60
+        ratio: 0.2
+        status: within_budget
+      - node_id: plan-node-03
+        importance: A
+        planned: 500
+        actual: 250
+        ratio: 0.5
+        status: within_budget
+      - node_id: plan-node-04
+        importance: A
+        planned: 500
+        actual: 250
+        ratio: 0.5
+        status: within_budget
+      - node_id: plan-node-05
+        importance: A
+        planned: 500
+        actual: 250
+        ratio: 0.5
+        status: within_budget
+      - node_id: plan-node-06
+        importance: B
+        planned: 200
+        actual: 60
+        ratio: 0.3
+        status: within_budget
+      - node_id: plan-node-07
+        importance: A
+        planned: 500
+        actual: 305
+        ratio: 0.61
+        status: within_budget
+      - node_id: plan-node-08
+        importance: S
+        planned: 800
+        actual: 748
+        ratio: 0.935
+        status: within_budget
+      - node_id: plan-node-09
+        importance: B
+        planned: 300
+        actual: 60
+        ratio: 0.2
+        status: within_budget
+      - node_id: plan-node-10
+        importance: B
+        planned: 200
+        actual: 60
+        ratio: 0.3
+        status: within_budget
+      stage: rendering
+    declarations:
+      must_happen_ids: []
+      forbidden_reveals_absent: true
+      introduced_settings: []
+      relationship_changes: []
+      introduced_symbols: []
+      introduced_memories: []
+      workflow_exposed: false
+    factual_events:
+    - plan_node_id: plan-node-01
+      event: 立香等人被传送回迦勒底，报告了情况。
+    - plan_node_id: plan-node-02
+      event: 奥尔加玛丽总结为第一次和神琦灰交手，称她深不可测。
+    - plan_node_id: plan-node-03
+      event: 休整期慢慢休整，奥尔加玛丽和爱尔奎特，雅典娜等人研究未来文明的东西，发现了能够操纵时空的悖论引擎，利用资源着手研究。
+    - plan_node_id: plan-node-04
+      event: 奥尔加玛丽表示收到了一封署名卡莲·奥尔黛西雅的人的信，士郎很惊讶，他觉得卡莲可能在享受废土生活呢。卡莲表示自己的好哥哥把自己忘了，她此时估计已经在某个特异点了。
+    - plan_node_id: plan-node-05
+      event: 原版神琦灰正面给立香下战书，表示自己的御主纳鲁巴列克才是合格的御主（纳鲁巴列克在录像那里表示很无语），第二特异点需要她过来。
+    - plan_node_id: plan-node-06
+      event: 士郎很疑惑为什么Alterego言峰士郎和Alterego阿尔托莉雅不能直接进行灵子转移。
+    - plan_node_id: plan-node-07
+      event: 神琦灰解释自己把这项技术给故尊复现锁死了，同时解释故尊复现为什么会存在：自己因为热爱人类，导致自己自杀，根源过度思念自己产生了故尊复现。
+    - plan_node_id: plan-node-08
+      event: 并不算刻不容缓，立香和大家选择了休整接近两个月的时间，期间立香和士郎互诉心意：立香表示自己目前想要做的事情是不辜负大家的努力，如果可以就拯救世界，士郎表示自己一直在寻找答案，为什么自己要这样活着。立香说士郎你自己知道你本身就在寻找答案的过程中活了下来不是吗，既然如此就对自己好一点，同时表示自己也是经常有些小错误会犯错的类型，士郎认可立香对自己的总结，在气氛合适的情况下二人确定关系。
+    - plan_node_id: plan-node-09
+      event: 立香在修正完临行前一周进行英灵召唤，召唤了第一特异点的千子村正（女）作为助力。
+    - plan_node_id: plan-node-10
+      event: 千子村正一眼就看出来立香和士郎确定关系了，调侃了几句训练去了，准备进发下一个特异点。

@@ -1,0 +1,38 @@
+versions:
+- document_family: outline:fixture-story|main|series||||main
+  current: outline-series-564d4f10b2ea-v1.0
+  supersedes: []
+  reason: Outline MVP 导入或显式版本更新
+- document_family: outline:fixture-story|main|volume|4|||volume-04
+  current: outline-volume-2f67ec2b5239-v1.0
+  supersedes: []
+  reason: Outline MVP 导入或显式版本更新
+- document_family: outline:fixture-story|main|chapter|4|18||volume-04-chapter-018
+  current: outline-chapter-dfba324a5fa0-v1.1
+  supersedes:
+  - outline-chapter-dfba324a5fa0-v1.0
+  reason: Outline MVP 导入或显式版本更新
+- document_family: outline:fixture-story|main|scene|4|18|2|volume-04-chapter-018-scene-002
+  current: outline-scene-5e2edcf0f195-v1.0
+  supersedes: []
+  reason: Outline MVP 导入或显式版本更新
+- document_family: outline:fixture-story|main|chapter|4|19||volume-04-chapter-019
+  current: outline-chapter-8d4c7309cc58-v1.0
+  supersedes: []
+  reason: Outline MVP 导入或显式版本更新
+- document_family: outline:fixture-story|alternate|series||||main
+  current: outline-series-aaca81f341d0-v1.0
+  supersedes: []
+  reason: Outline MVP 导入或显式版本更新
+- document_family: outline:fixture-story|alternate|volume|4|||volume-04
+  current: outline-volume-3a6dd99e82f4-v1.0
+  supersedes: []
+  reason: Outline MVP 导入或显式版本更新
+- document_family: outline:fixture-story|alternate|chapter|4|18||volume-04-chapter-018
+  current: outline-chapter-8854ac866942-v1.0
+  supersedes: []
+  reason: Outline MVP 导入或显式版本更新
+- document_family: outline:fixture-story|alternate|scene|4|18|2|volume-04-chapter-018-scene-002
+  current: outline-scene-eadfd9c8bc4e-v1.0
+  supersedes: []
+  reason: Outline MVP 导入或显式版本更新

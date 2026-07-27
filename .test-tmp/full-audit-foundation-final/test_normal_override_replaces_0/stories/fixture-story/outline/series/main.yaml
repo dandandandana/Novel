@@ -1,0 +1,45 @@
+metadata:
+  story_id: fixture-story
+  timeline_id: main
+  document_type: outline
+  outline_level: series
+  outline_id: main
+  title: series
+  volume: null
+  chapter: null
+  scene: null
+  version: '1.0'
+  status: active
+  source_file: .test-tmp/full-audit-foundation-final/test_normal_override_replaces_0/series.yaml
+  source_span: yaml-document-1
+  created_at: '2026-07-26'
+  updated_at: '2026-07-26'
+  supersedes: null
+  document_key: fixture-story|main|series||||main
+  document_id: outline-series-564d4f10b2ea-v1.0
+  source_hash: 4db155eeacf193823db0acc1e493d1c1c29d3b6a246278076ede07e58d0159d2
+outline:
+  summary: ''
+  opening_state: ''
+  required_result: ''
+  ending_state: ''
+  goals: []
+  must_happen: []
+  must_preserve: []
+  should_happen:
+  - content: 旧的普通目标
+    constraint_id: constraint-f2998e9222e634e2
+    order: 1
+  may_happen: []
+  must_not_happen: []
+  required_events: []
+  required_order: []
+  required_dialogue: []
+  required_images: []
+  required_reveals: []
+  forbidden_reveals: []
+  character_changes: []
+  relationship_changes: []
+  future_hooks: []
+  nodes: []
+  overrides: []

@@ -1,0 +1,41 @@
+modules:
+- module_type: rule
+  active_versions:
+  - ruler-global-v1.0
+  - ruler-narrative-information-disclosure-v1.0
+  story_id: codex-e2e-fixture
+  timeline_id: main
+- module_type: judgment_spec
+  active_versions:
+  - judgment-global-v1.1
+  story_id: codex-e2e-fixture
+  timeline_id: main
+- module_type: style_audit
+  active_versions:
+  - style-global-manifest-v1.4
+  story_id: codex-e2e-fixture
+  timeline_id: main
+- module_type: generator_spec
+  active_versions:
+  - generator-global-v1.0
+  - generator-skeleton-v1.0
+  - generator-rendering-v1.0
+  - generator-dialogue-v1.0
+  - generator-action-v1.0
+  - generator-emotion-v1.0
+  - generator-exposition-v1.0
+  story_id: codex-e2e-fixture
+  timeline_id: main
+- module_type: audit_spec
+  active_versions:
+  - audit-master-v1.0
+  - audit-ruler-compliance-v1.0
+  - audit-outline-canon-v1.0
+  - audit-continuity-v1.0
+  - audit-character-v1.0
+  - audit-judgment-execution-v1.0
+  - audit-structure-v1.0
+  - audit-style-v1.0
+  - audit-wording-v1.0
+  story_id: codex-e2e-fixture
+  timeline_id: main

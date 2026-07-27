@@ -1,0 +1,36 @@
+metadata:
+  document_id: generator-emotion-v1.0
+  story_id: __shared__
+  timeline_id: global
+  document_type: generator_spec
+  module_type: generator
+  generator_id: generator-emotion
+  title: Generator 情绪曲线执行协议
+  generator_scope: global
+  task_type: all
+  scene_type: all
+  priority: high
+  enforcement: mandatory
+  version: '1.0'
+  status: active
+  supersedes: null
+  created_at: '2026-07-26'
+  updated_at: '2026-07-26'
+generator:
+  purpose: 让情绪由事件、关系、认知和身体反馈产生，并服从计划中的蓄力、峰值、后果与收束。
+  required_inputs: [generation_plan.chapter_core, generation_plan.scenes, writing_context.character_states]
+  preconditions: [情绪中心与峰值节点已经由 Judgment 确定]
+  stage: {type: protocol}
+  applicable_when: {task_types: [all], scene_types: [all], importance_levels: [S, A, B], treatments: [expand, preserve, compress, merge]}
+  skeleton_protocol: [先写清事件触发、人物反应和选择变化]
+  rendering_protocol: [只在授权节点强化反应延迟、动作偏差、说话节奏和直接后果]
+  dialogue_protocol: [隐藏内心不自动说破]
+  action_protocol: [允许动作承载情绪但不重复心理结论]
+  emotion_protocol: [不以抽象总结替代过程, 不给每段加心理, 不擅自完成长期成长]
+  exposition_protocol: []
+  budget_policy: {b_node_climax_forbidden: true}
+  node_coverage_policy: {peak_node_must_be_visible: true}
+  style_application_policy: {single_emotion_single_expression_preferred: true}
+  output_contract: {applies_to: [skeleton_output, rendering_output], required_evidence: [emotional_effect]}
+  prohibited_actions: [B 节点承担未授权高潮, 无条件暴露隐藏内心, 一次事件治愈长期问题]
+  completion_checks: [强度有变化, 高潮有直接后果, 收束保留余波]

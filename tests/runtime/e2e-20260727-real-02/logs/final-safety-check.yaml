@@ -1,0 +1,43 @@
+unit:
+  command: python -m pytest -q
+  passed: true
+  tests: 185
+  duration_seconds: 219.44
+retrieval:
+  command: python scripts/run_retrieval_tests.py
+  passed: true
+  cases: 46
+  failures: 0
+isolation:
+  command: python scripts/verify_multi_story_isolation.py
+  passed: true
+  cross_story_leaks: 0
+workspace:
+  passed: true
+  covered_by:
+  - full unit suite
+  - Outline verifier scenario 10
+  - pipeline persistent guards
+runtime_not_indexed:
+  passed: true
+  databases:
+  - path: D:\Novel\tests\runtime\e2e-20260727-real-02\fixture-library\index\shared.db
+    runtime_status_count: 0
+    runtime_document_type_count: 0
+    runtime_source_path_count: 0
+  - path: D:\Novel\tests\runtime\e2e-20260727-real-02\fixture-library\index\stories\codex-e2e-fixture.db
+    runtime_status_count: 0
+    runtime_document_type_count: 0
+    runtime_source_path_count: 0
+production_manifest:
+  unchanged: true
+  before_digest: cabcb39657188da023e96b62fff4615c65f56e2dd54f8c209d80363a0e2c5999
+  after_digest: cabcb39657188da023e96b62fff4615c65f56e2dd54f8c209d80363a0e2c5999
+  added: []
+  removed: []
+  changed: []
+real_stage_calls:
+- ruler
+- judgment
+real_generator_called: false
+real_audit_called: false

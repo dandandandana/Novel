@@ -1,0 +1,76 @@
+metadata:
+  document_id: audit-character-v1.0
+  story_id: __shared__
+  timeline_id: global
+  document_type: audit_spec
+  module_type: audit
+  audit_id: audit-character
+  title: fixture audit-character
+  audit_scope: dimension
+  dimension: character
+  task_type: all
+  scene_type: all
+  priority: highest
+  enforcement: mandatory
+  version: '1.0'
+  status: active
+  supersedes: null
+audit:
+  purpose: Fixture protocol for audit-character
+  required_inputs:
+  - validated generator handoff
+  applicable_when:
+    task_types:
+    - all
+    scene_types:
+    - all
+    dimensions: &id001
+    - character
+  dimensions: *id001
+  checks:
+  - check_id: audit-character-check
+    check_mode: hybrid
+    default_severity: major
+    description: fixture check
+  evidence_policy:
+    required_fields:
+    - draft_spans
+    - source_ids
+    source_trace_required: true
+  severity_policy:
+    allowed:
+    - critical
+    - major
+    - moderate
+    - minor
+    - cosmetic
+    default: major
+  threshold_policy:
+    critical_allowed: 0
+    major_allowed: 0
+  auto_fix_policy:
+    critical: false
+    major: false
+    moderate: plan_only
+    minor: local_plan_only
+    cosmetic: local_plan_only
+  fallback_policy:
+    allowed:
+    - ruler
+    - judgment
+    - generator_skeleton
+    - generator_rendering
+    - local_revision
+    - none
+    default: none
+  rerun_conditions:
+    fixture: none
+  preserve_mandatory_checks: true
+  prohibited_fixes:
+  - write production files
+  report_contract:
+    evidence_required: true
+  revision_contract:
+    plan_only: true
+  completion_criteria:
+  - fixture complete

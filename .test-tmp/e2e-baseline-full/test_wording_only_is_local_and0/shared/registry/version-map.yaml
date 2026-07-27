@@ -1,0 +1,19 @@
+versions:
+- document_family: audit-master
+  current: audit-master-v1.0
+- document_family: audit-ruler-compliance
+  current: audit-ruler-compliance-v1.0
+- document_family: audit-outline-canon
+  current: audit-outline-canon-v1.0
+- document_family: audit-continuity
+  current: audit-continuity-v1.0
+- document_family: audit-character
+  current: audit-character-v1.0
+- document_family: audit-judgment-execution
+  current: audit-judgment-execution-v1.0
+- document_family: audit-structure
+  current: audit-structure-v1.0
+- document_family: audit-style
+  current: audit-style-v1.0
+- document_family: audit-wording
+  current: audit-wording-v1.0

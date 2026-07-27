@@ -1,0 +1,133 @@
+metadata:
+  status: runtime
+  document_type: runtime_artifact
+  artifact_type: audit_module_selection
+  task_id: planning-f2c449f66e17c07c
+  audit_run_id: audit-6f0c07e70fbd4b098c1c00f58e4b1dda
+  story_id: codex-e2e-fixture
+  timeline_id: main
+  volume: 4
+  chapter: 18
+  scene: null
+audit_module_selection:
+  identity:
+    story_id: codex-e2e-fixture
+    timeline_id: main
+    task_type: chapter_generation
+    scene_types:
+    - recovery
+    - relationship
+    - high_information
+  selected:
+  - document_id: audit-master-v1.0
+    audit_id: audit-master
+    version: '1.0'
+    dimension: master
+    scope: global
+    task_type: all
+    scene_type: all
+    priority: highest
+    enforcement: mandatory
+    source_path: D:\Novel\tests\runtime\e2e-20260727-real-01\fixture-library\shared\audit\active\global\audit-master-v1.0.yaml
+    reason: module-map active + selector 精确匹配
+  - document_id: audit-ruler-compliance-v1.0
+    audit_id: audit-ruler-compliance
+    version: '1.0'
+    dimension: ruler_compliance
+    scope: dimension
+    task_type: all
+    scene_type: all
+    priority: highest
+    enforcement: mandatory
+    source_path: D:\Novel\tests\runtime\e2e-20260727-real-01\fixture-library\shared\audit\active\global\audit-ruler-compliance-v1.0.yaml
+    reason: module-map active + selector 精确匹配
+  - document_id: audit-outline-canon-v1.0
+    audit_id: audit-outline-canon
+    version: '1.0'
+    dimension: outline_canon
+    scope: dimension
+    task_type: all
+    scene_type: all
+    priority: highest
+    enforcement: mandatory
+    source_path: D:\Novel\tests\runtime\e2e-20260727-real-01\fixture-library\shared\audit\active\global\audit-outline-canon-v1.0.yaml
+    reason: module-map active + selector 精确匹配
+  - document_id: audit-continuity-v1.0
+    audit_id: audit-continuity
+    version: '1.0'
+    dimension: continuity
+    scope: dimension
+    task_type: all
+    scene_type: all
+    priority: highest
+    enforcement: mandatory
+    source_path: D:\Novel\tests\runtime\e2e-20260727-real-01\fixture-library\shared\audit\active\global\audit-continuity-v1.0.yaml
+    reason: module-map active + selector 精确匹配
+  - document_id: audit-character-v1.0
+    audit_id: audit-character
+    version: '1.0'
+    dimension: character
+    scope: dimension
+    task_type: all
+    scene_type: all
+    priority: highest
+    enforcement: mandatory
+    source_path: D:\Novel\tests\runtime\e2e-20260727-real-01\fixture-library\shared\audit\active\global\audit-character-v1.0.yaml
+    reason: module-map active + selector 精确匹配
+  - document_id: audit-judgment-execution-v1.0
+    audit_id: audit-judgment-execution
+    version: '1.0'
+    dimension: judgment_execution
+    scope: dimension
+    task_type: all
+    scene_type: all
+    priority: highest
+    enforcement: mandatory
+    source_path: D:\Novel\tests\runtime\e2e-20260727-real-01\fixture-library\shared\audit\active\global\audit-judgment-execution-v1.0.yaml
+    reason: module-map active + selector 精确匹配
+  - document_id: audit-structure-v1.0
+    audit_id: audit-structure
+    version: '1.0'
+    dimension: structure
+    scope: dimension
+    task_type: all
+    scene_type: all
+    priority: highest
+    enforcement: mandatory
+    source_path: D:\Novel\tests\runtime\e2e-20260727-real-01\fixture-library\shared\audit\active\global\audit-structure-v1.0.yaml
+    reason: module-map active + selector 精确匹配
+  - document_id: audit-style-v1.0
+    audit_id: audit-style
+    version: '1.0'
+    dimension: style
+    scope: dimension
+    task_type: all
+    scene_type: all
+    priority: highest
+    enforcement: mandatory
+    source_path: D:\Novel\tests\runtime\e2e-20260727-real-01\fixture-library\shared\audit\active\global\audit-style-v1.0.yaml
+    reason: module-map active + selector 精确匹配
+  - document_id: audit-wording-v1.0
+    audit_id: audit-wording
+    version: '1.0'
+    dimension: wording
+    scope: dimension
+    task_type: all
+    scene_type: all
+    priority: highest
+    enforcement: mandatory
+    source_path: D:\Novel\tests\runtime\e2e-20260727-real-01\fixture-library\shared\audit\active\global\audit-wording-v1.0.yaml
+    reason: module-map active + selector 精确匹配
+  excluded:
+  - document_id: audit-manifest-v1.0
+    audit_id: audit-manifest
+    version: '1.0'
+    dimension: master
+    scope: global
+    task_type: all
+    scene_type: all
+    priority: registry
+    enforcement: advisory
+    source_path: D:\Novel\tests\runtime\e2e-20260727-real-01\fixture-library\shared\audit\manifest.yaml
+    reason: 未被当前 module-map 选择
+  conflicts: []

@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1280" viewBox="0 0 1800 1280" role="img" aria-labelledby="title desc">
+  <title id="title">Novel RAG 当前文件架构与工程流</title>
+  <desc id="desc">展示 D:\Novel 项目当前的持久资料层、Python 编排层、隔离索引、运行时边界，以及从大纲到规划、生成、审计和正式回写的工程流程。</desc>
+  <metadata>
+    <generated>2026-07-26</generated>
+    <workspace>D:\Novel</workspace>
+    <status>current-state-with-in-progress-generator-foundation</status>
+  </metadata>
+
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.11"/>
+    </filter>
+    <marker id="arrowBlue" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5.5 L0,11 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowAmber" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5.5 L0,11 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrowGray" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5.5 L0,11 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .bg { fill:#f8fafc; }
+      .panel { fill:#ffffff; stroke:#dbe4f0; stroke-width:1.5; filter:url(#shadow); }
+      .title { font:700 34px 'Microsoft YaHei','PingFang SC',sans-serif; fill:#0f172a; }
+      .headerTitle { font:700 34px 'Microsoft YaHei','PingFang SC',sans-serif; fill:#ffffff; }
+      .headerSubtitle { font:400 15px 'Microsoft YaHei','PingFang SC',sans-serif; fill:#cbd5e1; }
+      .subtitle { font:400 15px 'Microsoft YaHei','PingFang SC',sans-serif; fill:#64748b; }
+      .section { font:700 22px 'Microsoft YaHei','PingFang SC',sans-serif; fill:#0f172a; }
+      .cardTitle { font:700 16px 'Microsoft YaHei','PingFang SC',sans-serif; fill:#0f172a; }
+      .onDarkTitle { font:700 16px 'Microsoft YaHei','PingFang SC',sans-serif; fill:#ffffff; }
+      .onDarkSmall { font:400 11px 'Microsoft YaHei','PingFang SC',sans-serif; fill:#cbd5e1; }
+      .body { font:400 13px 'Microsoft YaHei','PingFang SC',sans-serif; fill:#334155; }
+      .small { font:400 12px 'Microsoft YaHei','PingFang SC',sans-serif; fill:#475569; }
+      .tiny { font:400 11px 'Microsoft YaHei','PingFang SC',sans-serif; fill:#64748b; }
+      .mono { font:500 12px Consolas,'Microsoft YaHei',monospace; fill:#334155; }
+      .pillText { font:700 11px 'Microsoft YaHei','PingFang SC',sans-serif; }
+      .blueCard { fill:#eff6ff; stroke:#93c5fd; stroke-width:1.5; }
+      .greenCard { fill:#ecfdf5; stroke:#86efac; stroke-width:1.5; }
+      .amberCard { fill:#fffbeb; stroke:#fbbf24; stroke-width:1.8; }
+      .grayCard { fill:#f8fafc; stroke:#cbd5e1; stroke-width:1.5; stroke-dasharray:7 5; }
+      .purpleCard { fill:#faf5ff; stroke:#c4b5fd; stroke-width:1.5; }
+      .redCard { fill:#fff1f2; stroke:#fda4af; stroke-width:1.5; }
+      .flow { fill:none; stroke:#2563eb; stroke-width:2.2; marker-end:url(#arrowBlue); }
+      .flowAmber { fill:none; stroke:#d97706; stroke-width:2.2; marker-end:url(#arrowAmber); }
+      .flowGray { fill:none; stroke:#64748b; stroke-width:2; stroke-dasharray:7 6; marker-end:url(#arrowGray); }
+      .boundary { fill:none; stroke:#94a3b8; stroke-width:1.5; stroke-dasharray:5 5; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1800" height="1280"/>
+  <rect x="24" y="22" width="1752" height="92" rx="20" fill="#0f172a"/>
+  <text x="54" y="62" class="headerTitle">Novel RAG · 当前文件架构与工程流</text>
+  <text x="55" y="91" class="headerSubtitle">基于 D:\Novel 当前目录与代码状态 · 2026-07-26 · 实线为已落地，琥珀色为进行中，虚线为后续边界</text>
+
+  <!-- Legend -->
+  <g transform="translate(1244,47)">
+    <rect x="0" y="0" width="500" height="44" rx="12" fill="#1e293b"/>
+    <circle cx="24" cy="22" r="7" fill="#22c55e"/><text x="38" y="27" class="small" fill="#e2e8f0">已落地</text>
+    <circle cx="124" cy="22" r="7" fill="#f59e0b"/><text x="138" y="27" class="small" fill="#e2e8f0">进行中</text>
+    <line x1="237" y1="22" x2="271" y2="22" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/><text x="281" y="27" class="small" fill="#e2e8f0">尚未接线</text>
+    <rect x="389" y="14" width="16" height="16" rx="3" fill="#fff1f2" stroke="#fda4af"/><text x="415" y="27" class="small" fill="#e2e8f0">保护边界</text>
+  </g>
+
+  <!-- Left panel: architecture -->
+  <rect x="24" y="132" width="850" height="1118" rx="22" class="panel"/>
+  <text x="54" y="174" class="section">一、当前文件架构</text>
+  <text x="54" y="198" class="subtitle">持久资料、代码、索引与运行时物理分离</text>
+
+  <rect x="52" y="222" width="794" height="54" rx="14" class="blueCard"/>
+  <text x="72" y="246" class="cardTitle">D:\Novel</text>
+  <text x="72" y="265" class="small">统一工作区根目录；所有生成与导出均受此边界约束</text>
+
+  <!-- persistent library -->
+  <rect x="52" y="298" width="380" height="444" rx="18" class="greenCard"/>
+  <text x="72" y="327" class="cardTitle">novel-rag/ · 持久知识库</text>
+  <text x="72" y="347" class="mono">registry/</text>
+  <text x="92" y="365" class="small">stories.yaml · layout.yaml</text>
+  <text x="72" y="393" class="mono">shared/</text>
+  <text x="92" y="412" class="small">rules · judgment · audit · style-audit</text>
+  <text x="92" y="431" class="small">templates · registry</text>
+  <rect x="84" y="446" width="320" height="72" rx="11" class="amberCard"/>
+  <text x="101" y="468" class="cardTitle">generator/ · 规范已落地</text>
+  <text x="101" y="488" class="tiny">manifest + 7 个 active Generator Specs</text>
+  <text x="101" y="505" class="tiny">global / skeleton / rendering / dialogue</text>
+  <text x="72" y="546" class="mono">stories/&lt;story_id&gt;/</text>
+  <text x="92" y="566" class="small">canon · history · outline</text>
+  <text x="92" y="585" class="small">character-state · world-state · feedback</text>
+  <text x="92" y="604" class="small">registry · system-overrides</text>
+  <rect x="84" y="620" width="320" height="90" rx="11" class="redCard"/>
+  <text x="101" y="643" class="cardTitle">正式资料保护区</text>
+  <text x="101" y="663" class="tiny">未确认草稿不得写入 canon / history</text>
+  <text x="101" y="681" class="tiny">不得提前改 character-state / world-state</text>
+  <text x="101" y="699" class="tiny">作品与世界线必须物理隔离</text>
+
+  <!-- Python package -->
+  <rect x="452" y="298" width="394" height="444" rx="18" class="purpleCard"/>
+  <text x="472" y="327" class="cardTitle">novel_rag/ · Python 编排层</text>
+  <rect x="472" y="350" width="354" height="72" rx="11" class="blueCard"/>
+  <text x="490" y="372" class="cardTitle">基础设施</text>
+  <text x="490" y="391" class="tiny">config · layout · documents · service</text>
+  <text x="490" y="408" class="tiny">chunking · index · scaffold</text>
+  <rect x="472" y="438" width="354" height="64" rx="11" class="greenCard"/>
+  <text x="490" y="461" class="cardTitle">outline.py</text>
+  <text x="490" y="482" class="tiny">导入 / Stack / 合同解析 / 版本事务</text>
+  <rect x="472" y="518" width="354" height="64" rx="11" class="greenCard"/>
+  <text x="490" y="541" class="cardTitle">planning.py</text>
+  <text x="490" y="562" class="tiny">Ruler → Judgment · 校验 · runtime 原子写入</text>
+  <rect x="472" y="598" width="354" height="78" rx="11" class="amberCard"/>
+  <text x="490" y="621" class="cardTitle">generator.py · 基础落地中</text>
+  <text x="490" y="642" class="tiny">Spec 选择与输入边界已有草案</text>
+  <text x="490" y="660" class="tiny">两阶段执行、runtime、CLI 尚未完整接线</text>
+  <rect x="472" y="692" width="354" height="32" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="490" y="713" class="small">cli.py · 当前公开 Outline / Planning 命令</text>
+
+  <!-- Index/runtime/tests -->
+  <rect x="52" y="766" width="244" height="192" rx="16" class="blueCard"/>
+  <text x="72" y="794" class="cardTitle">index/ · 隔离检索</text>
+  <text x="72" y="820" class="mono">shared.db</text>
+  <text x="72" y="845" class="mono">stories/&lt;id&gt;.db</text>
+  <text x="72" y="877" class="small">一次查询只打开：</text>
+  <text x="72" y="897" class="tiny">目标故事库 + shared.db</text>
+  <text x="72" y="917" class="tiny">不扫描其他小说数据库</text>
+  <text x="72" y="942" class="pillText" fill="#166534">✓ 物理隔离</text>
+
+  <rect x="316" y="766" width="256" height="192" rx="16" class="amberCard"/>
+  <text x="336" y="794" class="cardTitle">runtime/current-task/</text>
+  <text x="336" y="820" class="small">临时结构化产物</text>
+  <text x="336" y="844" class="tiny">planning request / resolved contract</text>
+  <text x="336" y="863" class="tiny">execution contract / writing context</text>
+  <text x="336" y="882" class="tiny">generation plan / validations</text>
+  <text x="336" y="906" class="small">Generator 目标产物：</text>
+  <text x="336" y="925" class="tiny">skeleton / rendered draft / coverage</text>
+  <text x="336" y="946" class="pillText" fill="#9a3412">⊘ 默认不索引</text>
+
+  <rect x="592" y="766" width="254" height="192" rx="16" class="purpleCard"/>
+  <text x="612" y="794" class="cardTitle">tests/ · scripts/ · skills/</text>
+  <text x="612" y="822" class="small">tests/</text>
+  <text x="628" y="841" class="tiny">协议、隔离、失败与回归测试</text>
+  <text x="612" y="868" class="small">scripts/</text>
+  <text x="628" y="887" class="tiny">端到端验收与索引回归</text>
+  <text x="612" y="914" class="small">skills/</text>
+  <text x="628" y="933" class="tiny">工作流、add_rag、update 操作规程</text>
+
+  <!-- architecture arrows -->
+  <path d="M432 466 C452 466, 448 466, 472 466" class="flow"/>
+  <text x="425" y="451" class="tiny">加载与校验</text>
+  <path d="M242 742 L196 766" class="flow"/>
+  <path d="M648 742 L699 766" class="flow"/>
+  <path d="M452 636 C420 636, 419 817, 316 817" class="flowAmber"/>
+  <text x="325" y="799" class="tiny">仅写 runtime</text>
+  <path d="M296 874 L316 874" class="flow"/>
+  <line x1="52" y1="984" x2="846" y2="984" stroke="#e2e8f0"/>
+  <text x="54" y="1014" class="cardTitle">核心不变量</text>
+  <g class="body">
+    <text x="74" y="1043">① shared 只放跨作品系统文档；故事事实只能进入目标 stories/&lt;story_id&gt;</text>
+    <text x="74" y="1071">② runtime 产物不是正式资料，默认不进入索引，也不触发状态回写</text>
+    <text x="74" y="1099">③ 模块选择必须 active、精确故事/世界线匹配，并保留版本来源</text>
+    <text x="74" y="1127">④ 任一结构校验失败立即停止，不允许伪造后续阶段成功</text>
+    <text x="74" y="1155">⑤ 正式正文只有在用户确认后，才进入 history 与状态更新链</text>
+  </g>
+  <rect x="52" y="1181" width="794" height="43" rx="12" fill="#f1f5f9"/>
+  <text x="72" y="1208" class="small">当前状态提示：Generator Specs 已入文件树；generator.py 与 CLI 仍在基础建设中，不能视为完整可运行链路。</text>
+
+  <!-- Right panel: workflow -->
+  <rect x="894" y="132" width="882" height="1118" rx="22" class="panel"/>
+  <text x="924" y="174" class="section">二、工程流</text>
+  <text x="924" y="198" class="subtitle">从作者大纲到正式资料回写；每个停止点都是权限边界</text>
+
+  <!-- phase labels -->
+  <rect x="924" y="222" width="116" height="30" rx="15" fill="#dbeafe"/>
+  <text x="947" y="242" class="pillText" fill="#1d4ed8">A · 输入与大纲</text>
+
+  <rect x="924" y="270" width="185" height="60" rx="12" class="blueCard"/>
+  <text x="942" y="294" class="cardTitle">作者输入</text>
+  <text x="942" y="315" class="tiny">YAML / Markdown / TXT 大纲</text>
+  <rect x="1141" y="270" width="185" height="60" rx="12" class="greenCard"/>
+  <text x="1159" y="294" class="cardTitle">Outline 导入</text>
+  <text x="1159" y="315" class="tiny">parse → normalize → validate</text>
+  <rect x="1358" y="270" width="185" height="60" rx="12" class="greenCard"/>
+  <text x="1376" y="294" class="cardTitle">精确 Stack</text>
+  <text x="1376" y="315" class="tiny">series → volume → chapter → scene</text>
+  <rect x="1575" y="270" width="165" height="60" rx="12" class="greenCard"/>
+  <text x="1593" y="294" class="cardTitle">Resolver</text>
+  <text x="1593" y="315" class="tiny">resolved_outline_contract</text>
+  <path d="M1109 300 L1141 300" class="flow"/>
+  <path d="M1326 300 L1358 300" class="flow"/>
+  <path d="M1543 300 L1575 300" class="flow"/>
+
+  <rect x="924" y="358" width="134" height="30" rx="15" fill="#dcfce7"/>
+  <text x="948" y="378" class="pillText" fill="#166534">B · Planning</text>
+  <text x="1074" y="378" class="tiny">编排与结构校验已落地；真实模型执行需外部 executor</text>
+
+  <rect x="924" y="408" width="194" height="64" rx="12" class="greenCard"/>
+  <text x="942" y="432" class="cardTitle">Planning Request</text>
+  <text x="942" y="453" class="tiny">身份、坐标、目标长度、场景类型</text>
+  <rect x="1142" y="408" width="174" height="64" rx="12" class="greenCard"/>
+  <text x="1160" y="432" class="cardTitle">Ruler</text>
+  <text x="1160" y="453" class="tiny">execution_contract</text>
+  <rect x="1340" y="408" width="192" height="64" rx="12" class="greenCard"/>
+  <text x="1358" y="432" class="cardTitle">独立校验</text>
+  <text x="1358" y="453" class="tiny">约束、身份、来源与结构</text>
+  <rect x="1556" y="408" width="184" height="64" rx="12" class="greenCard"/>
+  <text x="1574" y="432" class="cardTitle">Writing Context</text>
+  <text x="1574" y="453" class="tiny">受控检索，排除原始大纲</text>
+  <path d="M1660 330 C1660 366, 1021 366, 1021 408" class="flow"/>
+  <path d="M1118 440 L1142 440" class="flow"/>
+  <path d="M1316 440 L1340 440" class="flow"/>
+  <path d="M1532 440 L1556 440" class="flow"/>
+
+  <rect x="1030" y="500" width="190" height="64" rx="12" class="greenCard"/>
+  <text x="1048" y="524" class="cardTitle">Judgment</text>
+  <text x="1048" y="545" class="tiny">generation_plan</text>
+  <rect x="1250" y="500" width="214" height="64" rx="12" class="greenCard"/>
+  <text x="1268" y="524" class="cardTitle">Generation Plan 校验</text>
+  <text x="1268" y="545" class="tiny">节点、权重、预算、禁止项</text>
+  <rect x="1494" y="500" width="246" height="64" rx="12" fill="#0f172a" stroke="#0f172a"/>
+  <text x="1512" y="524" class="onDarkTitle">STOP_BEFORE_GENERATOR</text>
+  <text x="1512" y="545" class="onDarkSmall">Planning 成功仍不得越权生成正文</text>
+  <path d="M1648 472 C1648 486, 1125 486, 1125 500" class="flow"/>
+  <path d="M1220 532 L1250 532" class="flow"/>
+  <path d="M1464 532 L1494 532" class="flow"/>
+
+  <rect x="924" y="598" width="153" height="30" rx="15" fill="#fef3c7"/>
+  <text x="947" y="618" class="pillText" fill="#92400e">C · Generator</text>
+  <text x="1093" y="618" class="tiny">规范已落地；两阶段运行链仍在实现</text>
+
+  <rect x="924" y="650" width="190" height="74" rx="13" class="amberCard"/>
+  <text x="942" y="675" class="cardTitle">Generator Input</text>
+  <text x="942" y="696" class="tiny">execution + plan + writing_context</text>
+  <text x="942" y="713" class="tiny">7 Specs + Style；不含原始大纲/全历史</text>
+  <rect x="1140" y="650" width="164" height="74" rx="13" class="grayCard"/>
+  <text x="1158" y="675" class="cardTitle">Skeleton</text>
+  <text x="1158" y="696" class="tiny">骨架稿 + 节点覆盖</text>
+  <text x="1158" y="713" class="tiny">S/A/B/C 与合并约束</text>
+  <rect x="1330" y="650" width="176" height="74" rx="13" class="grayCard"/>
+  <text x="1348" y="675" class="cardTitle">Skeleton 校验</text>
+  <text x="1348" y="696" class="tiny">覆盖、预算、泄底、越权</text>
+  <text x="1348" y="713" class="tiny">失败即停</text>
+  <rect x="1532" y="650" width="208" height="74" rx="13" class="grayCard"/>
+  <text x="1550" y="675" class="cardTitle">Rendering</text>
+  <text x="1550" y="696" class="tiny">只基于已通过骨架渲染</text>
+  <text x="1550" y="713" class="tiny">对白 / 动作 / 情绪 / 说明</text>
+  <path d="M1617 564 C1617 636, 1019 612, 1019 650" class="flowAmber"/>
+  <path d="M1114 687 L1140 687" class="flowGray"/>
+  <path d="M1304 687 L1330 687" class="flowGray"/>
+  <path d="M1506 687 L1532 687" class="flowGray"/>
+
+  <rect x="1050" y="754" width="220" height="64" rx="12" class="grayCard"/>
+  <text x="1068" y="778" class="cardTitle">Rendering 校验</text>
+  <text x="1068" y="799" class="tiny">事件等价、顺序、扩写权限、覆盖继承</text>
+  <rect x="1300" y="754" width="244" height="64" rx="12" class="grayCard"/>
+  <text x="1318" y="778" class="cardTitle">runtime/current-task</text>
+  <text x="1318" y="799" class="tiny">drafts + coverage + validations</text>
+  <rect x="1574" y="754" width="166" height="64" rx="12" class="grayCard"/>
+  <text x="1592" y="778" class="cardTitle">STOP_BEFORE_AUDIT</text>
+  <text x="1592" y="799" class="tiny">不得自动回写正式库</text>
+  <path d="M1636 724 C1636 738, 1160 738, 1160 754" class="flowGray"/>
+  <path d="M1270 786 L1300 786" class="flowGray"/>
+  <path d="M1544 786 L1574 786" class="flowGray"/>
+
+  <rect x="924" y="850" width="206" height="30" rx="15" fill="#f1f5f9"/>
+  <text x="947" y="870" class="pillText" fill="#475569">D · 审计与正式回写</text>
+  <text x="1144" y="870" class="tiny">设计边界；当前没有完整自动运行链</text>
+
+  <rect x="924" y="902" width="176" height="66" rx="12" class="grayCard"/>
+  <text x="942" y="927" class="cardTitle">Audit / Style Audit</text>
+  <text x="942" y="949" class="tiny">剧情、设定、文风、翻译腔检查</text>
+  <rect x="1126" y="902" width="184" height="66" rx="12" class="grayCard"/>
+  <text x="1144" y="927" class="cardTitle">Revision</text>
+  <text x="1144" y="949" class="tiny">问题闭环与版本修订</text>
+  <rect x="1336" y="902" width="184" height="66" rx="12" class="redCard"/>
+  <text x="1354" y="927" class="cardTitle">用户明确确认</text>
+  <text x="1354" y="949" class="tiny">唯一正式化授权点</text>
+  <rect x="1546" y="902" width="194" height="66" rx="12" class="grayCard"/>
+  <text x="1564" y="927" class="cardTitle">Canon Writeback</text>
+  <text x="1564" y="949" class="tiny">history / state / feedback / outline</text>
+  <path d="M1657 818 C1657 886, 1012 876, 1012 902" class="flowGray"/>
+  <path d="M1100 935 L1126 935" class="flowGray"/>
+  <path d="M1310 935 L1336 935" class="flowGray"/>
+  <path d="M1520 935 L1546 935" class="flowGray"/>
+
+  <rect x="1010" y="1006" width="190" height="62" rx="12" class="grayCard"/>
+  <text x="1028" y="1030" class="cardTitle">版本化更新</text>
+  <text x="1028" y="1051" class="tiny">new version + supersedes</text>
+  <rect x="1230" y="1006" width="196" height="62" rx="12" class="grayCard"/>
+  <text x="1248" y="1030" class="cardTitle">Validate + Index</text>
+  <text x="1248" y="1051" class="tiny">注册表、文档、隔离索引</text>
+  <rect x="1456" y="1006" width="218" height="62" rx="12" class="grayCard"/>
+  <text x="1474" y="1030" class="cardTitle">Retrieval Regression</text>
+  <text x="1474" y="1051" class="tiny">作品隔离与固定检索用例</text>
+  <path d="M1643 968 C1643 989, 1105 989, 1105 1006" class="flowGray"/>
+  <path d="M1200 1037 L1230 1037" class="flowGray"/>
+  <path d="M1426 1037 L1456 1037" class="flowGray"/>
+
+  <!-- failure lane -->
+  <rect x="924" y="1104" width="816" height="120" rx="16" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="944" y="1131" class="cardTitle">统一失败通道</text>
+  <text x="944" y="1155" class="small">任何阶段：结构错误 / 身份错配 / 跨故事检索 / 禁止泄露 / 非法持久写入</text>
+  <path d="M952 1181 L1130 1181" stroke="#d97706" stroke-width="2.2" marker-end="url(#arrowAmber)"/>
+  <text x="1147" y="1186" class="body">结构化错误 + 安全来源摘要 + retryable 标记</text>
+  <text x="944" y="1211" class="tiny">原则：不修补模型输出、不跳过校验、不留下半套 runtime、不把失败伪装成成功。</text>
+
+  <!-- divider label -->
+  <line x1="884" y1="160" x2="884" y2="1222" stroke="#cbd5e1" stroke-width="1"/>
+</svg>

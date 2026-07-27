@@ -1,0 +1,49 @@
+metadata:
+  story_id: fixture-story
+  timeline_id: main
+  outline_level: chapter
+  volume: 4
+  chapter: 18
+  title: 章节
+  document_type: outline
+  version: '1.0'
+  status: active
+  outline_id: volume-04-chapter-018
+  source_file: .test-tmp/full-audit-foundation/test_changed_content_same_key_0/chapter.txt
+  source_span: full-file
+  created_at: '2026-07-26'
+  updated_at: '2026-07-26'
+  supersedes: null
+  document_key: fixture-story|main|chapter|4|18||volume-04-chapter-018
+  document_id: outline-chapter-dfba324a5fa0-v1.0
+  source_hash: de8aec1b7ec25b2a4d377273b9e479a334e26cb6e81430a03be74766aa2f859a
+outline:
+  summary: ''
+  opening_state: ''
+  required_result: ''
+  ending_state: ''
+  goals: []
+  must_happen: []
+  must_preserve: []
+  should_happen: []
+  may_happen: []
+  must_not_happen: []
+  required_events: []
+  required_order: []
+  required_dialogue: []
+  required_images: []
+  required_reveals: []
+  forbidden_reveals: []
+  character_changes: []
+  relationship_changes: []
+  future_hooks: []
+  nodes:
+  - order: 1
+    title: ''
+    content: 第一版。
+    constraint_kind: ordinary
+    required_result: ''
+    tags: []
+    source_span: null
+    node_id: node-42122d6abc00b596
+  overrides: []

@@ -1,0 +1,121 @@
+metadata:
+  story_id: fixture-story
+  timeline_id: main
+  outline_level: chapter
+  volume: 4
+  chapter: 18
+  title: 战后修正期
+  document_type: outline
+  version: '1.0'
+  status: active
+  outline_id: volume-04-chapter-018
+  source_file: tests/fixtures/outline/chapter-natural.txt
+  source_span: full-file
+  created_at: '2026-07-27'
+  updated_at: '2026-07-27'
+  supersedes: null
+  document_key: fixture-story|main|chapter|4|18||volume-04-chapter-018
+  document_id: outline-chapter-dfba324a5fa0-v1.0
+  source_hash: aa3ea114e2aa4e8742d97ca9975083b3176e10867ec6803eebe87847b23d1d30
+outline:
+  summary: ''
+  opening_state: ''
+  required_result: ''
+  ending_state: ''
+  goals: []
+  must_happen: []
+  must_preserve: []
+  should_happen: []
+  may_happen: []
+  must_not_happen: []
+  required_events: []
+  required_order: []
+  required_dialogue: []
+  required_images: []
+  required_reveals: []
+  forbidden_reveals: []
+  character_changes: []
+  relationship_changes: []
+  future_hooks: []
+  nodes:
+  - order: 1
+    title: ''
+    content: 立香等人被传送回迦勒底，报告了情况。
+    constraint_kind: ordinary
+    required_result: ''
+    tags: []
+    source_span: null
+    node_id: node-e774d5bdc129c65c
+  - order: 2
+    title: ''
+    content: 奥尔加玛丽总结为第一次和神琦灰交手，称她深不可测。
+    constraint_kind: ordinary
+    required_result: ''
+    tags: []
+    source_span: null
+    node_id: node-6b4bab5f859d94b2
+  - order: 3
+    title: ''
+    content: 休整期慢慢休整，奥尔加玛丽和爱尔奎特、雅典娜等人研究未来文明的东西，发现能够操纵时空的悖论引擎。
+    constraint_kind: ordinary
+    required_result: ''
+    tags: []
+    source_span: null
+    node_id: node-d28125ad3988d43a
+  - order: 4
+    title: ''
+    content: 奥尔加玛丽表示收到了一封署名卡莲·奥尔黛西雅的人的信。
+    constraint_kind: ordinary
+    required_result: ''
+    tags: []
+    source_span: null
+    node_id: node-89e5b6bf25fd00b9
+  - order: 5
+    title: ''
+    content: 原版神琦灰正面给立香下战书，表示自己的御主纳鲁巴列克才是合格的御主。
+    constraint_kind: ordinary
+    required_result: ''
+    tags: []
+    source_span: null
+    node_id: node-e2bac5a060e4e7cb
+  - order: 6
+    title: ''
+    content: 士郎疑惑为什么Alterego言峰士郎和Alterego阿尔托莉雅不能直接进行灵子转移。
+    constraint_kind: ordinary
+    required_result: ''
+    tags: []
+    source_span: null
+    node_id: node-b877f2d25ec72957
+  - order: 7
+    title: ''
+    content: 神琦灰解释自己把这项技术给故尊复现锁死，同时解释故尊复现为什么会存在。
+    constraint_kind: ordinary
+    required_result: ''
+    tags: []
+    source_span: null
+    node_id: node-4427691d0b19a263
+  - order: 8
+    title: ''
+    content: 立香和大家休整接近两个月，期间立香和士郎互诉心意并确定关系。
+    constraint_kind: ordinary
+    required_result: ''
+    tags: []
+    source_span: null
+    node_id: node-9396a1535e1b0230
+  - order: 9
+    title: ''
+    content: 立香在临行前一周进行英灵召唤，召唤第一特异点的千子村正（女）。
+    constraint_kind: ordinary
+    required_result: ''
+    tags: []
+    source_span: null
+    node_id: node-0da78ac80fae4336
+  - order: 10
+    title: ''
+    content: 千子村正看出立香和士郎确定关系，调侃后去训练，准备进发下一个特异点。
+    constraint_kind: ordinary
+    required_result: ''
+    tags: []
+    source_span: null
+    node_id: node-950dbe3ccb7dd589
+  overrides: []

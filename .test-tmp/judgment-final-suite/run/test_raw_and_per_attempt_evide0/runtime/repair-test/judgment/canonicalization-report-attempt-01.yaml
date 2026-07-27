@@ -1,0 +1,7 @@
+canonicalization_report:
+  judgment_contract_version: generation-plan-v1.1
+  changed: true
+  changes:
+  - path: outline_coverage
+    operation: list_to_mapping
+  content_preserved: true

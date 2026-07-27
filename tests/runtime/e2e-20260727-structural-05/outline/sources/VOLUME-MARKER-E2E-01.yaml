@@ -1,0 +1,32 @@
+metadata:
+  title: 第四卷：战后休整
+outline:
+  summary: 战后休整卷消化前一阶段损耗，推进立香与士郎的关系，并为第二特异点与新队友做准备。
+  opening_state: ''
+  goals:
+  - 让前次战斗后果落地。
+  - 推进关系但不写成纯恋爱番外。
+  - 以卡莲来信、神琦灰下战书和村正召唤连接下一阶段。
+  must_happen:
+  - 研究未来文明遗物。
+  - 立香与士郎确定关系。
+  - 千子村正被召唤。
+  must_preserve: []
+  should_happen: []
+  may_happen: []
+  must_not_happen:
+  - 休整期不得没有外部剧情推进。
+  - 关系确认不得取代角色各自长期目标。
+  required_events: []
+  required_order: []
+  required_dialogue: []
+  required_images: []
+  required_reveals: []
+  forbidden_reveals: []
+  character_changes: []
+  relationship_changes: []
+  required_result: ''
+  ending_state: ''
+  future_hooks: []
+  nodes: []
+  overrides: []

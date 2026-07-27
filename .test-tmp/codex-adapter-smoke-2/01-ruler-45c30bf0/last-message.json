@@ -1,0 +1,1 @@
+{"execution_contract":{"task_scope":{"story_id":"smoke","timeline_id":"main"},"resolved_contract_id":"smoke-contract","stack_sources":[],"inherited_constraint_ids":[],"outline_nodes":[],"coverage":[],"must_not_happen":[],"forbidden_reveals":[],"blocking_unknowns":[],"continuity_limits":{"stop_before":"Generator"},"downstream_requirements":{"generator_execution":false}}}

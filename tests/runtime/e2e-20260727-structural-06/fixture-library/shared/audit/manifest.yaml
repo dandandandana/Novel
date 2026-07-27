@@ -1,0 +1,47 @@
+metadata:
+  document_id: audit-manifest-v1.0
+  story_id: __shared__
+  timeline_id: global
+  document_type: audit_spec
+  module_type: audit
+  audit_id: audit-manifest
+  title: Audit Spec Foundation 模块清单
+  audit_scope: global
+  dimension: master
+  task_type: all
+  scene_type: all
+  priority: registry
+  enforcement: advisory
+  version: '1.0'
+  status: active
+  supersedes: null
+  created_at: '2026-07-26'
+  updated_at: '2026-07-26'
+audit:
+  purpose: 登记 Audit Foundation 的主协议、八个审计维度和版本边界，不参与单次问题判断。
+  required_inputs: [module-map, version-map]
+  applicable_when: {task_types: [all], scene_types: [all], dimensions: [master]}
+  dimensions: [master]
+  checks:
+  - {check_id: audit-manifest-complete, check_mode: static, default_severity: critical, description: 九个基础模块均存在且 active}
+  evidence_policy: {required_fields: [source_ids, source_trace], source_trace_required: true}
+  severity_policy: {allowed: [critical, major, moderate, minor, cosmetic], default: critical}
+  threshold_policy: {mandatory_modules_required: 9}
+  auto_fix_policy: {critical: false, major: false, moderate: plan_only, minor: plan_only, cosmetic: plan_only}
+  fallback_policy: {allowed: [ruler, judgment, generator_skeleton, generator_rendering, local_revision, none], default: none}
+  rerun_conditions: {module_change: audit_selection}
+  preserve_mandatory_checks: true
+  prohibited_fixes: [把模块清单当作单次报告, 默认选择 fake executor]
+  report_contract: {root: structured_audit_result, runtime_only: true}
+  revision_contract: {plan_only: true, formal_writeback: false}
+  completion_criteria: [九个基础模块版本明确, active 与 deprecated 隔离]
+  modules:
+  - audit-master-v1.0
+  - audit-ruler-compliance-v1.0
+  - audit-outline-canon-v1.0
+  - audit-continuity-v1.0
+  - audit-character-v1.0
+  - audit-judgment-execution-v1.0
+  - audit-structure-v1.0
+  - audit-style-v1.0
+  - audit-wording-v1.0

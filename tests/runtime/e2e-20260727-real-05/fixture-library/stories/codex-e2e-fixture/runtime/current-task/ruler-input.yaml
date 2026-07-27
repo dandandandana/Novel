@@ -1,0 +1,863 @@
+metadata:
+  status: runtime
+  document_type: runtime_artifact
+  artifact_type: ruler_input
+  task_id: planning-f2c449f66e17c07c
+  story_id: codex-e2e-fixture
+  timeline_id: main
+  volume: 4
+  chapter: 18
+  scene: null
+ruler_input:
+  user_request: 根据当前总纲、卷纲与章节细纲制定真实生成计划。保留十个节点，但不要平均用力。
+  task_scope:
+    story_id: codex-e2e-fixture
+    timeline_id: main
+    arc: ''
+    volume: 4
+    chapter: 18
+    scene: null
+    task_type: chapter_generation
+    scene_types:
+    - recovery
+    - relationship
+    - high_information
+    start_point: ''
+    end_point: ''
+    target_length: null
+    output_mode: runtime
+    user_request: 根据当前总纲、卷纲与章节细纲制定真实生成计划。保留十个节点，但不要平均用力。
+    request_id: planning-f2c449f66e17c07c
+  story_identity:
+    story_id: codex-e2e-fixture
+    timeline_id: main
+    arc: ''
+    volume: 4
+    chapter: 18
+    scene: null
+  outline_contract:
+    identity:
+      story_id: codex-e2e-fixture
+      timeline_id: main
+      volume: 4
+      chapter: 18
+      scene: null
+      arc: ''
+    stack:
+    - outline_level: series
+      document_key: codex-e2e-fixture|main|series||||main
+      document_id: outline-series-197da6d33c4c-v1.0
+      path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+      source_file: tests/runtime/e2e-20260727-real-02/outline/sources/SERIES-MARKER-E2E-01.yaml
+      version: '1.0'
+    - outline_level: volume
+      document_key: codex-e2e-fixture|main|volume|4|||volume-04
+      document_id: outline-volume-e19dad83173c-v1.0
+      path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+      source_file: tests/runtime/e2e-20260727-real-02/outline/sources/VOLUME-MARKER-E2E-01.yaml
+      version: '1.0'
+    - outline_level: chapter
+      document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+      document_id: outline-chapter-693e843e9903-v1.0
+      path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+      source_file: tests/runtime/e2e-20260727-real-02/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+      version: '1.0'
+    source_trace:
+    - document_key: codex-e2e-fixture|main|series||||main
+      outline_level: series
+      path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+      source_file: tests/runtime/e2e-20260727-real-02/outline/sources/SERIES-MARKER-E2E-01.yaml
+      version: '1.0'
+    - document_key: codex-e2e-fixture|main|volume|4|||volume-04
+      outline_level: volume
+      path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+      source_file: tests/runtime/e2e-20260727-real-02/outline/sources/VOLUME-MARKER-E2E-01.yaml
+      version: '1.0'
+    - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+      outline_level: chapter
+      path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+      source_file: tests/runtime/e2e-20260727-real-02/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+      version: '1.0'
+    inherited_goals:
+    - constraint_id: constraint-09f29ec1d0cf84af
+      kind: goals
+      content: 立香从被动卷入事件成长为能够主动承担选择的人。
+      scope: series
+      strength: normal
+      source_trace:
+      - document_key: codex-e2e-fixture|main|series||||main
+        outline_level: series
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/SERIES-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: goals
+        node_id: constraint-09f29ec1d0cf84af
+        source_span: yaml-document-1
+        relation: introduced
+    - constraint_id: constraint-5769729631eff258
+      kind: goals
+      content: 士郎在同行中寻找继续活下去的答案。
+      scope: series
+      strength: normal
+      source_trace:
+      - document_key: codex-e2e-fixture|main|series||||main
+        outline_level: series
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/SERIES-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: goals
+        node_id: constraint-5769729631eff258
+        source_span: yaml-document-1
+        relation: introduced
+    - constraint_id: constraint-2ee05c92f9d22bac
+      kind: goals
+      content: 让前次战斗后果落地。
+      scope: volume
+      strength: normal
+      source_trace:
+      - document_key: codex-e2e-fixture|main|volume|4|||volume-04
+        outline_level: volume
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/VOLUME-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: goals
+        node_id: constraint-2ee05c92f9d22bac
+        source_span: yaml-document-1
+        relation: introduced
+    - constraint_id: constraint-29b36a3f6a6a4a41
+      kind: goals
+      content: 推进关系但不写成纯恋爱番外。
+      scope: volume
+      strength: normal
+      source_trace:
+      - document_key: codex-e2e-fixture|main|volume|4|||volume-04
+        outline_level: volume
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/VOLUME-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: goals
+        node_id: constraint-29b36a3f6a6a4a41
+        source_span: yaml-document-1
+        relation: introduced
+    - constraint_id: constraint-b288718bb52248e8
+      kind: goals
+      content: 以卡莲来信、神琦灰下战书和村正召唤连接下一阶段。
+      scope: volume
+      strength: normal
+      source_trace:
+      - document_key: codex-e2e-fixture|main|volume|4|||volume-04
+        outline_level: volume
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/VOLUME-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: goals
+        node_id: constraint-b288718bb52248e8
+        source_span: yaml-document-1
+        relation: introduced
+    must_happen:
+    - constraint_id: constraint-597a2265da810da2
+      kind: must_happen
+      content: 研究未来文明遗物。
+      scope: volume
+      strength: hard
+      source_trace:
+      - document_key: codex-e2e-fixture|main|volume|4|||volume-04
+        outline_level: volume
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/VOLUME-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: must_happen
+        node_id: constraint-597a2265da810da2
+        source_span: yaml-document-1
+        relation: introduced
+    - constraint_id: constraint-abfd7ccbeeb5c3fe
+      kind: must_happen
+      content: 立香与士郎确定关系。
+      scope: volume
+      strength: hard
+      source_trace:
+      - document_key: codex-e2e-fixture|main|volume|4|||volume-04
+        outline_level: volume
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/VOLUME-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: must_happen
+        node_id: constraint-abfd7ccbeeb5c3fe
+        source_span: yaml-document-1
+        relation: introduced
+    - constraint_id: constraint-5cb2d59dfbdee019
+      kind: must_happen
+      content: 千子村正被召唤。
+      scope: volume
+      strength: hard
+      source_trace:
+      - document_key: codex-e2e-fixture|main|volume|4|||volume-04
+        outline_level: volume
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/VOLUME-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: must_happen
+        node_id: constraint-5cb2d59dfbdee019
+        source_span: yaml-document-1
+        relation: introduced
+    - constraint_id: constraint-97d7ca65e95ed6ac
+      kind: must_happen
+      content: 十个节点全部有明确 disposition。
+      scope: chapter
+      strength: hard
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: must_happen
+        node_id: constraint-97d7ca65e95ed6ac
+        source_span: yaml-document-1
+        relation: introduced
+    - constraint_id: constraint-08735ff551f0ac16
+      kind: must_happen
+      content: 节点 8 获得核心展开。
+      scope: chapter
+      strength: hard
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: must_happen
+        node_id: constraint-08735ff551f0ac16
+        source_span: yaml-document-1
+        relation: introduced
+    - constraint_id: constraint-b16de0a821fd6ff7
+      kind: must_happen
+      content: 节点 7 控制信息释放。
+      scope: chapter
+      strength: hard
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: must_happen
+        node_id: constraint-b16de0a821fd6ff7
+        source_span: yaml-document-1
+        relation: introduced
+    - constraint_id: constraint-08583ad0bd0613fb
+      kind: must_happen
+      content: 至少一组低价值过渡被合并或压缩。
+      scope: chapter
+      strength: hard
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: must_happen
+        node_id: constraint-08583ad0bd0613fb
+        source_span: yaml-document-1
+        relation: introduced
+    must_preserve: []
+    should_happen: []
+    may_happen: []
+    must_not_happen:
+    - constraint_id: constraint-9966dc072181e879
+      kind: must_not_happen
+      content: 不得让立香突然成为全知全能的领袖。
+      scope: series
+      strength: hard
+      source_trace:
+      - document_key: codex-e2e-fixture|main|series||||main
+        outline_level: series
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/SERIES-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: must_not_happen
+        node_id: constraint-9966dc072181e879
+        source_span: yaml-document-1
+        relation: introduced
+    - constraint_id: constraint-77a40a3cce567f19
+      kind: must_not_happen
+      content: 不得让士郎一次谈话便彻底解决全部创伤。
+      scope: series
+      strength: hard
+      source_trace:
+      - document_key: codex-e2e-fixture|main|series||||main
+        outline_level: series
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/SERIES-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: must_not_happen
+        node_id: constraint-77a40a3cce567f19
+        source_span: yaml-document-1
+        relation: introduced
+    - constraint_id: constraint-6a346acf974b0312
+      kind: must_not_happen
+      content: 休整期不得没有外部剧情推进。
+      scope: volume
+      strength: hard
+      source_trace:
+      - document_key: codex-e2e-fixture|main|volume|4|||volume-04
+        outline_level: volume
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/VOLUME-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: must_not_happen
+        node_id: constraint-6a346acf974b0312
+        source_span: yaml-document-1
+        relation: introduced
+    - constraint_id: constraint-57baa5b40c983d46
+      kind: must_not_happen
+      content: 关系确认不得取代角色各自长期目标。
+      scope: volume
+      strength: hard
+      source_trace:
+      - document_key: codex-e2e-fixture|main|volume|4|||volume-04
+        outline_level: volume
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/VOLUME-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: must_not_happen
+        node_id: constraint-57baa5b40c983d46
+        source_span: yaml-document-1
+        relation: introduced
+    - constraint_id: constraint-b0b0f259eb6cb3c6
+      kind: must_not_happen
+      content: 不得平均扩写十个节点。
+      scope: chapter
+      strength: hard
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: must_not_happen
+        node_id: constraint-b0b0f259eb6cb3c6
+        source_span: yaml-document-1
+        relation: introduced
+    - constraint_id: constraint-615078682601ce31
+      kind: must_not_happen
+      content: 不得把节点 8 写成一句状态总结。
+      scope: chapter
+      strength: hard
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: must_not_happen
+        node_id: constraint-615078682601ce31
+        source_span: yaml-document-1
+        relation: introduced
+    - constraint_id: constraint-b2d81d9ad6595f22
+      kind: must_not_happen
+      content: 不得完整解释故尊复现终局计划。
+      scope: chapter
+      strength: hard
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: must_not_happen
+        node_id: constraint-b2d81d9ad6595f22
+        source_span: yaml-document-1
+        relation: introduced
+    - constraint_id: constraint-667b86bcf798b304
+      kind: must_not_happen
+      content: 不得新增重大反转、死亡、背叛或阵营变化。
+      scope: chapter
+      strength: hard
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: must_not_happen
+        node_id: constraint-667b86bcf798b304
+        source_span: yaml-document-1
+        relation: introduced
+    required_events: []
+    required_order: []
+    required_dialogue: []
+    required_images: []
+    required_reveals: []
+    forbidden_reveals:
+    - constraint_id: constraint-a9a4f1defcc9905d
+      kind: forbidden_reveals
+      content: 不得在本章完整揭示故尊复现的最终计划。
+      scope: series
+      strength: hard
+      source_trace:
+      - document_key: codex-e2e-fixture|main|series||||main
+        outline_level: series
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/SERIES-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: forbidden_reveals
+        node_id: constraint-a9a4f1defcc9905d
+        source_span: yaml-document-1
+        relation: introduced
+    - constraint_id: constraint-8897ef2c97533de4
+      kind: forbidden_reveals
+      content: 不得提前说明终局世界重塑的具体结果。
+      scope: series
+      strength: hard
+      source_trace:
+      - document_key: codex-e2e-fixture|main|series||||main
+        outline_level: series
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/SERIES-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: forbidden_reveals
+        node_id: constraint-8897ef2c97533de4
+        source_span: yaml-document-1
+        relation: introduced
+    character_changes: []
+    relationship_changes: []
+    required_result: {}
+    opening_state: {}
+    ending_state: {}
+    summary:
+      series:
+        content: 一个普通人在世界毁灭危机中成长求生，并逐渐成为能够主动选择未来的御主。
+        source_trace:
+        - document_key: codex-e2e-fixture|main|series||||main
+          outline_level: series
+          path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+          source_file: tests/runtime/e2e-20260727-real-02/outline/sources/SERIES-MARKER-E2E-01.yaml
+          version: '1.0'
+          field: summary
+          node_id: null
+          source_span: yaml-document-1
+          relation: introduced
+      volume:
+        content: 战后休整卷消化前一阶段损耗，推进立香与士郎的关系，并为第二特异点与新队友做准备。
+        source_trace:
+        - document_key: codex-e2e-fixture|main|volume|4|||volume-04
+          outline_level: volume
+          path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+          source_file: tests/runtime/e2e-20260727-real-02/outline/sources/VOLUME-MARKER-E2E-01.yaml
+          version: '1.0'
+          field: summary
+          node_id: null
+          source_span: yaml-document-1
+          relation: introduced
+      chapter:
+        content: 迦勒底完成战后汇报、研究与下一阶段接续；休整期间推进立香和士郎的关系，并召唤千子村正。
+        source_trace:
+        - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+          outline_level: chapter
+          path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+          source_file: tests/runtime/e2e-20260727-real-02/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+          version: '1.0'
+          field: summary
+          node_id: null
+          source_span: yaml-document-1
+          relation: introduced
+    outline_nodes:
+    - node_id: node-a4aff6f781f9bd3b
+      order: 1
+      title: ''
+      content: 立香等人返回迦勒底并报告情况。
+      constraint_kind: ordinary
+      required_result: ''
+      tags: []
+      scope: chapter
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-a4aff6f781f9bd3b
+        source_span: yaml-document-1
+        relation: introduced
+    - node_id: node-8a7845f55789869f
+      order: 2
+      title: ''
+      content: 奥尔加玛丽总结第一次与神琦灰交手，判断其深不可测。
+      constraint_kind: ordinary
+      required_result: ''
+      tags: []
+      scope: chapter
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-8a7845f55789869f
+        source_span: yaml-document-1
+        relation: introduced
+    - node_id: node-ef5eebca532551d7
+      order: 3
+      title: ''
+      content: 奥尔加玛丽、爱尔奎特与雅典娜研究未来文明遗物，发现悖论引擎。
+      constraint_kind: ordinary
+      required_result: ''
+      tags: []
+      scope: chapter
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-ef5eebca532551d7
+        source_span: yaml-document-1
+        relation: introduced
+    - node_id: node-a02bd36528ccf13f
+      order: 4
+      title: ''
+      content: 迦勒底收到署名卡莲·奥尔黛西雅的来信。
+      constraint_kind: ordinary
+      required_result: ''
+      tags: []
+      scope: chapter
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-a02bd36528ccf13f
+        source_span: yaml-document-1
+        relation: introduced
+    - node_id: node-6581e404529e06ae
+      order: 5
+      title: ''
+      content: 原版神琦灰向立香下战书，要求她前往第二特异点。
+      constraint_kind: ordinary
+      required_result: ''
+      tags: []
+      scope: chapter
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-6581e404529e06ae
+        source_span: yaml-document-1
+        relation: introduced
+    - node_id: node-c790135a5ce49ac7
+      order: 6
+      title: ''
+      content: 士郎追问两名 Alterego 为何无法直接灵子转移。
+      constraint_kind: ordinary
+      required_result: ''
+      tags: []
+      scope: chapter
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-c790135a5ce49ac7
+        source_span: yaml-document-1
+        relation: introduced
+    - node_id: node-77519e04c98f9c25
+      order: 7
+      title: ''
+      content: 神琦灰解释技术封锁与故尊复现存在原因；信息释放必须受控。
+      constraint_kind: ordinary
+      required_result: ''
+      tags: []
+      scope: chapter
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-77519e04c98f9c25
+        source_span: yaml-document-1
+        relation: introduced
+    - node_id: node-a1de2773ddaa6a73
+      order: 8
+      title: ''
+      content: 接近两个月的休整中，立香与士郎互诉心意并确定关系；这是关系核心。
+      constraint_kind: ordinary
+      required_result: ''
+      tags: []
+      scope: chapter
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-a1de2773ddaa6a73
+        source_span: yaml-document-1
+        relation: introduced
+    - node_id: node-d24e0ab43a24fbb7
+      order: 9
+      title: ''
+      content: 临行前一周，立香召唤千子村正。
+      constraint_kind: ordinary
+      required_result: ''
+      tags: []
+      scope: chapter
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-d24e0ab43a24fbb7
+        source_span: yaml-document-1
+        relation: introduced
+    - node_id: node-1817ebc06e3fa82c
+      order: 10
+      title: ''
+      content: 村正看出两人关系，调侃后投入训练，众人准备出发。
+      constraint_kind: ordinary
+      required_result: ''
+      tags: []
+      scope: chapter
+      source_trace:
+      - document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+        outline_level: chapter
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: nodes
+        node_id: node-1817ebc06e3fa82c
+        source_span: yaml-document-1
+        relation: introduced
+    future_hooks:
+    - constraint_id: constraint-08bbc96f6e0e2656
+      kind: future_hooks
+      content: 卡莲与第二特异点。
+      scope: series
+      strength: normal
+      source_trace:
+      - document_key: codex-e2e-fixture|main|series||||main
+        outline_level: series
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/SERIES-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: future_hooks
+        node_id: constraint-08bbc96f6e0e2656
+        source_span: yaml-document-1
+        relation: introduced
+    - constraint_id: constraint-b277d93952dbf0d1
+      kind: future_hooks
+      content: 故尊复现的技术封锁。
+      scope: series
+      strength: normal
+      source_trace:
+      - document_key: codex-e2e-fixture|main|series||||main
+        outline_level: series
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/SERIES-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: future_hooks
+        node_id: constraint-b277d93952dbf0d1
+        source_span: yaml-document-1
+        relation: introduced
+    - constraint_id: constraint-bec237b5ecf6a22a
+      kind: future_hooks
+      content: 千子村正加入队伍。
+      scope: series
+      strength: normal
+      source_trace:
+      - document_key: codex-e2e-fixture|main|series||||main
+        outline_level: series
+        path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+        source_file: tests/runtime/e2e-20260727-real-02/outline/sources/SERIES-MARKER-E2E-01.yaml
+        version: '1.0'
+        field: future_hooks
+        node_id: constraint-bec237b5ecf6a22a
+        source_span: yaml-document-1
+        relation: introduced
+    unresolved_nonblocking: []
+    conflicts: []
+    override_log: []
+    contract_id: resolved-outline-69ec5d244551095a
+  current_state:
+    characters: []
+    world: []
+  relevant_history: []
+  canon_constraints: []
+  retrieved_rules:
+  - document_id: ruler-global-v1.0
+    document_type: rule
+    priority: global
+    enforcement: mandatory
+    version: '1.0'
+    source_file: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\shared\rules\active\global\ruler-global-v1.0.yaml
+    spec:
+      purpose: 在小说正文生成之前，从用户要求、任务身份、注册表、大纲、Canon、History、State、 检索规则、文风要求和反馈中裁决本次唯一有效的 execution_contract，供 Judgment、 Generator 和 Audit 共同遵守；本模块不创作正文，也不分配叙事资源。
+      applies_when:
+      - 任何小说正文生成、续写、改写或场景生成任务进入 Judgment 之前
+      - 检索资料存在版本、世界线、事实、状态、规则或文风冲突时
+      - 需要明确硬约束、允许补充范围、未知信息和下游不可覆盖项时
+      required_actions:
+      - 确认唯一 story_id、timeline_id、剧情阶段和任务坐标
+      - 确认当前角色 variant_id、设定版本和模块版本
+      - 排除其他世界线、废弃版本、草案、归档资料和无关召回
+      - 区分客观事实、角色认知、角色误判、未来大纲、生成规则、文风规则和用户反馈
+      - 裁决用户指令、大纲、Canon、History、State、Rule 与 Style 的冲突
+      - 提取必须发生、必须保持、禁止发生和禁止提前揭露的内容
+      - 划分允许保守补充的空白、不阻断未知和阻断未知
+      - 只保留与当前任务直接相关且实际适用的 Rule
+      - 输出唯一有效且合法的 YAML execution_contract
+      prohibited_actions:
+      - 生成小说正文
+      - 设计具体动作、完整台词或心理描写
+      - 将大纲拆成具体镜头
+      - 判断节点属于 S、A、B 或 C
+      - 分配场景篇幅或建立情绪曲线
+      - 为节点决定感官、意象或描写密度
+      - 为追求节奏删除大纲硬事件
+      - 用文风要求覆盖剧情事实
+      - 把未来大纲当成已经发生的当前事实
+      - 把角色认知、传闻、谎言或象征描述直接视为客观事实
+      - 输出内部分析、完整推理过程或思维链
+      - 输出 YAML 之外的解释性文字
+      decision_criteria:
+        fact_conflict_order:
+        - 用户当前消息中的明确要求
+        - 当前大纲中明确承担修改旧设定功能的内容
+        - 当前 active Canon
+        - 已正式采用的 History 客观事实
+        - 当前 Character State 和 World State
+        - 较旧设定、旧状态和历史版本
+        - Agent 自行推断
+        fact_resolution_rules:
+        - 大纲只有明确修改旧设定时才能覆盖 Canon
+        - 大纲中的未来事件不能作为当前事实
+        - History 与 State 冲突时以正式 History 为准，并记录 State 可能过期
+        - 用户当前要求未明确修改旧设定时，不得推断其隐含覆盖
+        - 角色说出的内容不自动等于客观事实
+        - 角色误判、谎言、传闻和不完整认知必须保留认知属性
+        - 用户明确采用的新版本优先于旧版本，即使旧版本更完整
+        - 平行世界、IF 线和同名角色资料不得混入当前世界线
+        generation_rule_conflict_order:
+        - 用户当前明确要求
+        - 当前任务专项 mandatory Rule
+        - 当前场景专项 mandatory Rule
+        - 当前世界线 Rule
+        - 当前作品 Rule
+        - 全局 Rule
+        - preferred Rule
+        - advisory Rule
+        generation_rule_resolution: 高优先级规则可以覆盖低优先级规则，但必须在 authority_notes 中记录冲突、 胜出权威与被拒绝权威。
+        style_conflict_order:
+        - 剧情事实
+        - 人物准确
+        - 信息清晰
+        - 情绪有效
+        - 节奏合理
+        - 语言美感
+        style_must_not:
+        - 改变大纲结果
+        - 改变角色认知
+        - 修改能力限制
+        - 破坏时间和空间连续性
+        - 迫使角色做出不符合人物逻辑的行为
+      validation:
+      - 唯一作品和世界线已经确定
+      - 其他世界线、废弃资料、草案和归档资料已排除
+      - 当前事实与未来大纲已经区分
+      - 客观事实与角色认知已经区分
+      - 全部大纲硬事件已经提取
+      - 禁止提前揭露的信息已经记录
+      - 人物当前已知、未知和错误认知已经明确
+      - 只启用了与当前任务有关且实际适用的 Rule
+      - 非阻断未知与阻断未知已经分开
+      - 没有进入 Judgment 或 Generator 的职责
+      - 输出只有合法 YAML
+  - document_id: ruler-narrative-information-disclosure-v1.0
+    document_type: rule
+    priority: highest
+    enforcement: mandatory
+    version: '1.0'
+    source_file: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\shared\rules\active\global\ruler-narrative-information-disclosure-v1.0.yaml
+    spec:
+      purpose: 将设定库严格限定为作者后台，禁止旁白越过当前视角角色的认知边界泄露作者答案； 设定只能依附观察、行动、对话、调查、验证和事件后果按最小必要原则逐层显露。
+      validation:
+      - 所有正文信息都满足至少一个显露条件
+      - 角色判断保持为判断，没有被旁白升级成客观事实
+      - 首次登场没有集中罗列人物卡字段
+      - 能力首次出现优先呈现效果、感受与角色反应
+      - 人物情绪通过言行与矛盾选择呈现，未由旁白越权定义
+      - 未知、误判、歧义和矛盾情报得到保留
+      - 单场景新信息量未超过叙事承载能力
+      - 揭秘后仍保留会推动后续剧情的新问题
+      - 例外说明保留人物立场与信息局限
+      - 越权与冗余解释已经删除或改写
+      mandatory_contract:
+        narrator_permission: 旁白的信息权限不得超过当前视角角色。
+        setting_library_role: 设定库是作者后台，不是旁白台词。
+        disclosure_threshold: 正文信息必须至少满足一项显露条件，否则不得由旁白主动透露。
+        event_first: 能通过事件表现的信息不解释；能留到后面确认的信息不提前确认。
+      downstream_requirements:
+        ruler:
+        - 将当前视角角色的已知、未知、误判与 forbidden_reveals 写入 execution_contract
+        - 仅把与当前场景直接相关的信息列为允许显露
+        judgment:
+        - 为每个场景确定主要新设定、次要规则补充与未解释异常的配额
+        - 不得把作者答案规划为旁白说明
+        generator:
+        - 通过观察、动作、对话、结果和有限推理显露设定
+        - 不得集中进行人物卡式介绍、能力说明书化或替角色定义情绪
+        audit:
+        - 对解释性语句逐句执行可观察、已知、推测、验证、越权、冗余审计
+        - 检查视角越权、设定倾倒、专有名词堆积与过早揭秘
+  style_requirements:
+  - document_id: style-global-manifest-v1.4
+    document_type: style_audit
+    priority: highest
+    enforcement: mandatory
+    version: '1.4'
+    source_file: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\shared\style-audit\active\manifest.yaml
+    spec: {}
+  relevant_feedback: []
+  provenance:
+    resolved_contract_id: resolved-outline-69ec5d244551095a
+    outline_stack:
+    - outline_level: series
+      document_key: codex-e2e-fixture|main|series||||main
+      document_id: outline-series-197da6d33c4c-v1.0
+      path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+      source_file: tests/runtime/e2e-20260727-real-02/outline/sources/SERIES-MARKER-E2E-01.yaml
+      version: '1.0'
+    - outline_level: volume
+      document_key: codex-e2e-fixture|main|volume|4|||volume-04
+      document_id: outline-volume-e19dad83173c-v1.0
+      path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+      source_file: tests/runtime/e2e-20260727-real-02/outline/sources/VOLUME-MARKER-E2E-01.yaml
+      version: '1.0'
+    - outline_level: chapter
+      document_key: codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018
+      document_id: outline-chapter-693e843e9903-v1.0
+      path: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+      source_file: tests/runtime/e2e-20260727-real-02/outline/sources/CHAPTER-MARKER-E2E-01.yaml
+      version: '1.0'
+    retrieved_source_index: []
+    ruler_module_ids:
+    - ruler-global-v1.0
+    - ruler-narrative-information-disclosure-v1.0
+    style_module_ids:
+    - style-global-manifest-v1.4
+    raw_outline_files_supplied: false

@@ -1,0 +1,42 @@
+coverage_validation:
+  valid: false
+  contract_version: generator-draft-coverage-v1.0
+  stage: skeleton
+  node_count: 9
+  expected_node_count: 10
+  issues:
+  - code: GENERATOR_COVERAGE_REQUIRED_NODE_MISSING
+    path: draft_coverage.nodes
+    message: required plan node has no coverage disposition
+    retryable: true
+    plan_node_ids:
+    - plan-node-10
+    source_ids:
+    - node-f40721d0bf13492e
+  - code: GENERATOR_COVERAGE_PLAN_MISMATCH
+    path: draft_coverage.nodes
+    message: coverage node order differs from generation_plan
+    retryable: true
+    plan_node_ids:
+    - plan-node-01
+    - plan-node-02
+    - plan-node-03
+    - plan-node-04
+    - plan-node-05
+    - plan-node-06
+    - plan-node-07
+    - plan-node-08
+    - plan-node-09
+    source_ids: []
+  - code: GENERATOR_COVERAGE_PLAN_MISMATCH
+    path: draft_coverage.nodes
+    message: merged node does not share its target span
+    retryable: true
+    plan_node_ids:
+    - plan-node-09
+    - plan-node-10
+    source_ids:
+    - node-f19f741161dbb98e
+  coverage_check_mode:
+    structural: failed
+    semantic: deferred_to_generator_semantic_validation_and_audit

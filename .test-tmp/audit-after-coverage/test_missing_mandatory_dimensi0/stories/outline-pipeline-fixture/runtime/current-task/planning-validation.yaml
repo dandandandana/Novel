@@ -1,0 +1,193 @@
+metadata:
+  status: runtime
+  document_type: runtime_artifact
+  artifact_type: planning_validation
+  task_id: planning-9776cfec4664d2f4
+  story_id: outline-pipeline-fixture
+  timeline_id: main
+  volume: 4
+  chapter: 18
+  scene: null
+planning_validation:
+  status: passed
+  stage_order:
+  - validate_request
+  - outline_stack
+  - outline_resolve
+  - ruler_retrieval
+  - ruler_input
+  - ruler
+  - execution_contract_validation
+  - writing_context
+  - judgment_retrieval
+  - judgment_input
+  - judgment
+  - generation_plan_validation
+  - stop_before_generator
+  execution_contract:
+    valid: true
+    chapter_node_count: 10
+    constraint_count: 4
+    stack_source_count: 3
+  generation_plan:
+    valid: true
+    expected_node_count: 10
+    covered_node_count: 10
+    scene_count: 3
+    importance_levels:
+    - A
+    - B
+    - S
+    treatments:
+    - compress
+    - expand
+    - merge
+    - preserve
+    relative_weights:
+    - 2.0
+    - 3.0
+    - 5.0
+    - 8.0
+    no_average: true
+    judgment_contract_version: generation-plan-v1.1
+  persistent_state_before:
+    digest: 255e75f1ad54dccc063787a5472e97ad50a86f0a07b9ee837a6a912c1679e5e7
+    file_count: 17
+    database_count: 2
+    files:
+      history/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      character-state/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      world-state/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      canon/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      outline/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      outline/chapters/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      outline/chapters/volume-04/chapter-018.yaml:
+        bytes: 4535
+        sha256: 5d5365ac1afa6c6484a7cbf4384ccfde98de1c5688ed1d69ac5269bba1b13c2b
+      outline/scenes/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      outline/series/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      outline/series/main.yaml:
+        bytes: 1609
+        sha256: d026bb0e9ef4006579382cc8d41d73405a3266d301e1ccb69464bc73888da7e9
+      outline/volumes/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      outline/volumes/volume-04.yaml:
+        bytes: 1421
+        sha256: 0dea7a5c9960267970bc4dc4337c72674582fb3533b03509c74d17d90cbf367d
+      registry/aliases.yaml:
+        bytes: 13
+        sha256: 27e5e8d19afbddfcb443f7e99dd58a87dd2b3b91dc43724626ebf443c599c116
+      registry/character-variants.yaml:
+        bytes: 24
+        sha256: 00da71dc6080f4c88222b4eb3acf9df4ff8064d0cc5f70e632032a80a37653ad
+      registry/module-map.yaml:
+        bytes: 1082
+        sha256: 152451c0a388e9e324470451816ec89287a493349d26f62433f5670087c44864
+      registry/timelines.yaml:
+        bytes: 111
+        sha256: 89d3c8312b43ab0374a703bc8bca152d54bfd2aac95e4234c128161fe0b1bfeb
+      registry/version-map.yaml:
+        bytes: 587
+        sha256: 1e741f65f304e87921b762319c9810d152788575747f77f6e5daebad1b1a0d40
+    databases:
+      D:\Novel\.test-tmp\audit-after-coverage\test_missing_mandatory_dimensi0\index\shared.db:
+        bytes: 98304
+        sha256: 715cbc5ffc1deae68d6b2bfc701f5c14c32999334e416941f50035f2a9d3fcf9
+      D:\Novel\.test-tmp\audit-after-coverage\test_missing_mandatory_dimensi0\index\stories\outline-pipeline-fixture.db:
+        bytes: 45056
+        sha256: bd057c6d585f1bbc391d7c7f4f46a89fcad116625d1bf059f58d2092d0d82fdc
+  persistent_state_after:
+    digest: 255e75f1ad54dccc063787a5472e97ad50a86f0a07b9ee837a6a912c1679e5e7
+    file_count: 17
+    database_count: 2
+    files:
+      history/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      character-state/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      world-state/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      canon/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      outline/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      outline/chapters/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      outline/chapters/volume-04/chapter-018.yaml:
+        bytes: 4535
+        sha256: 5d5365ac1afa6c6484a7cbf4384ccfde98de1c5688ed1d69ac5269bba1b13c2b
+      outline/scenes/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      outline/series/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      outline/series/main.yaml:
+        bytes: 1609
+        sha256: d026bb0e9ef4006579382cc8d41d73405a3266d301e1ccb69464bc73888da7e9
+      outline/volumes/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      outline/volumes/volume-04.yaml:
+        bytes: 1421
+        sha256: 0dea7a5c9960267970bc4dc4337c72674582fb3533b03509c74d17d90cbf367d
+      registry/aliases.yaml:
+        bytes: 13
+        sha256: 27e5e8d19afbddfcb443f7e99dd58a87dd2b3b91dc43724626ebf443c599c116
+      registry/character-variants.yaml:
+        bytes: 24
+        sha256: 00da71dc6080f4c88222b4eb3acf9df4ff8064d0cc5f70e632032a80a37653ad
+      registry/module-map.yaml:
+        bytes: 1082
+        sha256: 152451c0a388e9e324470451816ec89287a493349d26f62433f5670087c44864
+      registry/timelines.yaml:
+        bytes: 111
+        sha256: 89d3c8312b43ab0374a703bc8bca152d54bfd2aac95e4234c128161fe0b1bfeb
+      registry/version-map.yaml:
+        bytes: 587
+        sha256: 1e741f65f304e87921b762319c9810d152788575747f77f6e5daebad1b1a0d40
+    databases:
+      D:\Novel\.test-tmp\audit-after-coverage\test_missing_mandatory_dimensi0\index\shared.db:
+        bytes: 98304
+        sha256: 715cbc5ffc1deae68d6b2bfc701f5c14c32999334e416941f50035f2a9d3fcf9
+      D:\Novel\.test-tmp\audit-after-coverage\test_missing_mandatory_dimensi0\index\stories\outline-pipeline-fixture.db:
+        bytes: 45056
+        sha256: bd057c6d585f1bbc391d7c7f4f46a89fcad116625d1bf059f58d2092d0d82fdc
+  next_stage: generator
+  generator_executed: false
+  stop_reason: STOP_BEFORE_GENERATOR
+  provenance:
+    outline_contract_id: resolved-outline-338e45ba99f47e08
+    ruler_module_ids:
+    - ruler-planning-test-v1.0
+    judgment_module_ids:
+    - judgment-planning-test-v1.0
+    style_module_ids:
+    - style-planning-test-v1.0
+    executor:
+      backend: deterministic-planning-test
+      deterministic_test_backend: true
+      real_stage_execution: false

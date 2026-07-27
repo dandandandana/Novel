@@ -1,0 +1,650 @@
+resume_transport_rebase:
+  source_bundle: D:\Novel\tests\runtime\e2e-20260727-real-03-final
+  source_validation_status: passed
+  semantic_fields_changed: false
+  path_replacement_count: 322
+  replacements:
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\shared\rules\active\global\ruler-global-v1.0.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\shared\rules\active\global\ruler-global-v1.0.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\shared\rules\active\global\ruler-narrative-information-disclosure-v1.0.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\shared\rules\active\global\ruler-narrative-information-disclosure-v1.0.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\shared\style-audit\active\manifest.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\shared\style-audit\active\manifest.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\shared\rules\active\global\ruler-global-v1.0.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\shared\rules\active\global\ruler-global-v1.0.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\shared\rules\active\global\ruler-narrative-information-disclosure-v1.0.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\shared\rules\active\global\ruler-narrative-information-disclosure-v1.0.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\shared\style-audit\active\manifest.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\shared\style-audit\active\manifest.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\shared\judgment\active\global\judgment-global-v1.2.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\shared\judgment\active\global\judgment-global-v1.2.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\index\shared.db
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\index\shared.db
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\index\stories\codex-e2e-fixture.db
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\index\stories\codex-e2e-fixture.db
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\index\shared.db
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\index\shared.db
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\index\stories\codex-e2e-fixture.db
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\index\stories\codex-e2e-fixture.db
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\shared\rules\active\global\ruler-global-v1.0.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\shared\rules\active\global\ruler-global-v1.0.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\shared\rules\active\global\ruler-narrative-information-disclosure-v1.0.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\shared\rules\active\global\ruler-narrative-information-disclosure-v1.0.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\shared\style-audit\active\manifest.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\shared\style-audit\active\manifest.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\volumes\volume-04.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+  - from: D:\Novel\tests\runtime\e2e-20260727-real-03-final\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml
+    to: D:\Novel\tests\runtime\e2e-20260727-real-05\fixture-library\stories\codex-e2e-fixture\outline\chapters\volume-04\chapter-018.yaml

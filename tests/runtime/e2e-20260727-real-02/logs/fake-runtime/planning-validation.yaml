@@ -1,0 +1,163 @@
+metadata:
+  status: runtime
+  document_type: runtime_artifact
+  artifact_type: planning_validation
+  task_id: planning-f2c449f66e17c07c
+  story_id: codex-e2e-fixture
+  timeline_id: main
+  volume: 4
+  chapter: 18
+  scene: null
+planning_validation:
+  status: passed
+  stage_order:
+  - validate_request
+  - outline_stack
+  - outline_resolve
+  - ruler_retrieval
+  - ruler_input
+  - ruler
+  - execution_contract_validation
+  - writing_context
+  - judgment_retrieval
+  - judgment_input
+  - judgment
+  - generation_plan_validation
+  - stop_before_generator
+  execution_contract:
+    valid: true
+    chapter_node_count: 10
+    constraint_count: 25
+    stack_source_count: 3
+  generation_plan:
+    valid: true
+    expected_node_count: 10
+    covered_node_count: 10
+    scene_count: 3
+    importance_levels:
+    - A
+    - B
+    - S
+    treatments:
+    - compress
+    - expand
+    - merge
+    - preserve
+    relative_weights:
+    - 2.0
+    - 3.0
+    - 5.0
+    - 8.0
+    no_average: true
+  persistent_state_before:
+    digest: 30ec1d9b6be84eead1295dd7bec5aaa0f39cd9d8fdfb788b85efa9a095d08e03
+    file_count: 12
+    database_count: 2
+    files:
+      history/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      character-state/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      world-state/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      canon/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      outline/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      outline/chapters/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      outline/chapters/volume-04/chapter-018.yaml:
+        bytes: 4461
+        sha256: ad88759c6c36d871540e997e8b4b74fceb6fde0ac509d0427d86273f6e9e246d
+      outline/scenes/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      outline/series/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      outline/series/main.yaml:
+        bytes: 2181
+        sha256: 6f0a2364240709042fd0ac06c822272d252324032afc7d41975eddea05650550
+      outline/volumes/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      outline/volumes/volume-04.yaml:
+        bytes: 2043
+        sha256: 61cceeecf505f359ea80051322b78c12eaa6859a9cdf1bb3aa1741aa9e387cbf
+    databases:
+      D:\Novel\tests\runtime\e2e-20260727-real-02\fixture-library\index\shared.db:
+        bytes: 770048
+        sha256: 6414ffeb5e728c9629a091db2c32069baf5f66bf40aefabf6f95e2944dc4749a
+      D:\Novel\tests\runtime\e2e-20260727-real-02\fixture-library\index\stories\codex-e2e-fixture.db:
+        bytes: 53248
+        sha256: 4cc2a4c4683386a159033560f551254198bae462f18109417a3cdde20cbe0222
+  persistent_state_after:
+    digest: 30ec1d9b6be84eead1295dd7bec5aaa0f39cd9d8fdfb788b85efa9a095d08e03
+    file_count: 12
+    database_count: 2
+    files:
+      history/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      character-state/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      world-state/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      canon/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      outline/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      outline/chapters/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      outline/chapters/volume-04/chapter-018.yaml:
+        bytes: 4461
+        sha256: ad88759c6c36d871540e997e8b4b74fceb6fde0ac509d0427d86273f6e9e246d
+      outline/scenes/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      outline/series/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      outline/series/main.yaml:
+        bytes: 2181
+        sha256: 6f0a2364240709042fd0ac06c822272d252324032afc7d41975eddea05650550
+      outline/volumes/.gitkeep:
+        bytes: 2
+        sha256: 7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6
+      outline/volumes/volume-04.yaml:
+        bytes: 2043
+        sha256: 61cceeecf505f359ea80051322b78c12eaa6859a9cdf1bb3aa1741aa9e387cbf
+    databases:
+      D:\Novel\tests\runtime\e2e-20260727-real-02\fixture-library\index\shared.db:
+        bytes: 770048
+        sha256: 6414ffeb5e728c9629a091db2c32069baf5f66bf40aefabf6f95e2944dc4749a
+      D:\Novel\tests\runtime\e2e-20260727-real-02\fixture-library\index\stories\codex-e2e-fixture.db:
+        bytes: 53248
+        sha256: 4cc2a4c4683386a159033560f551254198bae462f18109417a3cdde20cbe0222
+  next_stage: generator
+  generator_executed: false
+  stop_reason: STOP_BEFORE_GENERATOR
+  provenance:
+    outline_contract_id: resolved-outline-69ec5d244551095a
+    ruler_module_ids:
+    - ruler-global-v1.0
+    - ruler-narrative-information-disclosure-v1.0
+    judgment_module_ids:
+    - judgment-global-v1.1
+    style_module_ids:
+    - style-global-manifest-v1.4
+    executor:
+      backend: deterministic-planning-test
+      deterministic_test_backend: true
+      real_stage_execution: false

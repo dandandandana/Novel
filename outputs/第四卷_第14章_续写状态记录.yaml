@@ -1,0 +1,165 @@
+metadata:
+  story_id: overturned-world-fujimaru
+  timeline_id: main
+  document_type: draft_state_record
+  title: 第四卷第14章续写状态记录
+  status: draft
+  canon_scope: none
+  generated_at: '2026-07-14'
+  source_draft: D:\Novel\outputs\第四卷_第14章_续写.txt
+  note: 基于第14章最终草稿生成；未经用户确认，不写入正式RAG history或current state。
+  style_revision: 已按style-action-continuity-v1.0与style-battle-syntax-sound-v1.0完成全文统修，剧情事实与结局未改变
+
+coverage:
+  volume: 4
+  chapter: 14
+  start_point: 第四卷第13章末，东门、地下与北侧祭道三线同时交战
+  end_point: 天照命败北并退化为普通大小孔雀，弥勒仍未解决
+
+events_completed:
+  - 杨浞与天照命首次正式交锋；双方没有彼此能力的完整先验情报，杨浞与吉尔伽美什通过试探、误判修正和不同性质攻击的对照，逐步确认其多重身份、母子联系与孔雀卵结构
+  - 杨浞在本章首次正式展示自身术法：依战况逐次自报并发动真炁六水火的无丈、无擘、无常、无垠、无明，以及修武星、霞羽客和檀真；宝具真名仅在最终对波时解放
+  - 千子村正与祁荒确认伊耶娜美属于故尊复现，并理解其占据金地、取得灼阳之禊祓与利用迦勒底的动机
+  - 藤丸立香、言峰士郎与玛修完成主炮信标安置，随后遭法相和掌中城围堵
+  - Alterego言峰士郎与Alterego阿尔托莉雅抵达并接管信标防守
+  - Alterego言峰士郎告知众人，神琦灰的目标不止于保住当前人理，迦勒底并非其唯一手段
+  - 千子村正取得创造之禊祓，白火开始洗去伊耶那岐金地的佛印与封锁
+  - 天照命完全发动乌从欲、至命除并现界为至命至性并火大圣
+  - 藤丸立香消耗一道令咒发动英杰之帜，使杨浞以天武真炁神煞真君的顶峰状态现界
+  - 吉尔伽美什以EA展开固有结界包裹战场
+  - 藤丸立香对天照命完成降格，移除其伤势转移、卵中再生和历史复归等不可交战机制，但未削弱其基础力量
+  - 杨浞以问武平清觯压制至命除，再以奉真策玄鞭完成最终对波，吉尔伽美什以EA辅助
+  - 天照命主动停止继续燃烧众生命，败北后退化为一只普通大小的黑金孔雀
+
+character_end_state:
+  fujimaru_ritsuka:
+    location: 伊耶那岐金地东门盆地外围
+    physical_state: 无明确新增伤势
+    resources:
+      command_spells_remaining: 2
+      degradation: 已对天照命使用，能力本身无已知消耗
+    current_goal: 治疗杨浞与吉尔伽美什，同时继续执行对弥勒的降格、主炮和创造之禊祓计划
+    new_information:
+      - 神琦灰的目标不止于维持当前人理
+      - Alterego阿尔托莉雅仍保留潘多拉宝具作为底牌
+
+  kotomine_shirou:
+    location: 伊耶那岐金地东门盆地外围，与藤丸立香、玛修同行
+    physical_state:
+      - 右腕至手肘存在承担信标佛光造成的投影回路裂伤
+      - 仍可移动和战斗
+    inventory:
+      - 纸星星复制品
+    active_promise: 完成信标任务后回到藤丸立香身边，已完成本阶段返回
+
+  mash_kyrielight:
+    location: 伊耶那岐金地东门盆地外围
+    physical_state:
+      - 左臂在承受金色巨掌重量时受伤并出血
+      - 仍能持盾并执行救援
+    current_goal: 为杨浞与吉尔伽美什提供保护和治疗支援
+
+  yang_zhuo:
+    location: 伊耶那岐金地东门盆地
+    physical_state:
+      - 左臂缺失，章末尚未恢复
+      - 右肩开放性断裂，锁骨外露
+      - 腹部贯穿并多次裂开，暂由真炁封住
+      - 左腿受至命除影响，行动迟缓
+      - 灵基持续受至命除余火干扰，问武平清觯恢复变慢
+    ability_state:
+      - 英杰之帜已将其推至本体顶峰
+      - 章末强化是否继续维持未明确
+      - 问武平清觯杯壁出现裂纹
+      - 奉真策玄鞭出现接近贯穿的裂口
+      - 檀真左翼重创后化回水火
+    current_goal: 接受治疗并继续履行从者契约
+
+  gilgamesh:
+    location: 伊耶那岐金地东门盆地
+    physical_state:
+      - 左肩、锁骨和部分胸腔被灰火抹除
+      - 左腿从膝盖向上失去知觉
+      - 右手虎口裂至腕部
+      - 需要以EA支撑站立
+    ability_state:
+      - EA连续用于隔离幕、固有结界、伤害回路切断和最终对波
+      - 王之财宝已收纳九枚脱离燃料状态的时间卵
+    current_goal: 接受治疗，保留继续对弥勒作战的能力
+
+  amaterasu_no_mikoto:
+    location: 伊耶那岐金地东门残存金砖
+    form: 普通大小的黑金孔雀，仅余三根尾羽
+    physical_state: 重伤并失去继续战斗能力，但仍然存活且能够说话
+    lost_or_disabled:
+      - 伊耶那岐金地世尊佛果已剥落
+      - 天照御名与太阳权能已脱离
+      - 乌从欲连接已断开
+      - 至命除已停止
+      - 不能再通过孔雀卵、法相或历史记录转移伤势和复归
+    mental_state: 承认迦勒底或许能够拯救众人，不再坚持替众人锁死未来
+
+  sengo_muramasa:
+    location: 伊耶那岐金地地下第三层创造空间
+    physical_state:
+      - 右手曾被白火抹除后重生
+      - 掌心至心口留下白色火纹
+    newly_acquired:
+      - 创造之禊祓
+    limitation: 具体使用代价仍未知
+    current_goal: 与祁荒打开第三层出口，建立伤员撤离通道，并维持对弥勒佛印的洗除
+
+  qihuang:
+    location: 伊耶那岐金地地下第三层创造空间
+    status: 与千子村正同行，第三枚黑钉已用于导入故尊复现记忆
+    current_goal: 协助打开地下出口并继续调查人格汇聚实验
+
+  kotomine_shirou_ae:
+    location: 伊耶那岐金地北侧信标石台
+    status: 与Alterego阿尔托莉雅共同防守主炮信标
+    new_information_disclosed: 神琦灰的目标不止于保住当前人理，但具体目标仍未透露
+
+  artoria_pendragon_alter:
+    location: 伊耶那岐金地北侧信标石台
+    status: 与Alterego言峰士郎共同防守主炮信标
+    ability_state:
+      - 潘多拉臂铠仍然闭合
+      - 宝具开启吧，灾厄与希望仍作为未动用底牌
+
+  izanami:
+    location: 月读命金地城主府
+    status: 继续维持四千九百二十六名居民的生命联系
+    indirect_change: 千子村正确认其为从冲突记忆中自主活下来的故尊复现个体
+
+world_end_state:
+  izanagi_golden_land:
+    - 黑色穹顶已经破碎
+    - 东门九层太阳阵地完全消失，形成数百米深圆形盆地
+    - 盆地边缘留下白、灰、赤三圈结晶
+    - 东西山系因余波失去延续性并持续下沉
+    - 天照命太阳权能分散为普通日光，未寻找新主人
+  dharma_aspects:
+    - 六十六尊法相的孩子光影已与天照命的伤害回路分离
+    - 北侧信标附近另有十七尊法相出现
+  cannon_plan:
+    - 主炮信标已完成自锁且仍在运作
+    - 主炮尚未发射
+    - 对弥勒的降格尚未执行
+  creation_misogi:
+    - 已由千子村正取得
+    - 正沿地脉洗去弥勒佛印和封锁
+  maitreya:
+    - 仍在伊耶那岐宫
+    - 宫殿外墙古老刀痕处首次流出金血
+    - 仍是本特异点未解决的主要敌人
+
+open_threads:
+  - 弥勒的正式降格、主炮十二秒窗口与创造之禊祓如何衔接
+  - 杨浞与吉尔伽美什能否在最终战前恢复
+  - 天照命接下来是否会协助迦勒底
+  - 六十六名脱离法相容器的孩子如何安置
+  - 创造之禊祓的具体代价
+  - Alterego阿尔托莉雅何时必须开启潘多拉魔盒
+  - 神琦灰超越当前人理的真实目标
+  - 终末人理圆满装置隐瞒的最终目的
+  - 伊耶娜美与月读命金地居民的生命联系能否解除

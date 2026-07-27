@@ -1,0 +1,4 @@
+modules:
+- active_versions:
+  - missing-shared-rule
+  module_type: rule

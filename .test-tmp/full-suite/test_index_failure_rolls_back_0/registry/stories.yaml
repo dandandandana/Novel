@@ -1,0 +1,9 @@
+stories:
+- story_id: fixture-story
+  title: fixture-story
+  status: active
+  primary_timeline: main
+  current_volume: 0
+  current_chapter: 0
+  language: zh-CN
+  storage_path: stories/fixture-story

@@ -1,0 +1,27 @@
+modules:
+- module_type: rule
+  active_versions:
+  - ruler-planning-test-v1.0
+  story_id: second-generator-story
+  timeline_id: main
+- module_type: judgment_spec
+  active_versions:
+  - judgment-planning-test-v1.0
+  story_id: second-generator-story
+  timeline_id: main
+- module_type: style_audit
+  active_versions:
+  - style-planning-test-v1.0
+  story_id: second-generator-story
+  timeline_id: main
+- story_id: second-generator-story
+  timeline_id: main
+  module_type: generator_spec
+  active_versions:
+  - generator-global-v1.0
+  - generator-skeleton-v1.0
+  - generator-rendering-v1.0
+  - generator-dialogue-v1.0
+  - generator-action-v1.0
+  - generator-emotion-v1.0
+  - generator-exposition-v1.0

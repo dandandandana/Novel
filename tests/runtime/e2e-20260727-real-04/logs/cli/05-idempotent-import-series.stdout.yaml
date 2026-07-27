@@ -1,0 +1,14 @@
+outline_import:
+  dry_run: false
+  source_files:
+  - tests/runtime/e2e-20260727-real-04/outline/sources/SERIES-MARKER-E2E-01.yaml
+  parsed_documents: 1
+  target_files:
+  - D:\Novel\tests\runtime\e2e-20260727-real-04\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  create: []
+  unchanged:
+  - D:\Novel\tests\runtime\e2e-20260727-real-04\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  replace: []
+  index_actions: []
+  warnings: []
+  conflicts: []

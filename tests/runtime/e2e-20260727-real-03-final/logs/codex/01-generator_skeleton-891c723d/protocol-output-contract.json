@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "required": [
+    "skeleton_output"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "skeleton_output": {
+      "type": "object",
+      "required": [
+        "draft_metadata",
+        "content",
+        "draft_coverage",
+        "declarations",
+        "factual_events"
+      ],
+      "properties": {
+        "draft_metadata": {
+          "type": "object"
+        },
+        "content": {
+          "type": "string"
+        },
+        "draft_coverage": {
+          "type": "object"
+        },
+        "declarations": {
+          "type": "object"
+        },
+        "factual_events": {
+          "type": "array"
+        }
+      }
+    }
+  }
+}

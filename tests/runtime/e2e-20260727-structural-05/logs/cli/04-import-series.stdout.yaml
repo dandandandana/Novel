@@ -1,0 +1,15 @@
+outline_import:
+  dry_run: false
+  source_files:
+  - tests/runtime/e2e-20260727-structural-05/outline/sources/SERIES-MARKER-E2E-01.yaml
+  parsed_documents: 1
+  target_files:
+  - D:\Novel\tests\runtime\e2e-20260727-structural-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  create:
+  - D:\Novel\tests\runtime\e2e-20260727-structural-05\fixture-library\stories\codex-e2e-fixture\outline\series\main.yaml
+  unchanged: []
+  replace: []
+  index_actions:
+  - codex-e2e-fixture
+  warnings: []
+  conflicts: []
