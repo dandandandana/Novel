@@ -1,5 +1,0 @@
-versions:
-- document_family: outline:fixture-story|main|series||||main
-  current: outline-series-564d4f10b2ea-v1.0
-  supersedes: []
-  reason: Outline MVP 导入或显式版本更新

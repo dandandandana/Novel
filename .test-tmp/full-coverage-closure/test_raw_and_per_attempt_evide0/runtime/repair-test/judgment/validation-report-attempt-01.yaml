@@ -1,9 +1,0 @@
-validation_report:
-  judgment_contract_version: generation-plan-v1.1
-  valid: false
-  attempt: 1
-  errors:
-  - code: JUDGMENT_OUTPUT_INVALID_ENUM
-    path: outline_coverage.nodes[0].disposition
-    message: '非法 disposition: complete'
-    repairable: true

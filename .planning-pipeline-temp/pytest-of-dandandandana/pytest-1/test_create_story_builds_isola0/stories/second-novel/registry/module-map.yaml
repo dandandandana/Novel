@@ -1,6 +1,0 @@
-modules:
-- active_versions:
-  - shared-rule-v1.0
-  module_type: rule
-  story_id: second-novel
-  timeline_id: main
