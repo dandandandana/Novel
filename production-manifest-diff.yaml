@@ -1,0 +1,7 @@
+schema_version: repository-cleanup-production-manifest-diff-v1.0
+before_digest: f9e698a3c12a99888e202b129d8b7226eda6e5578feb259dff94cddec672e798
+after_digest: f9e698a3c12a99888e202b129d8b7226eda6e5578feb259dff94cddec672e798
+added: []
+removed: []
+changed: []
+result: NO_CHANGES

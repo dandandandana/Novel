@@ -1,0 +1,47 @@
+{
+  "source_response_sha256": "400c4ae4d436e5c71fbff5f817781de0085f2bea79b1858c2fda3763e61b62d2",
+  "source_artifact": "tests/runtime/e2e-20260728-real-11/logs/codex/04-audit-34107bb7/last-message.json",
+  "response": {
+    "audit_report": {
+      "issues": [
+        {
+          "issue_id": "audit-e23e04ee69f242b28ea0dd3d3b74997f-issue-001",
+          "dimension": "judgment_execution",
+          "severity": "major",
+          "check_mode": "semantic",
+          "code": "TREATMENT_EXECUTION_NODE7_CAUSAL_LOSS",
+          "title": "节点7的最低必要因果在渲染中被削弱",
+          "description": "Rendering 删除了计划要求的最低必要因果限定。",
+          "evidence": {
+            "draft_spans": [{"start": 324, "end": 412}],
+            "source_ids": [
+              "outline-chapter-693e843e9903-v1.0",
+              "generator-rendering-v1.0",
+              "ruler-narrative-information-disclosure-v1.0"
+            ],
+            "plan_node_ids": ["node-c790135a5ce49ac7", "node-77519e04c98f9c25"],
+            "contract_items": ["constraint-b16de0a821fd6ff7"]
+          },
+          "source_trace": [
+            {
+              "document_key": "codex-e2e-fixture|main|chapter|4|18||volume-04-chapter-018",
+              "outline_level": "chapter",
+              "field": "nodes",
+              "node_id": "node-77519e04c98f9c25",
+              "relation": "introduced"
+            }
+          ],
+          "expected": "保留最低必要因果，同时不泄露完整机制或最终计划。",
+          "actual": "Rendering 只确认二者相关，丢失了存在原因的限定。",
+          "affected_scope": "rendered_draft 字符区间 324 至 412",
+          "fix_scope": "仅恢复 Skeleton 已有的因果限定，其余事实不变。",
+          "auto_fix_allowed": false,
+          "fallback": "generator_rendering",
+          "blocks_release": true,
+          "dependencies": [],
+          "revision_order": 1
+        }
+      ]
+    }
+  }
+}

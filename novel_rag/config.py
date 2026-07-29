@@ -14,6 +14,7 @@ DOCUMENT_DIRS = (*STORY_DATA_DIRS, *SYSTEM_DIRS)
 
 DOCUMENT_TYPES = {
     "canon",
+    "reference",
     "history",
     "outline",
     "character_state",
@@ -39,6 +40,7 @@ MODULE_MAP_DOCUMENT_TYPES = {*MODULE_DOCUMENT_TYPES, "style_audit"}
 SYSTEM_DOCUMENT_TYPES = {*MODULE_DOCUMENT_TYPES, "style_audit", "style_sample"}
 STORY_DOCUMENT_TYPES = {
     "canon",
+    "reference",
     "history",
     "outline",
     "character_state",

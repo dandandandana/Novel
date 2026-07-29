@@ -1,0 +1,73 @@
+{
+  "source_response_sha256": "4be9b55c71eebb9a781c428103a06bcea8557b2d68c5c855d9c8a1aca9f26632",
+  "source_artifact": "tests/runtime/e2e-20260728-real-12-audit-resume/logs/codex-direct-source/01-audit-39876661/last-message.json",
+  "response": {
+    "audit_report": {
+      "metadata": {
+        "task_id": "planning-f2c449f66e17c07c",
+        "audit_run_id": "audit-e1d9240daf9d48f486d4f4cae8ce8b67",
+        "story_id": "codex-e2e-fixture",
+        "timeline_id": "main",
+        "volume": 4,
+        "chapter": 18,
+        "result": "passed",
+        "highest_severity": "minor",
+        "release_allowed": true
+      },
+      "summary": {
+        "total_issues": 1,
+        "severity_counts": {"critical": 0, "major": 0, "moderate": 0, "minor": 1, "cosmetic": 0},
+        "blocking_issue_count": 0,
+        "nonblocking_issue_count": 1,
+        "mandatory_dimensions_completed": 8,
+        "mandatory_dimensions_required": 8
+      },
+      "dimension_results": [
+        {"dimension": "ruler_compliance", "result": "passed", "checks_completed": 4, "issue_count": 0, "highest_severity": "none"},
+        {"dimension": "outline_canon", "result": "passed", "checks_completed": 3, "issue_count": 0, "highest_severity": "none"},
+        {"dimension": "continuity", "result": "passed", "checks_completed": 4, "issue_count": 0, "highest_severity": "none"},
+        {"dimension": "character", "result": "passed", "checks_completed": 4, "issue_count": 0, "highest_severity": "none"},
+        {"dimension": "judgment_execution", "result": "passed", "checks_completed": 4, "issue_count": 0, "highest_severity": "none"},
+        {"dimension": "structure", "result": "passed", "checks_completed": 4, "issue_count": 0, "highest_severity": "none"},
+        {"dimension": "style", "result": "passed", "checks_completed": 4, "issue_count": 0, "highest_severity": "none"},
+        {"dimension": "wording", "result": "passed", "checks_completed": 4, "issue_count": 1, "highest_severity": "minor"}
+      ],
+      "issues": [
+        {
+          "issue_id": "syntax-reference",
+          "dimension": "wording",
+          "severity": "minor",
+          "check_mode": "hybrid",
+          "code": "syntax-reference",
+          "title": "节点7的因果表述存在句法残缺",
+          "description": "局部句法不自然，削弱最低必要因果的清晰度。",
+          "evidence": {
+            "draft_spans": [{"start": 324, "end": 412}],
+            "source_ids": ["audit-wording-v1.0", "style-global-manifest-v1.4", "outline-chapter-693e843e9903-v1.0"],
+            "plan_node_ids": ["node-77519e04c98f9c25"],
+            "contract_items": ["constraint-b16de0a821fd6ff7"]
+          },
+          "source_trace": [{"field": "nodes", "node_id": "node-77519e04c98f9c25", "relation": "introduced"}],
+          "expected": "使用自然明确的中文保留最低必要因果。",
+          "actual": "因果宾语残缺，但信息边界仍被保留。",
+          "affected_scope": {"stage": "rendering", "plan_node_ids": ["node-77519e04c98f9c25"], "draft_spans": [{"start": 324, "end": 412}]},
+          "fix_scope": {"stage": "local_revision", "instruction": "仅修正局部句法，不改变信息边界。"},
+          "auto_fix_allowed": true,
+          "fallback_stage": "local_revision",
+          "blocks_release": false,
+          "dependencies": []
+        }
+      ],
+      "completion": {
+        "mandatory_dimensions_required": 8,
+        "mandatory_dimensions_completed": 8,
+        "mandatory_checks_total": 31,
+        "mandatory_checks_completed": 31,
+        "issues_total": 1,
+        "blocking_issues": 0,
+        "revision_actions_executed": 0,
+        "stop_reason": "STOP_BEFORE_REVISION"
+      }
+    }
+  }
+}

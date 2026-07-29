@@ -1,0 +1,104 @@
+metadata:
+  document_id: state-current-kotomine-shirou-ae-v1.1
+  story_id: overturned-world-fujimaru
+  timeline_id: main
+  document_type: character_state
+  title: 当前状态-言峰士郎（AE）
+  character_id: kotomine-shirou-ae
+  variant_id: kotomine-shirou-ae-main
+  snapshot_type: current
+  effective_at: volume-04-chapter-020
+  last_updated: '2026-07-29'
+  version: '1.1'
+  status: active
+  supersedes: state-current-kotomine-shirou-ae-v1.0
+  source_file: D:\Novel\outputs\第四卷_第18章_续写.txt; D:\Novel\outputs\第四卷_第19章_续写.txt; D:\Novel\outputs\第四卷_第20章_续写.txt
+character_state:
+  current_position:
+    location: 神琦灰所在的跨界裂隙一侧
+    companions:
+    - 神琦灰
+    - 阿尔托莉雅·潘德拉贡 Alter
+    faction: 神琦灰阵营
+  physical:
+    health: 经神琦灰恢复后重新具备战斗能力，最终状态未确认
+    injuries:
+    - 原有下颌、肋骨与双手伤势被神琦灰瞬间恢复
+    fatigue: 持续近战与宝具解放后的重度消耗
+    temporary_conditions: []
+    permanent_changes: []
+  mental:
+    dominant_emotions:
+    - 克制
+    - 对阿尔托莉雅的关切
+    - 对言峰士郎的复杂告别
+    current_pressure:
+    - 神琦灰与卫宫白对峙
+    - 迦勒底撤离
+    desires:
+    - 与阿尔托莉雅留在神琦灰一侧
+    - 确认另一名士郎不回头捡自己
+    fears: []
+    unresolved_conflicts: []
+    behavior_effects:
+    - 即使仰面倒地仍以刻薄对话确认彼此存活
+  knowledge:
+    known:
+    - 自己与阿尔托莉雅始终属于神琦灰阵营
+    - 神琦灰能够瞬间恢复自己的战斗伤势
+    - 迦勒底已完成灵子转移
+    unknown:
+    - 神琦灰与卫宫白对峙结果
+    mistaken_beliefs: []
+    suspicions: []
+    secrets_held: []
+  goals:
+    immediate:
+    - 留在阿尔托莉雅身边
+    - 服从神琦灰当前停手命令
+    short_term:
+    - 面对卫宫白与神琦灰对峙后续
+    long_term:
+    - 修复特异点并返回正常人理
+    priorities:
+    - 同伴生存
+    - 确认特异点异常
+    obstacles:
+    - 双手无法握物
+    - 右耳失聪
+    - 肋骨骨折
+  relationships:
+  - target_character: artoria-pendragon-alter
+    relationship_type: 父女式协同行动者
+    trust: 高于口头表现
+    dependence: 战斗协作
+    hostility: 口头刻薄，无实质敌意
+    current_attitude: 以互相挖苦确认对方仍然存活
+    unresolved_issues: []
+    recent_change: 共同完成主炮疏散、近战压制与最终宝具对轰
+  abilities:
+    available:
+    - 无限剑制
+    - 天丛云村正·伪
+    unavailable: []
+    newly_acquired: []
+    consumed_resources: []
+    active_costs:
+    - 天丛云村正·伪已经崩散
+    - 双手暂时无法握物
+  inventory:
+    carried: []
+    lost: []
+    damaged:
+    - 投影黑刃与伪天丛云均已崩散
+  narrative:
+    current_arc: 日本下篇结束：留在神琦灰一侧
+    completed_changes:
+    - 恢复后与言峰士郎交战
+    - 在撤离前完成告别
+    unresolved_flags:
+    - 神琦灰与卫宫白对峙
+    - 与言峰士郎的后续
+    active_promises: []
+    future_pressure:
+    - 终战后短期失去持械能力

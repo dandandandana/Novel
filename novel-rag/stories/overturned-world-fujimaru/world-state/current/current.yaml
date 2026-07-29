@@ -3,91 +3,109 @@ metadata:
   story_id: overturned-world-fujimaru
   timeline_id: main
   document_type: world_state
-  title: 第四卷第17章后世界状态
+  title: 第四卷第20章后世界状态
   version: '1.4'
   status: active
-  effective_at: volume-04-chapter-017
+  effective_at: volume-04-chapter-020
   supersedes: world-state-current-v1.3
-  source_file: D:\Novel\outputs\第四卷_第15章_重写.txt; D:\Novel\outputs\第四卷_第16章_重写.txt; D:\Novel\outputs\第四卷_第17章_重写.txt
-  updated_at: '2026-07-18'
+  source_file: D:\Novel\outputs\第四卷_第18章_续写.txt; D:\Novel\outputs\第四卷_第19章_续写.txt; D:\Novel\outputs\第四卷_第20章_续写.txt
+  updated_at: '2026-07-29'
 world_state:
-  timeline_position: 第四卷第17章末，弥勒死亡、金地解封，特异点坐标开始异常偏移
+  timeline_position: 第四卷第20章末，圣杯回收，日本特异点消失，人理基盘修复完成
   locations:
-  - location_id: izanagi-palace
-    current_condition: 宫殿毁灭，佛像失去支撑断首倒塌，地表与山系严重破坏
-    controlling_faction: 无稳定控制者；迦勒底协同行动方暂时留在废墟
-    accessibility: 金地封锁解除，但废墟、地层拱起与空间裂隙造成高风险
+  - location_id: chaldea-rayshift-reception
+    current_condition: 藤丸立香、玛修、言峰士郎与吉尔伽美什重伤返回，医疗与救援开始
+    controlling_faction: 迦勒底
+    accessibility: 灵子转移筐体已完成接收
     known_hazards:
-    - 持续下沉的山川
-    - 未闭合的天空裂隙
-    - 大量重伤人员
+    - 多名归还者重伤
+    - 杨浞、千子村正与祁荒未随行返回
     recent_events:
-    - 弥勒死亡
-    - 天羽羽斩切开天空
-    - 佛像与宫殿失去神性支撑
-  - location_id: izanagi-golden-land-underground
-    current_condition: 终末主炮已经发射并过热，地下第三层用作重伤员安置点
-    controlling_faction: 终末人理圆满装置与迦勒底阶段性协作方
-    accessibility: 地下出口已经由创造白火打开
-    known_hazards:
-    - 主炮过热
-    - 地下结构受对星余波与地层变动影响
+    - 圣杯回收确认
+    - 四名回收目标返回
+    - 立香下令先救人
+  - location_id: restored-japan
+    current_condition: 日本特异点已经消失并归入修复后的人理基盘
+    controlling_faction: 原有时代秩序
+    accessibility: 无法再以特异点坐标进入
+    known_hazards: []
     recent_events:
-    - 杨浞与吉尔伽美什在创造室外接受稳定治疗
-    - 主炮从地下贯穿弥勒
+    - 伊耶那美作为本地神灵被归还原有时代
+    - 千子村正与祁荒未进入回收坐标且修复后去向未确认
+    - 人理基盘修复完成
   - location_id: cross-world-coordinate
-    current_condition: 透明坐标被无法稳定的无脸人影挤压，距离发生错位
-    controlling_faction: 未确认
-    accessibility: 卫宫白已压缩错位距离并打开窄门，但尚未完成跨界
+    current_condition: 卫宫白站在斩线前压制神琦灰炮光，迦勒底撤离后对峙结果未确认
+    controlling_faction: 卫宫白与神琦灰相互制衡
+    accessibility: 祁荒补全撤离阵但未随回收目标离开，原窄门状态未知
     known_hazards:
-    - 空间距离失真
-    - 无脸人影身份与目的未知
+    - 神琦灰最强炮击
+    - 跨世界裂隙崩塌
+    - 距离与空间失真
     recent_events:
-    - 祁荒感知远端坐标反向挤压
-    - 卫宫白开始打开通往伊耶那岐金地的门
+    - 卫宫白完成跨界
+    - 一剑压回最强炮击
+    - 神琦灰被逼退一步
   factions:
   - faction_id: chaldea
-    current_goal: 救治重伤同伴、稳定金地并查明特异点迁移与跨界坐标异常
+    current_goal: 救治归还同伴并确认杨浞、千子村正与祁荒状态
     leadership: 藤丸立香
     alliances:
-    - 终末人理圆满装置（阶段性）
-    - Alterego言峰士郎与阿尔托莉雅（阶段性）
-    enemies: []
+    - 吉尔伽美什
+    enemies:
+    - 神琦灰
     known_information:
-    - 弥勒生命与思潮信号归零
-    - 金地封锁解除
-    - 主炮过热
-    - 特异点坐标正在偏移
+    - 圣杯回收完成
+    - 日本特异点消失
+    - 人理基盘修复完成
+    - 杨浞信号丢失
+    - 千子村正与祁荒未进入回收坐标
     resources:
-    - 剩余一道令咒
-    - 祁荒的坐标阵与杨枝净瓶
-    - 潘多拉宝具仍未开启
-    - 终末人理圆满装置的观测能力
+    - 已回收圣杯形成的新回路
+    - 迦勒底医疗与后勤
     recent_changes:
-    - 弥勒从敌对方移除
-    - 多数前线成员重伤
-    - 终战目标转为坐标异常
+    - 全员令咒耗尽
+    - 四名回收目标重伤返回
+    - 杨浞、千子村正与祁荒未返回
+  - faction_id: shenqi-hui
+    current_goal: 突破卫宫白压制并延续对迦勒底的追击
+    leadership: 神琦灰
+    alliances:
+    - 言峰士郎（AE）
+    - 阿尔托莉雅·潘德拉贡 Alter
+    enemies:
+    - 迦勒底
+    - 卫宫白
+    known_information:
+    - 迦勒底回收目标已完成灵子转移
+    resources:
+    - 白桦木法杖
+    - 根源魔术
+    - 跨界炮击
+    recent_changes:
+    - 最强炮击被卫宫白一剑压回
+    - 神琦灰被逼退进裂隙一步
   global_events:
-  - 弥勒生命与思潮信号归零
-  - 伊耶那岐金地封锁解除
-  - 居民失去统一救世主庇护并开始自行决定未来
-  - 天空留下白昼可见星光的裂隙
-  - 终末主炮过热，下一次发射时间无法计算
-  - 特异点坐标开始异常偏移
+  - 神琦灰跨界袭击伊耶那岐金地
+  - 杨浞以最后一道令咒强化后偏转第一炮并在最终倒计时中失去信号
+  - 终末人理圆满装置交出圣杯并以兽化残舰维持撤离
+  - 伊耶那美驰援后被归还原有时代
+  - 卫宫白跨界并以一剑压回神琦灰最强炮击
+  - 千子村正与祁荒未进入灵子转移回收坐标
+  - 圣杯回收确认
+  - 日本特异点消失
+  - 人理基盘修复完成
   public_knowledge:
-  - 金地居民亲眼看见弥勒真实佛身、人形战斗与死亡
-  - 居民已经知道未来不再由弥勒替他们决定
-  - 城市与山川遭到严重破坏，后续生存和安置需要自行选择
+  - 迦勒底控制室确认圣杯回收、日本特异点消失与人理基盘修复
+  - 归还人员立即进入救治流程
   hidden_world_changes:
-  - 弥勒死亡留下的特异点坐标空位正在遭到无法稳定的无脸人影挤压
-  - 卫宫白已经在另一世界开启跨界窄门，但尚未抵达
-  - 终末人理圆满装置仍未说明其完整最终目的
+  - 杨浞生命与灵基信号丢失，但正文没有确认其最终状态
+  - 千子村正与祁荒最后留在金地，特异点修复后的去向未确认
+  - 卫宫白与神琦灰仍隔斩线对峙
+  - AE言峰士郎与阿尔托莉雅留在神琦灰一侧
+  - 终末人理圆满装置在最后一只手崩散后的状态未知
   unresolved_world_flags:
-  - 特异点坐标偏移的终点与原因
-  - 无脸人影的身份、状态与目的
-  - 卫宫白能否完成跨界
-  - 地下惨白弧面与新增贯通裂口的本质
-  - 金地居民的安置、治理与星空选择
-  - 杨枝净瓶内金色佛果的后续处理
-  - 终战成员的重伤与禊祓恢复
-  - 圣杯归还与人理修复核心仍未完成
+  - 杨浞信号丢失后的真实状态
+  - 千子村正与祁荒在特异点修复后的去向
+  - 卫宫白与神琦灰对峙结果
+  - AE言峰士郎与阿尔托莉雅后续
+  - 终末人理圆满装置是否仍有残存

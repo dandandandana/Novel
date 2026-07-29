@@ -1,0 +1,121 @@
+metadata:
+  document_id: state-current-fujimaru-ritsuka-v1.4
+  story_id: overturned-world-fujimaru
+  timeline_id: main
+  document_type: character_state
+  title: 当前状态-藤丸立香
+  character_id: fujimaru-ritsuka
+  variant_id: fujimaru-ritsuka-main
+  snapshot_type: current
+  effective_at: volume-04-chapter-020
+  last_updated: '2026-07-29'
+  version: '1.4'
+  status: active
+  supersedes: state-current-fujimaru-ritsuka-v1.3
+  source_file: D:\Novel\outputs\第四卷_第18章_续写.txt; D:\Novel\outputs\第四卷_第19章_续写.txt; D:\Novel\outputs\第四卷_第20章_续写.txt
+character_state:
+  current_position:
+    location: 迦勒底灵子转移筐体／医疗接收区
+    companions:
+    - 玛修·基列莱特
+    - 言峰士郎
+    - 吉尔伽美什
+    faction: 迦勒底
+  physical:
+    health: 重度消耗并带伤返回，保持清醒并立即组织救治
+    injuries:
+    - 脸侧旧伤再次裂开
+    - 右手失去全部令咒，只余三道苍白痕迹
+    - 掌心留有握持圣杯造成的出血与弧形压痕
+    fatigue: 连续维持撤离、回收圣杯与灵子转移后的极重度消耗
+    temporary_conditions: []
+    permanent_changes: []
+  mental:
+    dominant_emotions:
+    - 悲痛
+    - 克制
+    - 继续前进的决意
+    current_pressure:
+    - 杨浞生命与灵基信号丢失
+    - 千子村正与祁荒未进入回收坐标
+    - 多名归还者重伤
+    - 卫宫白仍在跨界斩线前牵制神琦灰
+    desires:
+    - 先救治所有归还同伴
+    - 继续后续旅程
+    fears: []
+    unresolved_conflicts: []
+    behavior_effects:
+    - 在确认日本特异点修复后压住悲痛，立即命令所有能行动者参与救治
+  knowledge:
+    known:
+    - 神琦灰以白桦木法杖跨界袭击并试图夺取圣杯
+    - 终末人理圆满装置完成圣杯交接并以残躯维持撤离
+    - 杨浞拒绝所有只保全自己的活路并留在炮线前
+    - 卫宫白跨界后以一剑压回神琦灰最强炮击
+    - 千子村正与祁荒没有进入灵子转移回收坐标
+    - 圣杯回收成功、日本特异点消失、人理基盘修复完成
+    unknown:
+    - 杨浞在信号丢失后的真实状态
+    - 千子村正与祁荒在金地修复后的去向
+    - 卫宫白与神琦灰对峙的后续
+    - AE言峰士郎与阿尔托莉雅的后续选择
+    mistaken_beliefs: []
+    suspicions: []
+    secrets_held: []
+  goals:
+    immediate:
+    - 救治所有归还同伴
+    - 确认杨浞、千子村正与祁荒的状态
+    short_term:
+    - 整理日本特异点报告并准备下一段旅程
+    long_term:
+    - 继续修复后续特异点并跨越未来
+    priorities:
+    - 同伴生存
+    - 确认特异点异常
+    obstacles:
+    - 令咒耗尽
+    - 多人重伤
+    - 杨浞失联
+    - 千子村正与祁荒未返回
+  relationships:
+  - target_character: mash-kyrielight
+    relationship_type: 前辈与后辈／御主与从者
+    trust: 高
+    dependence: 战斗与精神支援
+    hostility: 无
+    current_attitude: 将最后两道令咒中的一道作为英杰之帜交给玛修
+    unresolved_issues:
+    - 玛修左臂与武装伤势
+    recent_change: 英杰之帜改由玛修承载并完成终战正面对轰
+  abilities:
+    available:
+    - 降格术
+    - 英杰之帜
+    unavailable: []
+    newly_acquired: []
+    consumed_resources:
+    - 第三道也是最后一道令咒用于强化杨浞
+    active_costs:
+    - 令咒耗尽
+    - 重度疲劳与手部伤势
+  inventory:
+    carried: []
+    lost: []
+    damaged: []
+  narrative:
+    current_arc: 日本下篇结束：圣杯回收与人理修复完成
+    completed_changes:
+    - 以最后一道令咒强化杨浞
+    - 在四十八秒倒计时内完成圣杯回收
+    - 带领玛修、言峰士郎与吉尔伽美什返回迦勒底
+    - 确认日本特异点消失与人理基盘修复
+    unresolved_flags:
+    - 杨浞信号丢失
+    - 千子村正与祁荒未返回且去向未确认
+    - 卫宫白与神琦灰仍在斩线两侧
+    - AE言峰士郎与阿尔托莉雅留在神琦灰一侧
+    active_promises: []
+    future_pressure:
+    - 日本篇的胜利以杨浞失联及新的终局敌对关系为代价

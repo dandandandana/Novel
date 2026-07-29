@@ -1,0 +1,108 @@
+metadata:
+  document_id: state-current-artoria-pendragon-alter-v1.1
+  story_id: overturned-world-fujimaru
+  timeline_id: main
+  document_type: character_state
+  title: 当前状态-阿尔托莉雅·潘德拉贡 Alter
+  character_id: artoria-pendragon-alter
+  variant_id: artoria-pendragon-alter-main
+  snapshot_type: current
+  effective_at: volume-04-chapter-020
+  last_updated: '2026-07-29'
+  version: '1.1'
+  status: active
+  supersedes: state-current-artoria-pendragon-alter-v1.0
+  source_file: D:\Novel\outputs\第四卷_第18章_续写.txt; D:\Novel\outputs\第四卷_第19章_续写.txt; D:\Novel\outputs\第四卷_第20章_续写.txt
+character_state:
+  current_position:
+    location: 神琦灰所在的跨界裂隙一侧
+    companions:
+    - 神琦灰
+    - 言峰士郎（AE）
+    faction: 神琦灰阵营
+  physical:
+    health: 仍能行动，最终状态未确认
+    injuries:
+    - 黑金长剑断裂
+    - 承伤刻纹与黑匣在战斗中继续消耗
+    fatigue: 居民疏散、持续近战与圣剑解放后的重度消耗
+    temporary_conditions: []
+    permanent_changes: []
+  mental:
+    dominant_emotions:
+    - 冷静
+    - 对AE言峰士郎的关切
+    - 接受被记住
+    current_pressure:
+    - 迦勒底撤离
+    - 神琦灰与卫宫白对峙
+    desires:
+    - 留在AE言峰士郎身边
+    - 让藤丸立香记得两人
+    fears: []
+    unresolved_conflicts: []
+    behavior_effects:
+    - 终战后首先确认言峰士郎（AE）是否存活
+  knowledge:
+    known:
+    - 自己与AE言峰士郎始终属于神琦灰阵营
+    - 迦勒底已经完成灵子转移
+    - 立香承诺会记得他们
+    unknown:
+    - 神琦灰与卫宫白对峙结果
+    mistaken_beliefs: []
+    suspicions: []
+    secrets_held: []
+  goals:
+    immediate:
+    - 抓住AE言峰士郎并留在其身边
+    short_term:
+    - 面对跨界裂隙后的局势
+    long_term:
+    - 修复特异点并返回正常人理
+    priorities:
+    - 同伴生存
+    - 确认特异点异常
+    obstacles:
+    - 长剑断裂
+    - 已消耗四道承伤刻纹
+    - 特异点异常
+  relationships:
+  - target_character: kotomine-shirou-ae
+    relationship_type: 父女式协同行动者
+    trust: 高于口头表现
+    dependence: 战斗协作
+    hostility: 口头挖苦，无实质敌意
+    current_attitude: 站在其身边确认存活后才继续观察战场
+    unresolved_issues: []
+    recent_change: 共同完成主炮疏散、近战压制与最终宝具对轰
+  abilities:
+    available:
+    - 潘多拉臂铠
+    - 开启吧，灾厄与希望
+    - 誓约胜利之剑
+    unavailable: []
+    newly_acquired: []
+    consumed_resources:
+    - 七道承伤刻纹中的四道
+    active_costs:
+    - 黑金长剑断去前半
+    - 潘多拉仍保持闭合
+  inventory:
+    carried:
+    - 潘多拉臂铠
+    - 断裂的黑金长剑
+    lost: []
+    damaged:
+    - 黑金长剑断去前半
+  narrative:
+    current_arc: 日本下篇结束：留在神琦灰一侧
+    completed_changes:
+    - 与士郎交战并持续保护AE言峰士郎
+    - 在撤离前得到立香的记忆承诺
+    unresolved_flags:
+    - 神琦灰与卫宫白对峙
+    - 潘多拉与承伤刻纹余量
+    active_promises: []
+    future_pressure:
+    - 仍保留潘多拉底牌，但常规长剑与承伤刻纹已经受损

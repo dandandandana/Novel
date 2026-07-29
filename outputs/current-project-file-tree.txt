@@ -1,0 +1,169 @@
+Novel RAG 当前文件工程树
+快照日期：2026-07-29
+工程根：D:\Novel
+
+说明
+├─ 本树面向“工程结构”，列出当前核心源码、持久资料、规范、脚本与测试边界。
+├─ 大型证据目录以数量折叠，不逐条展开运行时 artifact。
+└─ 排除：.git/、__pycache__/、.pytest_cache/、.test-tmp/、pytest-*/、
+         .outline-mvp-temp/、.planning-pipeline-temp/、.writing-deps/ 及临时 E2E 工作目录。
+
+D:\Novel/
+├─ pyproject.toml                         # Python 3.10+；包名 novel-rag；CLI: novel-rag
+├─ README.md                              # 项目入口与多小说隔离说明
+├─ .gitignore
+│
+├─ novel_rag/                             # Python 核心包（当前工作区 21 个模块）
+│  ├─ __init__.py
+│  ├─ cli.py                              # 全部命令解析与服务调用入口
+│  ├─ config.py                           # 工作区配置
+│  ├─ layout.py                           # story / outline / index / runtime 规范路径
+│  ├─ service.py                          # 持久资料与注册表校验服务
+│  ├─ scaffold.py                         # 新故事隔离目录脚手架
+│  ├─ documents.py                        # YAML/Markdown 文档加载与元数据校验
+│  ├─ chunking.py                         # 文档切块
+│  ├─ index.py                            # shared.db / story.db 重建与隔离检索
+│  ├─ outline.py                          # 四级 Outline 导入、版本、Stack 与解析
+│  ├─ planning.py                         # Outline → Ruler → Judgment
+│  ├─ judgment_contract.py                # generation-plan-v1.1 合同与不变量
+│  ├─ generator.py                        # Skeleton / Rendering 两阶段生成
+│  ├─ generator_coverage.py               # coverage schema、预算、span 与 repair
+│  ├─ audit.py                            # 八维审计、release gate、revision plan
+│  ├─ revision.py                         # 授权修订、Re-Audit、审批请求
+│  ├─ runtime.py                          # 状态机、锁、artifact、checkpoint、retry
+│  ├─ runtime_pipeline.py                 # 现有 Pipeline 的 Runtime driver
+│  ├─ runtime_service.py                  # Runtime 服务与生产 executor 装配
+│  ├─ codex_executor.py                   # Codex stage 执行适配器
+│  ├─ writeback.py                        # 正式回写计划、CAS、journal、rollback
+│  └─ writeback_runtime.py                # Canonical Writeback Runtime 管理器
+│
+├─ novel-rag/                             # 持久资料库（布局版本 2.0）
+│  ├─ ARCHITECTURE.md                     # 架构与合同权威说明
+│  ├─ WORKFLOW.md                         # 操作流、停止点与验收命令
+│  ├─ registry/
+│  │  ├─ layout.yaml                      # shared + isolated stories 布局
+│  │  ├─ stories.yaml                     # 已注册作品
+│  │  └─ .gitkeep
+│  ├─ shared/                             # 跨作品共享系统文档（76 文件）
+│  │  ├─ rules/                           # 全局规则
+│  │  ├─ judgment/                        # Judgment specs
+│  │  ├─ generator/                       # Generator specs / manifests
+│  │  ├─ audit/                           # Audit specs / manifests
+│  │  ├─ style-audit/                     # 文风审计规范
+│  │  ├─ templates/                       # runtime / report 模板
+│  │  └─ registry/                        # module-defaults / version-map
+│  ├─ stories/
+│  │  └─ overturned-world-fujimaru/       # 当前 active 作品（持久层 628 文件）
+│  │     ├─ canon/                        # 正式设定（62 文件）
+│  │     ├─ history/                      # 已确认历史正文（489 文件）
+│  │     ├─ outline/                      # series / volumes / chapters / scenes
+│  │     ├─ character-state/              # 角色当前态、快照、change logs（49 文件）
+│  │     ├─ world-state/                  # 世界状态与变更（8 文件）
+│  │     ├─ feedback/                     # character / plot / style / resolved
+│  │     ├─ system-overrides/             # 本作专属系统覆盖
+│  │     ├─ registry/
+│  │     │  ├─ aliases.yaml
+│  │     │  ├─ character-variants.yaml
+│  │     │  ├─ module-map.yaml
+│  │     │  ├─ timelines.yaml
+│  │     │  └─ version-map.yaml
+│  │     ├─ retrieval-tests.yaml
+│  │     └─ runtime/                      # 非正式任务产物；默认不索引
+│  │        ├─ current-task/
+│  │        └─ tasks/<task_id>/
+│  │           ├─ task.yaml               # 唯一 commit pointer
+│  │           ├─ artifacts.yaml
+│  │           ├─ lock.yaml
+│  │           ├─ cancel-request.yaml
+│  │           ├─ checkpoints/
+│  │           ├─ attempts/<stage>/attempt-NN/
+│  │           ├─ artifacts/<stage>/attempt-NN/
+│  │           ├─ logs/
+│  │           ├─ errors/
+│  │           └─ writeback-transactions/<transaction_id>/
+│  └─ index/
+│     ├─ shared.db                        # 共享规范索引
+│     └─ stories/
+│        └─ overturned-world-fujimaru.db  # 单作品物理隔离索引
+│
+├─ scripts/                               # 导入、迁移、验证与 E2E 工具
+│  ├─ migrate_to_multi_story_layout.py
+│  ├─ run_retrieval_tests.py
+│  ├─ verify_multi_story_isolation.py
+│  ├─ verify_outline_mvp.py
+│  ├─ verify_planning_pipeline.py
+│  ├─ verify_generator_foundation.py
+│  ├─ verify_audit_foundation.py
+│  ├─ verify_backup_restore.py
+│  ├─ run_codex_self_e2e.py
+│  ├─ run_runtime_orchestrator_e2e.py
+│  ├─ retry_runtime_orchestrator_e2e.py
+│  ├─ run_runtime_pressure_acceptance.py
+│  ├─ run_reviser_foundation_e2e.py
+│  ├─ run_writeback_foundation_e2e.py
+│  ├─ import_*.py                         # 历史、角色、文风与 Fate 来源导入
+│  ├─ audit_*.py                          # 章节与文风专项审计
+│  ├─ consolidate_*.py                    # 章节段落整理
+│  ├─ promote_*.py                        # 已确认章节晋升
+│  └─ write_chapter14_current_state.py
+│
+├─ tests/                                 # 单测、合同回归与最小证据
+│  ├─ test_*                              # 50 个顶层 Python 测试模块
+│  │  ├─ outline / planning / judgment
+│  │  ├─ generator / coverage / rendering
+│  │  ├─ audit / revision / writeback
+│  │  └─ runtime state / artifact / lock / retry / isolation / transaction
+│  ├─ fixtures/                           # 结构化合同与真实响应 fixture
+│  ├─ runtime/
+│  │  └─ judgment-contract-facts.yaml     # 最小 Judgment 合同事实
+│  ├─ generator_support.py
+│  ├─ revision_support.py
+│  ├─ runtime_support.py
+│  └─ writeback_support.py
+│
+├─ skills/
+│  ├─ add_rag.md                          # RAG 导入流程
+│  ├─ update.md                           # 正式资料更新流程
+│  └─ workflow.md                         # 小说生产工作流
+│
+├─ outputs/                               # 章节输出、状态记录与工程图
+│  ├─ current-project-engineering-tree.svg
+│  ├─ current-project-workflow-status.svg
+│  └─ current-project-file-tree.txt
+├─ exports/                               # 历史图示导出与预览
+├─ backups/                               # 可恢复快照
+│  └─ archive/
+│     ├─ engineering-history/runtime-evidence-20260727-20260729.zip
+│     └─ design-history/codex-goals-and-project-tree-pre-cleanup.zip
+├─ docs/archive/engineering-history/
+│  └─ repo-inventory-20260726.txt         # 历史仓库盘点
+├─ add/Userwork.txt                       # 用户工作输入
+│
+└─ 当前验收与 Cleanup 文档
+   ├─ AGENTS.md
+   ├─ repository-cleanup-inventory.yaml
+   ├─ cleanup-plan.yaml
+   ├─ repository-cleanup-dry-run.md
+   ├─ production-manifest-before.yaml
+   ├─ production-manifest-after.yaml
+   ├─ production-manifest-diff.yaml
+   ├─ repository-cleanup-acceptance.md
+   ├─ canonical-writeback-foundation-acceptance.md
+   ├─ approved-legacy-canon-migration-acceptance.md
+   └─ runtime-orchestrator-foundation-report.md
+
+主依赖方向
+CLI / Runtime Service
+  → Outline / Planning
+  → Generator / Coverage
+  → Audit / Revision
+  → Approval
+  → Writeback Transaction
+  → Canon / History / State / Outline / isolated indexes
+
+关键权限边界
+1. shared/ 与 stories/<story_id>/ 物理隔离。
+2. runtime artifact 默认不是正式资料，也不进入检索索引。
+3. Revision 需要显式授权 action IDs。
+4. 正式回写需要用户审批精确 revised-draft SHA-256。
+5. Writeback 先 dry-run 与验证，再按固定顺序提交，索引最后写入；失败可回滚。

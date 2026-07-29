@@ -10,6 +10,10 @@ import yaml
 
 JUDGMENT_CONTRACT_VERSION = "generation-plan-v1.1"
 
+PROVENANCE_FIELD = "source_trace"
+CANONICAL_PROVENANCE_PATH = "outline_coverage.nodes[].source_trace"
+FORBIDDEN_NODE_PROVENANCE_PATH = "scenes[].nodes[].source_trace"
+
 REQUIRED_ROOT_FIELDS = (
     "chapter_core",
     "scene_order",
@@ -44,7 +48,7 @@ ALLOWED_NODE_FIELDS = frozenset((*REQUIRED_NODE_FIELDS, *OPTIONAL_NODE_FIELDS))
 REQUIRED_COVERAGE_FIELDS = (
     "outline_node_id", "source_order", "source_text", "disposition", "plan_scene_id",
     "plan_node_ids", "merge_target", "importance", "treatment", "required_effect",
-    "judgment_basis", "source_trace",
+    "judgment_basis", PROVENANCE_FIELD,
 )
 ALLOWED_COVERAGE_FIELDS = frozenset(REQUIRED_COVERAGE_FIELDS)
 ALLOWED_COVERAGE_WRAPPER_FIELDS = frozenset(("expected_node_count", "covered_node_count", "nodes"))
@@ -94,6 +98,63 @@ class JudgmentCanonicalizationError(ValueError):
         self.issue = issue
 
 
+def generation_plan_transport_schema() -> dict[str, Any]:
+    node_properties = {field: {} for field in sorted(ALLOWED_NODE_FIELDS)}
+    coverage_properties = {field: {} for field in sorted(ALLOWED_COVERAGE_FIELDS)}
+    coverage_properties[PROVENANCE_FIELD] = {"type": "array", "minItems": 1}
+    scene_properties = {field: {} for field in sorted(ALLOWED_SCENE_FIELDS)}
+    scene_properties["nodes"] = {
+        "type": "array",
+        "items": {
+            "type": "object",
+            "required": list(REQUIRED_NODE_FIELDS),
+            "properties": node_properties,
+            "additionalProperties": False,
+        },
+    }
+    root_properties = {field: {} for field in sorted(ALLOWED_ROOT_FIELDS)}
+    root_properties["scenes"] = {
+        "type": "array",
+        "items": {
+            "type": "object",
+            "required": list(REQUIRED_SCENE_FIELDS),
+            "properties": scene_properties,
+            "additionalProperties": False,
+        },
+    }
+    root_properties["outline_coverage"] = {
+        "type": "object",
+        "required": ["expected_node_count", "covered_node_count", "nodes"],
+        "properties": {
+            "expected_node_count": {"type": "integer"},
+            "covered_node_count": {"type": "integer"},
+            "nodes": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "required": list(REQUIRED_COVERAGE_FIELDS),
+                    "properties": coverage_properties,
+                    "additionalProperties": False,
+                },
+            },
+        },
+        "additionalProperties": False,
+    }
+    return {
+        "type": "object",
+        "required": ["generation_plan"],
+        "properties": {
+            "generation_plan": {
+                "type": "object",
+                "required": list(REQUIRED_ROOT_FIELDS),
+                "properties": root_properties,
+                "additionalProperties": False,
+            }
+        },
+        "additionalProperties": False,
+    }
+
+
 def contract_facts() -> dict[str, Any]:
     return {
         "judgment_contract_version": JUDGMENT_CONTRACT_VERSION,
@@ -106,7 +167,16 @@ def contract_facts() -> dict[str, Any]:
         "optional_root_fields": list(OPTIONAL_ROOT_FIELDS),
         "required_scene_fields": list(REQUIRED_SCENE_FIELDS),
         "required_node_fields": list(REQUIRED_NODE_FIELDS),
+        "allowed_node_fields": sorted(ALLOWED_NODE_FIELDS),
         "required_coverage_fields": list(REQUIRED_COVERAGE_FIELDS),
+        "allowed_coverage_fields": sorted(ALLOWED_COVERAGE_FIELDS),
+        "provenance_contract": {
+            "field": PROVENANCE_FIELD,
+            "canonical_required_path": CANONICAL_PROVENANCE_PATH,
+            "forbidden_duplicate_path": FORBIDDEN_NODE_PROVENANCE_PATH,
+            "single_source": True,
+        },
+        "transport_schema": generation_plan_transport_schema(),
         "enums": {
             "importance": list(IMPORTANCE_ENUM),
             "disposition": list(DISPOSITION_ENUM),
@@ -132,6 +202,10 @@ def render_prompt_contract() -> str:
         "`complete` is a treatment only; it is never a disposition and must not be guessed or remapped.\n"
         "Return `outline_coverage` exactly as a mapping with expected_node_count, covered_node_count, and nodes.\n"
         "Each coverage row requires: " + ", ".join(REQUIRED_COVERAGE_FIELDS) + ".\n"
+        "Allowed fields for each `scenes[].nodes[]` plan node are exactly: "
+        + ", ".join(sorted(ALLOWED_NODE_FIELDS)) + ".\n"
+        f"`{PROVENANCE_FIELD}` is canonical and required at `{CANONICAL_PROVENANCE_PATH}`.\n"
+        f"`{PROVENANCE_FIELD}` is forbidden at `{FORBIDDEN_NODE_PROVENANCE_PATH}`; never copy provenance into a plan node.\n"
         "Required generation_plan sections: " + ", ".join(facts["required_root_fields"]) + "."
     )
 
@@ -232,11 +306,47 @@ def canonicalize_generation_plan(
             "JUDGMENT_OUTPUT_CANONICALIZATION_FAILED", "outline_coverage",
             "outline_coverage 必须是 list 或 mapping", False,
         ))
+    coverage_rows = plan["outline_coverage"]["nodes"]
+    canonical_by_source = {
+        str(row.get("outline_node_id")): row
+        for row in coverage_rows
+        if isinstance(row, Mapping) and row.get("outline_node_id") is not None
+    }
+    redundant_node_traces: list[tuple[str, dict[str, Any], str]] = []
+    scenes = plan.get("scenes")
+    if isinstance(scenes, list):
+        for scene_index, scene in enumerate(scenes):
+            if not isinstance(scene, Mapping) or not isinstance(scene.get("nodes"), list):
+                continue
+            for node_index, node in enumerate(scene["nodes"]):
+                if not isinstance(node, dict) or PROVENANCE_FIELD not in node:
+                    continue
+                node_path = f"scenes[{scene_index}].nodes[{node_index}].{PROVENANCE_FIELD}"
+                source_id = str(node.get("source_event_id") or "")
+                canonical_row = canonical_by_source.get(source_id)
+                canonical_trace = canonical_row.get(PROVENANCE_FIELD) if canonical_row else None
+                if not isinstance(canonical_trace, list) or not canonical_trace or node[PROVENANCE_FIELD] != canonical_trace:
+                    raise JudgmentCanonicalizationError(JudgmentOutputIssue(
+                        "JUDGMENT_OUTPUT_UNKNOWN_FIELD",
+                        node_path,
+                        f"未知 node 字段: {PROVENANCE_FIELD}; 仅允许删除与 canonical coverage 完全一致的冗余副本",
+                        False,
+                    ))
+                redundant_node_traces.append((node_path, node, source_id))
+    for node_path, node, source_id in redundant_node_traces:
+        del node[PROVENANCE_FIELD]
+        changes.append({
+            "path": node_path,
+            "operation": "remove_redundant_provenance",
+            "canonical_path": f"outline_coverage.nodes[outline_node_id={source_id}].{PROVENANCE_FIELD}",
+            "semantic_change": False,
+        })
     return plan, {
         "judgment_contract_version": JUDGMENT_CONTRACT_VERSION,
         "changed": bool(changes),
         "changes": changes,
         "content_preserved": True,
+        "semantic_change": False,
     }
 
 

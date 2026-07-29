@@ -7,60 +7,60 @@ metadata:
   character_id: yang-zhuo
   variant_id: yang-zhuo-main
   snapshot_type: current
-  effective_at: volume-04-chapter-017
-  last_updated: '2026-07-18'
+  effective_at: volume-04-chapter-020
+  last_updated: '2026-07-29'
   version: '1.3'
   status: active
   supersedes: state-current-yang-zhuo-v1.2
-  source_file: D:\Novel\outputs\第四卷_第15章_重写.txt; D:\Novel\outputs\第四卷_第16章_重写.txt; D:\Novel\outputs\第四卷_第17章_重写.txt
+  source_file: D:\Novel\outputs\第四卷_第18章_续写.txt; D:\Novel\outputs\第四卷_第19章_续写.txt; D:\Novel\outputs\第四卷_第20章_续写.txt
 character_state:
   current_position:
-    location: 伊耶那岐金地地下第三层创造室外侧
-    companions:
-    - 吉尔伽美什
+    location: 日本特异点最终炮线；修复后去向未确认
+    companions: []
     faction: 迦勒底协同行动方
   physical:
-    health: 延续第十四章重伤，正在接受稳定治疗
+    health: 生命与灵基信号丢失，真实状态未获正文确认
     injuries:
     - 左臂缺失
-    - 右肩开放性断裂
-    - 腹部贯穿伤
-    - 左腿行动迟缓
-    - 灵基仍受灰色余火干扰
-    fatigue: 重度战斗消耗，未返回正面战场
-    temporary_conditions: []
+    - 右手与小臂被第一炮烧毁
+    - 胸口被断鞭与白桦木杖贯穿
+    - 腹部伤口彻底撕开
+    - 最终在神琦灰白光前倒下
+    fatigue: 全部真炁、水火与重压能力耗尽
+    temporary_conditions:
+    - 无法被王之财宝门扉回收
+    - 生命与灵基信号丢失
     permanent_changes: []
   mental:
     dominant_emotions:
-    - 专注
-    - 倔强
+    - 决绝
+    - 清醒
+    - 对同伴未来的信任
     current_pressure:
-    - 无法亲自返回弥勒战场
+    - 所有可见活路都无法让全员跨过最后之门
     desires:
-    - 通过通讯提供自己能够确认的战术提示
+    - 让藤丸立香与所有同伴继续向前
     fears: []
     unresolved_conflicts: []
     behavior_effects:
-    - 提示吉尔伽美什寻找宝库深处无法看清的大戟，但没有说明来历
+    - 主动放弃能够保全自己的未来分支，不再为自己保留下一次
   knowledge:
     known:
-    - 吉尔伽美什宝库深处存在一柄连持有者也难以看清的大戟
-    - 该兵器的残缺动作轨迹能被士郎投影读取
-    - 弥勒已经死亡，金地封锁解除
+    - 自己存在大量能够独自活下来的分支
+    - 没有一条活路能让自己陪所有人跨过最后之门
+    - 立香一行仍会走向后续特异点并最终再面对神琦灰
     unknown:
-    - 士郎投影承受的完整代价
-    - 特异点坐标偏移原因
+    - 信号丢失后的自身状态
     mistaken_beliefs: []
     suspicions: []
     secrets_held: []
   goals:
     immediate:
-    - 稳定重伤
-    - 保留进一步提供情报的能力
+    - 状态未确认
     short_term:
-    - 确认终战后金地与特异点状态
+    - 若仍可返回，则在同伴跨越未来后再会
     long_term:
-    - 修复特异点并返回正常人理
+    - 让迦勒底继续向前
     priorities:
     - 同伴生存
     - 确认特异点异常
@@ -91,28 +91,24 @@ character_state:
     newly_acquired: []
     consumed_resources: []
     active_costs:
-    - 问武平清觯恢复缓慢
-    - 奉真策玄鞭重损
-    - 重伤限制行动
+    - 六重水火全部熄灭
+    - 真炁耗尽
+    - 无丈与未来分支不再为自身保留
   inventory:
-    carried:
-    - 真武正性剑
-    - 问武平清觯
-    - 奉真策玄鞭
-    lost: []
+    carried: []
+    lost:
+    - 问武平清觯（先交给吉尔伽美什，后断成两半）
     damaged:
-    - 问武平清觯杯壁裂纹
-    - 奉真策玄鞭接近贯穿的裂口
+    - 奉真策玄鞭彻底崩碎
+    - 问武平清觯断成两半
   narrative:
-    current_arc: 日本下篇：伊耶那岐金地终战后
+    current_arc: 日本下篇结束：最终炮线失联
     completed_changes:
-    - 撤入地下接受治疗
-    - 提示王之财宝中的无名大戟
-    - 通过通讯见证弥勒终战
+    - 以最后一道令咒强化的身体偏转神琦灰第一炮
+    - 遍历大量未来分支并拒绝仅保全自己的活路
+    - 为灵子转移倒计时争取最后时间
     unresolved_flags:
-    - 重伤恢复
-    - 宝具修复
-    - 大戟相关情报仍未向主角组说明
+    - 生命与灵基信号丢失后的真实状态
     active_promises: []
     future_pressure:
-    - 终战结束后仍缺乏重返战场的身体条件
+    - 留下等同承诺的告别：等同伴跨越未来后还会再见

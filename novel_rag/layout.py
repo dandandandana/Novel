@@ -10,6 +10,7 @@ SHARED_TIMELINE_ID = "global"
 
 STORY_DATA_DIRS = (
     "canon",
+    "reference",
     "history",
     "outline",
     "character-state",
@@ -90,12 +91,45 @@ def story_outline_root(library_root: Path, story_id: str) -> Path:
     return story_root(library_root, story_id) / "outline"
 
 
+def story_reference_root(library_root: Path, story_id: str) -> Path:
+    """Return the formal, searchable, non-canonical Reference slot."""
+    return story_root(library_root, story_id) / "reference"
+
+
+def knowledge_runtime_root(
+    library_root: Path,
+    *,
+    story_id: str | None = None,
+    shared: bool = False,
+) -> Path:
+    """Return a non-indexable runtime root for Knowledge imports."""
+    if shared:
+        if story_id is not None:
+            raise ValueError("shared Knowledge runtime 不能同时提供 story_id")
+        return shared_root(library_root) / "runtime" / "knowledge-imports"
+    if story_id is None:
+        raise ValueError("story Knowledge runtime 必须提供 story_id")
+    return story_runtime_root(library_root, story_id) / "knowledge-imports"
+
+
 def story_runtime_root(library_root: Path, story_id: str) -> Path:
     return story_root(library_root, story_id) / "runtime"
 
 
 def planning_current_task_root(library_root: Path, story_id: str) -> Path:
     return story_runtime_root(library_root, story_id) / "current-task"
+
+
+def runtime_tasks_root(library_root: Path, story_id: str) -> Path:
+    """Return the task-oriented Runtime root without changing current-task compatibility."""
+    return story_runtime_root(library_root, story_id) / "tasks"
+
+
+def runtime_task_root(library_root: Path, story_id: str, task_id: str) -> Path:
+    validate_story_id(story_id)
+    if not task_id or any(part in task_id for part in ("/", "\\", "..")):
+        raise ValueError("task_id 不能包含路径片段")
+    return runtime_tasks_root(library_root, story_id) / task_id
 
 
 def planning_artifact_path(library_root: Path, story_id: str, filename: str) -> Path:

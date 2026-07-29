@@ -1,0 +1,103 @@
+metadata:
+  document_id: state-current-epohonsiereht-v1.1
+  story_id: overturned-world-fujimaru
+  timeline_id: main
+  document_type: character_state
+  title: 当前状态-终末人理圆满机关
+  character_id: epohonsiereht
+  variant_id: epohonsiereht-main
+  snapshot_type: current
+  effective_at: volume-04-chapter-020
+  last_updated: '2026-07-29'
+  version: '1.1'
+  status: active
+  supersedes: state-current-epohonsiereht-v1.0
+  source_file: D:\Novel\outputs\第四卷_第18章_续写.txt; D:\Novel\outputs\第四卷_第19章_续写.txt; D:\Novel\outputs\第四卷_第20章_续写.txt
+character_state:
+  current_position:
+    location: 日本特异点修复前的残舰位置；修复后状态未确认
+    companions: []
+    faction: 迦勒底最终协助方
+  physical:
+    health: 舰体兽化后被神琦灰切断，残余舰身与最后一只手在撤离中崩散
+    injuries:
+    - 未来桥、舰首巨口、肋骨炮管与大量苍白手臂被摧毁
+    - 最后一只维持转移阵的手在完成任务后崩散
+    fatigue: 主炮发射后的系统负荷极高
+    temporary_conditions:
+    - 本体后续状态未确认
+    permanent_changes: []
+  mental:
+    dominant_emotions:
+    - 克制
+    - 决绝
+    - 对人类继续前行的托付
+    current_pressure:
+    - 维持圣杯交接与灵子转移最后数秒
+    desires:
+    - 让藤丸立香带走圣杯并让人类继续前进
+    fears: []
+    unresolved_conflicts: []
+    behavior_effects:
+    - 在主炮结束后恢复礼貌、平静的助手语气
+  knowledge:
+    known:
+    - 自己的第三宝具已在弥勒终战后执行
+    - 圣杯已被藤丸立香回收
+    - 灵子转移坐标在残躯支撑下恢复
+    unknown:
+    - 特异点修复后自身是否仍有残存
+    mistaken_beliefs: []
+    suspicions: []
+    secrets_held: []
+  goals:
+    immediate:
+    - 已完成圣杯交接与撤离支撑
+    short_term:
+    - 状态未确认
+    long_term:
+    - 修复特异点并返回正常人理
+    priorities:
+    - 同伴生存
+    - 确认特异点异常
+    obstacles:
+    - 主炮下一次发射时间无法计算
+    - 坐标异常
+  relationships:
+  - target_character: fujimaru-ritsuka
+    relationship_type: 阶段性盟友
+    trust: 有限
+    dependence: 共同完成弥勒终战
+    hostility: 无
+    current_attitude: 报告炮击、死亡信号、封锁解除与坐标偏移
+    unresolved_issues:
+    - 圣杯归还条件
+    - 双方隐瞒事项
+    recent_change: 完成约定的一次主炮支援
+  abilities:
+    available: []
+    unavailable:
+    - 未来文明主炮与全局观测
+    - 兽化舰体
+    - 第三宝具
+    newly_acquired: []
+    consumed_resources:
+    - 未来桥与全部残余舰体
+    - 最后一只苍白手掌
+    active_costs:
+    - 残躯崩散
+  inventory:
+    carried: []
+    lost: []
+    damaged: []
+  narrative:
+    current_arc: 日本下篇结束：完成最终托付
+    completed_changes:
+    - 交出圣杯
+    - 兽化牵制神琦灰
+    - 以残舰与苍白手掌维持灵子转移
+    unresolved_flags:
+    - 特异点修复后是否仍有残存
+    active_promises: []
+    future_pressure:
+    - 无；已将继续前进的责任交给人类

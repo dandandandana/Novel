@@ -407,10 +407,10 @@ tests:
   - content_type
   forbidden_document_ids:
   - state-current-amaterasu-no-mikoto-v1.0
-- id: state-muramasa-creation-misogi
+- id: state-muramasa-after-chapter-020
   story_id: overturned-world-fujimaru
   timeline_id: main
-  query: 右臂大半皮肉烧尽
+  query: 右臂大半皮肉烧尽并布满黑色骨裂
   document_types:
   - character_state
   expected_document_ids:
@@ -615,10 +615,10 @@ tests:
   - timeline_isolation
   - temporal
   - content_type
-- id: state-kotomine-unnamed-halberd-boundary
+- id: state-kotomine-after-chapter-020
   story_id: overturned-world-fujimaru
   timeline_id: main
-  query: 无名大戟原主身份
+  query: 卫宫白成功跨界并以一剑压制神琦灰炮击
   document_types:
   - character_state
   expected_document_ids:
@@ -653,10 +653,10 @@ tests:
   - temporal
   - version
   - content_type
-- id: state-epohonsiereht-main-cannon-overheat
+- id: state-epohonsiereht-after-chapter-020
   story_id: overturned-world-fujimaru
   timeline_id: main
-  query: 主炮过热 下一次发射时间无法计算
+  query: 最后一只维持转移阵的手在完成任务后崩散
   document_types:
   - character_state
   expected_document_ids:
@@ -673,10 +673,10 @@ tests:
   - temporal
   - version
   - content_type
-- id: world-state-after-chapter-017
+- id: world-state-after-chapter-020
   story_id: overturned-world-fujimaru
   timeline_id: main
-  query: 弥勒生命与思潮信号归零
+  query: 日本特异点消失 人理基盘修复完成
   document_types:
   - world_state
   expected_document_ids:
@@ -813,6 +813,74 @@ tests:
   - audit_spec
   expected_document_ids:
   - audit-master-v1.0
+  forbidden_statuses:
+  - draft
+  - deprecated
+  - archived
+  checks:
+  - correctness
+  - timeline_isolation
+  - version
+  - content_type
+- id: history-volume-04-chapter-018-approved-legacy
+  story_id: overturned-world-fujimaru
+  timeline_id: main
+  query: 最后一道令咒 给本王
+  document_types:
+  - history
+  expected_document_ids:
+  - history-overturned-world-fujimaru-main-v04-c018
+  forbidden_statuses:
+  - draft
+  - deprecated
+  - archived
+  checks:
+  - correctness
+  - timeline_isolation
+  - version
+  - content_type
+- id: history-volume-04-chapter-019-approved-legacy
+  story_id: overturned-world-fujimaru
+  timeline_id: main
+  query: 没有一条活路
+  document_types:
+  - history
+  expected_document_ids:
+  - history-overturned-world-fujimaru-main-v04-c019
+  forbidden_statuses:
+  - draft
+  - deprecated
+  - archived
+  checks:
+  - correctness
+  - timeline_isolation
+  - version
+  - content_type
+- id: history-volume-04-chapter-020-approved-legacy
+  story_id: overturned-world-fujimaru
+  timeline_id: main
+  query: 人理基盘
+  document_types:
+  - history
+  expected_document_ids:
+  - history-overturned-world-fujimaru-main-v04-c020
+  forbidden_statuses:
+  - draft
+  - deprecated
+  - archived
+  checks:
+  - correctness
+  - timeline_isolation
+  - version
+  - content_type
+- id: history-volume-04-chapter-020-return-correction
+  story_id: overturned-world-fujimaru
+  timeline_id: main
+  query: 村正与祁荒没有进入回收坐标
+  document_types:
+  - history
+  expected_document_ids:
+  - history-overturned-world-fujimaru-main-v04-c020
   forbidden_statuses:
   - draft
   - deprecated

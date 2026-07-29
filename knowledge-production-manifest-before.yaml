@@ -1,0 +1,9 @@
+schema_version: knowledge-production-manifest-v0.1
+captured_for: Novel Knowledge Middleware Foundation v0.1
+scopes:
+  shared:
+    manifest_sha256: 5d1b8aa0232ed05ed1415aab4e8638d68ea320688761be8491c0266e4acd4b96
+    file_count: 80
+  overturned-world-fujimaru:
+    manifest_sha256: 7d60b72505866be1a7d792e42c1ae19996d073448c1f8de6172ea535a526cae6
+note: Hashes were captured before Knowledge Foundation tests. Existing unrelated worktree changes are outside this manifest.

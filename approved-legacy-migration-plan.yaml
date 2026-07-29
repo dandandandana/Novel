@@ -1,0 +1,191 @@
+schema_version: approved-legacy-migration-plan-v1.0
+generated_at: '2026-07-29T09:40:58Z'
+mode: executed
+production_mutations: 19
+scope:
+  repository: D:\Novel
+  story_id: overturned-world-fujimaru
+  timeline_id: main
+  goal_objective:
+    path: C:\Users\dandandandana\.codex\attachments\e5f8f7d7-eaf9-456d-a7e9-696d7155bd32\goal-objective.md
+    sha256: 7d7daba891f371d29e9fd3f8326702c360a6e86181183ca910758d6be26cc028
+  discovery_basis:
+    - The repository contains exactly one registered production story and one active timeline.
+    - Canon History attributes chapters 15-17 to the rewritten output files and contains their exact canonicalized prose.
+    - Chapters 18-20 continue the same characters and chapter sequence after canonical chapter 17.
+    - The user explicitly confirmed the displayed chapter 18-20 paths and hashes for writeback in the current Codex task.
+  git_provenance:
+    commit: af86dfdfbf9e36be55380e1dbffda4bd99945867
+    note: The worktree blobs for chapters 18-20 equal this user-authored commit, but Git provenance is not treated as user approval.
+
+counts:
+  approved_drafts: 6
+  ready: 3
+  already_migrated: 3
+  blocked: 0
+  migrated: 3
+  remaining_ready: 0
+
+entries:
+  - migration_id: overturned-world-fujimaru-main-v04-c015
+    status: ALREADY_MIGRATED
+    migration_state: ALREADY_MIGRATED
+    draft_path: outputs/第四卷_第15章_重写.txt
+    draft_sha256: 21adcffc9cbc4599bd6a641304b34bbb84851175a5a9ec02e050e678d5c38ace
+    approval_evidence:
+      kind: historical_canonical_adoption
+      evidence: Canon scene metadata names this exact source file and the concatenated canonical prose has the same canonical SHA-256.
+    approved_sha256: 21adcffc9cbc4599bd6a641304b34bbb84851175a5a9ec02e050e678d5c38ace
+    story_id: overturned-world-fujimaru
+    timeline_id: main
+    volume: 4
+    chapter: 15
+    canonical_target: stories/overturned-world-fujimaru/history/volume-04/chapter-015/
+    canonical_sha256: 21adcffc9cbc4599bd6a641304b34bbb84851175a5a9ec02e050e678d5c38ace
+    transaction_id: historical-pre-foundation-writeback
+    reason: Exact canonical prose is already present; duplicate writeback is forbidden.
+
+  - migration_id: overturned-world-fujimaru-main-v04-c016
+    status: ALREADY_MIGRATED
+    migration_state: ALREADY_MIGRATED
+    draft_path: outputs/第四卷_第16章_重写.txt
+    draft_sha256: 85683aa408f14600a0699904ed6e2a4610275553ba2de7406564655fa1dad204
+    approval_evidence:
+      kind: historical_canonical_adoption
+      evidence: Canon scene metadata names this exact source file and the concatenated canonical prose has the same canonical SHA-256.
+    approved_sha256: 85683aa408f14600a0699904ed6e2a4610275553ba2de7406564655fa1dad204
+    story_id: overturned-world-fujimaru
+    timeline_id: main
+    volume: 4
+    chapter: 16
+    canonical_target: stories/overturned-world-fujimaru/history/volume-04/chapter-016/
+    canonical_sha256: 85683aa408f14600a0699904ed6e2a4610275553ba2de7406564655fa1dad204
+    transaction_id: historical-pre-foundation-writeback
+    reason: Exact canonical prose is already present; duplicate writeback is forbidden.
+
+  - migration_id: overturned-world-fujimaru-main-v04-c017
+    status: ALREADY_MIGRATED
+    migration_state: ALREADY_MIGRATED
+    draft_path: outputs/第四卷_第17章_重写.txt
+    draft_sha256: 35d6a8b706c41a3a5056f7c52b6d84c600a78d5cd52256c87b9f7329ea1e6cbf
+    approval_evidence:
+      kind: historical_canonical_adoption
+      evidence: Canon scene metadata names this exact source file and the concatenated canonical prose has the same canonical SHA-256.
+    approved_sha256: 35d6a8b706c41a3a5056f7c52b6d84c600a78d5cd52256c87b9f7329ea1e6cbf
+    story_id: overturned-world-fujimaru
+    timeline_id: main
+    volume: 4
+    chapter: 17
+    canonical_target: stories/overturned-world-fujimaru/history/volume-04/chapter-017/
+    canonical_sha256: 35d6a8b706c41a3a5056f7c52b6d84c600a78d5cd52256c87b9f7329ea1e6cbf
+    transaction_id: historical-pre-foundation-writeback
+    reason: Exact canonical prose is already present; duplicate writeback is forbidden.
+
+  - migration_id: overturned-world-fujimaru-main-v04-c018
+    classification: READY
+    status: MIGRATED
+    migration_state: MIGRATED
+    draft_path: outputs/第四卷_第18章_续写.txt
+    draft_sha256: 5521bcdbe2f05bcb4b0bb0c1eec3c4192d2afead6117ecc160119cc88d1a96a9
+    approval_evidence:
+      kind: current_user_canon_correction
+      evidence: 'User explicitly confirmed that Muramasa and Qihuang did not return to Chaldea.'
+      task_id: 019fad0a-f473-70f2-8c01-f3b53416298d
+      message_id: msg_019fad2b-fabf-7503-ae4a-fc2acf31c075
+      approved_at: '2026-07-29T09:19:28.447Z'
+      git_blob: f6269a523def899ca36f7c9a43012b7822f95013
+    approved_sha256: 5521bcdbe2f05bcb4b0bb0c1eec3c4192d2afead6117ecc160119cc88d1a96a9
+    story_id: overturned-world-fujimaru
+    timeline_id: main
+    volume: 4
+    chapter: 18
+    canonical_target: stories/overturned-world-fujimaru/history/volume-04/chapter-018.yaml
+    target_exists: true
+    canonical_sha256: 5521bcdbe2f05bcb4b0bb0c1eec3c4192d2afead6117ecc160119cc88d1a96a9
+    transaction_id: writeback-f3855773b890ff11abe2752a
+    migrated_at: '2026-07-29T09:38:20.823795Z'
+    reason: Exact approved artifact committed and passed post-commit verification.
+
+  - migration_id: overturned-world-fujimaru-main-v04-c019
+    classification: READY
+    status: MIGRATED
+    migration_state: MIGRATED
+    draft_path: outputs/第四卷_第19章_续写.txt
+    draft_sha256: 26fe72203d94e37c1371bebd70ac1acff65c591d423aff93db5578b4d81d91be
+    approval_evidence:
+      kind: exact_current_task_user_confirmation
+      evidence: 'User message "确认了，可以回写" confirmed the immediately preceding blocked-draft table containing this exact path and SHA-256.'
+      task_id: 019fad0a-f473-70f2-8c01-f3b53416298d
+      message_id: msg_019fad2b-fabf-7503-ae4a-fc2acf31c075
+      approved_at: '2026-07-29T09:19:28.447Z'
+      git_blob: 3a45ba959d49de79381381c425712c112de85122
+    approved_sha256: 26fe72203d94e37c1371bebd70ac1acff65c591d423aff93db5578b4d81d91be
+    story_id: overturned-world-fujimaru
+    timeline_id: main
+    volume: 4
+    chapter: 19
+    canonical_target: stories/overturned-world-fujimaru/history/volume-04/chapter-019.yaml
+    target_exists: true
+    canonical_sha256: 26fe72203d94e37c1371bebd70ac1acff65c591d423aff93db5578b4d81d91be
+    transaction_id: writeback-63110bee7277bf394938f2f4
+    migrated_at: '2026-07-29T09:38:53.978033Z'
+    reason: Exact approved artifact committed and passed post-commit verification.
+
+  - migration_id: overturned-world-fujimaru-main-v04-c020
+    classification: READY
+    status: MIGRATED
+    migration_state: MIGRATED
+    draft_path: outputs/第四卷_第20章_续写.txt
+    draft_sha256: 822f9f73190665abd4b72bfedc391d7e1c9f74d110fbe0ae2b2aede5cfd24f21
+    approval_evidence:
+      kind: exact_current_task_user_confirmation
+      evidence: 'User message "确认了，可以回写" confirmed the immediately preceding blocked-draft table containing this exact path and SHA-256.'
+      task_id: 019fad0a-f473-70f2-8c01-f3b53416298d
+      message_id: msg_019fad2b-fabf-7503-ae4a-fc2acf31c075
+      approved_at: '2026-07-29T10:01:17.989202Z'
+    approved_sha256: 822f9f73190665abd4b72bfedc391d7e1c9f74d110fbe0ae2b2aede5cfd24f21
+    story_id: overturned-world-fujimaru
+    timeline_id: main
+    volume: 4
+    chapter: 20
+    canonical_target: stories/overturned-world-fujimaru/history/volume-04/chapter-020.yaml
+    target_exists: true
+    canonical_sha256: 822f9f73190665abd4b72bfedc391d7e1c9f74d110fbe0ae2b2aede5cfd24f21
+    transaction_id: writeback-5e5c277926c9de207bee316a
+    original_approved_sha256: 01a2170e40a02fb3e415d6b258b268e39291a8b2feb148849cdbb5f0b52d14d1
+    original_transaction_id: writeback-8bffdaf861c028c15bf0ab7c
+    correction_id: overturned-world-fujimaru-main-v04-c020-return-correction-001
+    migrated_at: '2026-07-29T10:01:17.989202Z'
+    reason: Corrected Canon and aligned six character states plus the current world state; post-commit verification passed.
+
+excluded:
+  - paths:
+      - outputs/第四卷_第15章_续写.txt
+      - outputs/第四卷_第16章_续写.txt
+      - outputs/第四卷_第17章_续写.txt
+    reason: Superseded by the rewritten files that Canon explicitly attributes as its sources.
+  - paths:
+      - outputs/第四卷_第11至13章_续写.txt
+      - outputs/第四卷_第14章_续写.txt
+    reason: Historical multi-scene imports already represented in Canon; they are not pending legacy writeback candidates.
+
+execution:
+  ready_entries_executed: 3
+  previews_generated: 3
+  writeback_transactions: 3
+  production_mutations: 19
+  model_calls: 0
+  source_drafts_deleted: 0
+  source_drafts_moved: 0
+  history_additions: 3
+  character_state_changes: 12
+  world_state_changes: 1
+  outline_changes: 0
+  final_production_manifest: 1e364988d0479c44a655bc4adbfe55b0d4def481d085422e822637ae64f47cbe
+  idempotency_rerun:
+    already_migrated: 3
+    model_calls: 0
+    production_mutations: 0
+    duplicate_history: 0
+    duplicate_state: 0
+    duplicate_index: 0

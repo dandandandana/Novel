@@ -1,0 +1,13 @@
+schema_version: middleware-production-manifest-v1.0
+scope: novel-rag production data
+generated_for: gui-middleware-foundation-v0.1
+domains:
+  registry: {files: 3, sha256: fdea4ba43a39339262e02e70a8e13b010a79c2b70758fa265977ee1061aeef31}
+  canon: {files: 62, sha256: 38dc49c84590da036c48cb74f6dac64d2e0e13e69e9bce3b262633cc976445c0}
+  history: {files: 492, sha256: 0d43a892934301015606e1b535e9aa15a617a016d724ee443285a0791d1568e1}
+  outline: {files: 4, sha256: de73697347becdbc940cd0d894b5153c0ccabb790f8730681ef67e173c8d5b40}
+  character_state: {files: 50, sha256: cd8fd9740b9dc4c4de2cdc6beb408e3a74c55bd3ce1efe2c9ce40dc9dd1e5e63}
+  world_state: {files: 8, sha256: 896af639d3554279c6c0969c1b0f78f98ae5b0c0726702bbf72e35497243c5e6}
+  story_registry: {files: 5, sha256: 071c2c75a4fc9a5aed30573342dd63083ab11acc1ec9afacc41eab99e1fac996}
+  production_index: {files: 3, sha256: 304302e3fee7f175898f10f3fc144e01c2c059fa53348f4a788cadc0664998c5}
+

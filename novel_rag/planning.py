@@ -1378,15 +1378,27 @@ def validate_generation_plan(
 
 
 def snapshot_persistent_state(library_root: Path, index_root: Path, story_id: str) -> PersistentStateSnapshot:
-    root = story_root(library_root, story_id)
+    # The caller-supplied library root is the production authorization boundary.
+    # Test/isolated production-like libraries may intentionally live outside this
+    # checkout, so the global outline workspace guard must not replace that local
+    # boundary here.
+    root = story_root(library_root.resolve(), story_id).resolve()
     files: dict[str, dict[str, Any]] = {}
     for dirname in PROTECTED_STORY_DIRS:
-        directory = _ensure_child(root / dirname, root, "正式资料目录")
+        directory = (root / dirname).resolve()
+        try:
+            directory.relative_to(root)
+        except ValueError as exc:
+            raise PlanningPipelineError("WORKSPACE_VIOLATION", "workspace", f"正式资料目录越界: {directory}") from exc
         if not directory.exists():
             continue
         for path in sorted(directory.rglob("*")):
             if path.is_file():
-                actual = _ensure_child(path, directory, "正式资料文件")
+                actual = path.resolve()
+                try:
+                    actual.relative_to(directory)
+                except ValueError as exc:
+                    raise PlanningPipelineError("WORKSPACE_VIOLATION", "workspace", f"正式资料文件越界: {actual}") from exc
                 files[actual.relative_to(root).as_posix()] = {
                     "bytes": actual.stat().st_size,
                     "sha256": hashlib.sha256(actual.read_bytes()).hexdigest(),
@@ -1396,7 +1408,11 @@ def snapshot_persistent_state(library_root: Path, index_root: Path, story_id: st
         index_root / "shared.db",
         story_index_path(index_root, story_id),
     ):
-        actual = ensure_within_workspace(path)
+        actual = path.resolve()
+        try:
+            actual.relative_to(index_root.resolve())
+        except ValueError as exc:
+            raise PlanningPipelineError("WORKSPACE_VIOLATION", "workspace", f"索引文件越界: {actual}") from exc
         if actual.is_file():
             databases[str(actual)] = {
                 "bytes": actual.stat().st_size,

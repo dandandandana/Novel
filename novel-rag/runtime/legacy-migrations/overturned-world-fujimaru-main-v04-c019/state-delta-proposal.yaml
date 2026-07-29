@@ -1,0 +1,13 @@
+schema_version: state-delta-proposal-v1.0
+task_id: legacy-overturned-world-fujimaru-main-v04-c019
+story_id: overturned-world-fujimaru
+timeline_id: main
+source_draft_sha256: 26fe72203d94e37c1371bebd70ac1acff65c591d423aff93db5578b4d81d91be
+extraction:
+  executor: approved-legacy-prose-deterministic-adapter
+  model_calls: 0
+  intermediate_current_state_policy: defer-transient-current-state-to-final-contiguous-chapter
+history_events: []
+character_state_changes: []
+world_state_changes: []
+outline_progress: []

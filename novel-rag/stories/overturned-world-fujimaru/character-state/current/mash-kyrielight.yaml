@@ -7,61 +7,67 @@ metadata:
   character_id: mash-kyrielight
   variant_id: mash-kyrielight-main
   snapshot_type: current
-  effective_at: volume-04-chapter-017
-  last_updated: '2026-07-18'
+  effective_at: volume-04-chapter-020
+  last_updated: '2026-07-29'
   version: '1.3'
   status: active
   supersedes: state-current-mash-kyrielight-v1.2
-  source_file: D:\Novel\outputs\第四卷_第15章_重写.txt; D:\Novel\outputs\第四卷_第16章_重写.txt; D:\Novel\outputs\第四卷_第17章_重写.txt
+  source_file: D:\Novel\outputs\第四卷_第18章_续写.txt; D:\Novel\outputs\第四卷_第19章_续写.txt; D:\Novel\outputs\第四卷_第20章_续写.txt
 character_state:
   current_position:
-    location: 伊耶那岐宫废墟
+    location: 迦勒底灵子转移筐体／医疗接收区
     companions:
     - 藤丸立香
     - 言峰士郎
-    faction: 迦勒底协同行动方
+    - 吉尔伽美什
+    faction: 迦勒底
   physical:
-    health: 重伤但清醒
+    health: 重伤返回，仍保持对前辈的支撑与保护
     injuries:
-    - 左肩多次脱臼并出现肌肉崩裂
-    - 左臂在最终对轰后完全垂下
-    - 炮击后坐力对脊柱与双腿造成严重负担
-    fatigue: 英杰之帜强化与宝具解放后的重度消耗
+    - 左肩与左臂重创，左臂仍无法使用
+    - 盾面与多功能武装在连续炮击中进一步变形受损
+    - 全身承受神琦灰炮击与撤离阵冲击
+    fatigue: 盾阵、撤离与灵子转移后的极重度消耗
     temporary_conditions:
     - 左臂暂时无法使用
     permanent_changes: []
   mental:
     dominant_emotions:
-    - 坚定
     - 担忧
-    - 战后警惕
+    - 悲痛
+    - 坚定
     current_pressure:
-    - 自身与士郎的重伤
-    - 特异点坐标偏移
+    - 前辈情绪与伤势
+    - 杨浞信号丢失
+    - 千子村正与祁荒未返回
+    - 全员医疗救治
     desires:
-    - 保护前辈并协助伤员救治
+    - 保护前辈
+    - 协助归还人员救治
     fears: []
     unresolved_conflicts: []
     behavior_effects:
     - 即使盾与身体都会裂，仍保持防线不退
   knowledge:
     known:
-    - 英杰之帜不会消除伤势，只把自身与伤势一起推至灵基顶峰
-    - 弥勒已经死亡，金地封锁解除
-    - 特异点坐标正在偏移
+    - 杨浞留在最后炮线并失去信号
+    - 千子村正与祁荒没有进入回收坐标
+    - 圣杯回收和人理修复已经完成
+    - 伊耶那美作为本地神灵被归还原有时代
     unknown:
-    - 英杰之帜强化还会维持多久
-    - 来者身份
-    - 多功能武装的完整受损程度
+    - 杨浞真实状态
+    - 千子村正与祁荒后续去向
+    - 卫宫白与神琦灰对峙后续
     mistaken_beliefs: []
     suspicions: []
     secrets_held: []
   goals:
     immediate:
-    - 稳定左肩和左臂伤势
-    - 协助保护前辈与其他伤员
+    - 接受治疗
+    - 协助前辈完成救治指挥
     short_term:
-    - 确认特异点异常并准备撤离或再战
+    - 修复左臂与盾牌
+    - 整理撤离记录
     long_term:
     - 修复特异点并返回正常人理
     priorities:
@@ -99,15 +105,14 @@ character_state:
     damaged:
     - 炮形态装甲与外骨骼受损
   narrative:
-    current_arc: 日本下篇：伊耶那岐金地终战后
+    current_arc: 日本下篇结束：返回迦勒底
     completed_changes:
-    - 接受英杰之帜
-    - 参与四人近战与最终三宝具对轰
-    - 在士郎坠落时接住其衣领
+    - 在神琦灰第一炮前继续承担盾阵核心
+    - 抱住立香进入灵子转移阵并一同返回
     unresolved_flags:
-    - 英杰之帜持续时间
     - 左臂与武装修复
-    - 坐标异常
+    - 杨浞信号丢失
+    - 千子村正与祁荒未返回
     active_promises: []
     future_pressure:
     - 胜利后仍需在左臂无法使用的情况下承担保护职责

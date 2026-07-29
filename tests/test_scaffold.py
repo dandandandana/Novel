@@ -21,6 +21,7 @@ def test_create_story_builds_isolated_tree_and_inherits_shared_modules(tmp_path)
 
     assert root == tmp_path / "stories" / "second-novel"
     assert (root / "canon").is_dir()
+    assert (root / "reference").is_dir()
     assert (root / "history").is_dir()
     assert all((root / "outline" / level).is_dir() for level in ("series", "volumes", "chapters", "scenes"))
     assert (root / "world-state").is_dir()

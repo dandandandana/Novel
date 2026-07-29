@@ -1,3 +1,182 @@
+# GENERATED AUDIT OUTER CONTRACT -- source: novel_rag.audit.audit_outer_contract_payload
+# authoritative_audit_outer_contract:
+#   contract_version: audit-report-v1.0
+#   path: audit_report
+#   required_fields:
+#   - metadata
+#   - summary
+#   - dimension_results
+#   - issues
+#   - completion
+#   metadata:
+#     required_fields:
+#     - task_id
+#     - audit_run_id
+#     - status
+#     - result
+#     - highest_severity
+#     - created_at
+#     status: runtime
+#     result_enum:
+#     - pass
+#     - pass_with_warnings
+#     - fail
+#     highest_severity_enum:
+#     - critical
+#     - major
+#     - moderate
+#     - minor
+#     - cosmetic
+#     - none
+#     identity_binding:
+#     - task_id
+#     - audit_run_id
+#     created_at: nonempty
+#   dimension_results:
+#     required_fields:
+#     - dimension
+#     - status
+#     - checks_total
+#     - checks_passed
+#     - issues
+#     exact_order:
+#     - ruler_compliance
+#     - outline_canon
+#     - continuity
+#     - character
+#     - judgment_execution
+#     - structure
+#     - style
+#     - wording
+#     status_enum:
+#     - pass
+#     - pass_with_warnings
+#     - fail
+#     issues_rule: exact ordered issue_id list from root issues[] for this dimension
+#     checks_rule: checks_total and checks_passed are integers and checks_total >= checks_passed
+#   summary:
+#     required_fields:
+#     - issue_count
+#     - blocking_count
+#     - rerun_required
+#     - recommended_fallback_stage
+#     optional_fields:
+#     - severity_counts
+#     rules:
+#       issue_count: len(issues)
+#       blocking_count: critical count + major count
+#       rerun_required: recommended fallback is not none or local_revision
+#       recommended_fallback_stage: earliest legal fallback_stage across issues, else none
+#       severity_counts: if emitted, exact counts for every severity enum
+#   completion:
+#     required_fields:
+#     - mandatory_checks_complete
+#     - unresolved_critical
+#     - unresolved_major
+#     - release_allowed
+#     rules:
+#       mandatory_checks_complete: all eight dimension rows have a legal status
+#       unresolved_critical: critical issue count
+#       unresolved_major: major issue count
+#       release_allowed: formal release gate result; critical/major thresholds and mandatory dimensions apply
+#   cross_field_rules:
+#     metadata.result: fail when release is blocked; pass_with_warnings when release is allowed with issues; otherwise pass
+#     metadata.highest_severity: highest issue severity, else none
+#     dimension_results[].status: fail for critical/major issues; pass_with_warnings for only nonblocking issues; otherwise pass
+#     release_decision: must remain mathematically consistent across issues, summary, metadata and completion
+#   input_compatibility_aliases:
+#     dimension_results[].result: dimension_results[].status
+#     dimension_results[].issue_ids: dimension_results[].issues
+#     summary.total_issues: summary.issue_count
+#     summary.blocking_issue_count: summary.blocking_count
+#     result_value_aliases:
+#       passed: pass
+#       passed_with_warnings: pass_with_warnings
+#       failed: fail
+#     policy: promote only recognized aliases when the canonical field is absent; conflicting alias/canonical values fail; never synthesize missing
+#       fields
+#   issue_contract:
+#     contract_version: audit-issue-v1.0
+#     path: audit_report.issues[]
+#     authority: audit_issue_contract_payload
+# END GENERATED AUDIT OUTER CONTRACT
+# GENERATED AUDIT issues[] CONTRACT -- source: novel_rag.audit.audit_issue_contract_payload
+# authoritative_audit_issue_contract:
+#   contract_version: audit-issue-v1.0
+#   path: audit_report.issues[]
+#   required_fields:
+#   - issue_id
+#   - dimension
+#   - severity
+#   - check_mode
+#   - code
+#   - title
+#   - description
+#   - evidence
+#   - source_trace
+#   - expected
+#   - actual
+#   - affected_scope
+#   - fix_scope
+#   - auto_fix_allowed
+#   - fallback_stage
+#   - blocks_release
+#   - dependencies
+#   optional_fields:
+#   - root_cause_id
+#   enums:
+#     dimension:
+#     - ruler_compliance
+#     - outline_canon
+#     - continuity
+#     - character
+#     - judgment_execution
+#     - structure
+#     - style
+#     - wording
+#     severity:
+#     - critical
+#     - major
+#     - moderate
+#     - minor
+#     - cosmetic
+#     check_mode:
+#     - static
+#     - semantic
+#     - hybrid
+#     fallback_stage:
+#     - ruler
+#     - judgment
+#     - generator_skeleton
+#     - generator_rendering
+#     - local_revision
+#     - none
+#   evidence:
+#     required_fields:
+#     - draft_spans
+#     - source_ids
+#     - plan_node_ids
+#     - contract_items
+#     at_least_one_nonempty: true
+#     draft_spans:
+#       item_shape:
+#         start: integer >= 0
+#         end: integer > start and <= rendered length
+#   field_rules:
+#     issue_id: nonempty and unique within issues[]
+#     source_trace: nonempty list
+#     dependencies: list containing only issue_id values present in the same issues[]
+#     blocks_release: true exactly for critical or major; false otherwise
+#     auto_fix_allowed: must be false for critical or major
+#     fallback_stage: canonical output field; select a legal enum without changing issue semantics
+#     root_cause_id: optional; repeated root causes require dependency links
+#   input_compatibility_aliases:
+#     fallback:
+#       canonical_field: fallback_stage
+#       accepted_only_when: fallback_stage is absent and fallback is a legal fallback_stage enum
+#       conflict_policy: fail when fallback and fallback_stage are both present with different values
+#       output_policy: do not emit fallback; emit fallback_stage
+# END GENERATED AUDIT issues[] CONTRACT
 audit_report:
   metadata:
     task_id:

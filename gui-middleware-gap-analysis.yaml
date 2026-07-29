@@ -1,0 +1,39 @@
+schema_version: gui-middleware-gap-analysis-v1.0
+capability:
+  current_support: command legality is enforced but not queryable
+  required_adapter: expose Core-owned capabilities and project labels in Middleware
+  core_change_required: B
+snapshot:
+  current_support: inspect plus monotonic transaction_sequence and exact identities
+  required_adapter: Core-owned deterministic aggregate snapshot contract
+  core_change_required: B
+active_task:
+  current_support: chapter tasks are listable; no active pointer exists
+  required_adapter: Core resolver that returns one active task, none, or ACTIVE_TASK_AMBIGUOUS without timestamp inference
+  core_change_required: B
+approval:
+  current_support: exact-artifact approval is complete
+  required_adapter: scope/stale guard and GUI projection only
+  core_change_required: A
+writeback:
+  current_support: RuntimeService writeback owns preparation, validation, commit, rollback and recovery
+  required_adapter: preserve exact approval as the only user gate; do not invent a second confirmation
+  core_change_required: A
+verification:
+  current_support: structured commit and rollback evidence exists
+  required_adapter: ProductionEffectView evidence projection
+  core_change_required: A
+events:
+  current_support: no Runtime event publisher
+  required_adapter: snapshot observer notifications labeled middleware_observer
+  core_change_required: false
+command_identity:
+  current_support: operation IDs exist only for selected operations
+  required_adapter: Middleware request-deduplication receipt; Runtime remains authoritative
+  core_change_required: false
+story_scope:
+  current_support: registry and stored task identities enforce isolation
+  required_adapter: logical-ID-only GUI scope guard
+  core_change_required: false
+semantic_runtime_change_required: false
+

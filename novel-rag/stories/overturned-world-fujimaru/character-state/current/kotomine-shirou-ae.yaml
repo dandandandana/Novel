@@ -7,60 +7,57 @@ metadata:
   character_id: kotomine-shirou-ae
   variant_id: kotomine-shirou-ae-main
   snapshot_type: current
-  effective_at: volume-04-chapter-017
-  last_updated: '2026-07-18'
+  effective_at: volume-04-chapter-020
+  last_updated: '2026-07-29'
   version: '1.1'
   status: active
   supersedes: state-current-kotomine-shirou-ae-v1.0
-  source_file: D:\Novel\outputs\第四卷_第15章_重写.txt; D:\Novel\outputs\第四卷_第16章_重写.txt; D:\Novel\outputs\第四卷_第17章_重写.txt
+  source_file: D:\Novel\outputs\第四卷_第18章_续写.txt; D:\Novel\outputs\第四卷_第19章_续写.txt; D:\Novel\outputs\第四卷_第20章_续写.txt
 character_state:
   current_position:
-    location: 伊耶那岐宫废墟
+    location: 神琦灰所在的跨界裂隙一侧
     companions:
+    - 神琦灰
     - 阿尔托莉雅·潘德拉贡 Alter
-    faction: 迦勒底阶段性协同行动方
+    faction: 神琦灰阵营
   physical:
-    health: 重伤但存活
+    health: 经神琦灰恢复后重新具备战斗能力，最终状态未确认
     injuries:
-    - 下颌骨裂
-    - 右耳失聪
-    - 左侧两根肋骨骨折
-    - 最终宝具后双手暂时无法握物
+    - 原有下颌、肋骨与双手伤势被神琦灰瞬间恢复
     fatigue: 持续近战与宝具解放后的重度消耗
-    temporary_conditions:
-    - 双手暂时无法握物
+    temporary_conditions: []
     permanent_changes: []
   mental:
     dominant_emotions:
-    - 不耐烦
-    - 放松一瞬
-    - 警惕
+    - 克制
+    - 对阿尔托莉雅的关切
+    - 对言峰士郎的复杂告别
     current_pressure:
-    - 重伤
-    - 特异点坐标偏移
+    - 神琦灰与卫宫白对峙
+    - 迦勒底撤离
     desires:
-    - 确认阿尔托莉雅状态并等待新异常
+    - 与阿尔托莉雅留在神琦灰一侧
+    - 确认另一名士郎不回头捡自己
     fears: []
     unresolved_conflicts: []
     behavior_effects:
     - 即使仰面倒地仍以刻薄对话确认彼此存活
   knowledge:
     known:
-    - 十二秒窗口内的主炮轴线已经清空
-    - 弥勒已经死亡，金地封锁解除
-    - 特异点坐标正在偏移
+    - 自己与阿尔托莉雅始终属于神琦灰阵营
+    - 神琦灰能够瞬间恢复自己的战斗伤势
+    - 迦勒底已完成灵子转移
     unknown:
-    - 神琦灰的完整计划
-    - 跨界来者身份
-    - 特异点偏移终点
+    - 神琦灰与卫宫白对峙结果
     mistaken_beliefs: []
     suspicions: []
     secrets_held: []
   goals:
     immediate:
-    - 稳定伤势并确认阿尔托莉雅存活
+    - 留在阿尔托莉雅身边
+    - 服从神琦灰当前停手命令
     short_term:
-    - 观察特异点异常并准备再次行动
+    - 面对卫宫白与神琦灰对峙后续
     long_term:
     - 修复特异点并返回正常人理
     priorities:
@@ -95,15 +92,13 @@ character_state:
     damaged:
     - 投影黑刃与伪天丛云均已崩散
   narrative:
-    current_arc: 日本下篇：伊耶那岐金地终战后
+    current_arc: 日本下篇结束：留在神琦灰一侧
     completed_changes:
-    - 完成主炮轴线疏散
-    - 参与人形弥勒近战
-    - 解放天丛云村正·伪
+    - 恢复后与言峰士郎交战
+    - 在撤离前完成告别
     unresolved_flags:
-    - 神琦灰完整计划
-    - 伤势恢复
-    - 坐标异常
+    - 神琦灰与卫宫白对峙
+    - 与言峰士郎的后续
     active_promises: []
     future_pressure:
     - 终战后短期失去持械能力

@@ -48,6 +48,8 @@ from .planning import (
 )
 from .scaffold import create_story
 from .service import load_valid_documents
+from .runtime import STAGE_REGISTRY, RuntimeOrchestratorError, RuntimeState
+from .runtime_service import codex_runtime_service
 
 
 def _paths(args: argparse.Namespace) -> tuple[Path, Path]:
@@ -324,6 +326,166 @@ def command_planning_validate(args: argparse.Namespace) -> int:
     return 0
 
 
+def _runtime_service(args: argparse.Namespace):
+    library, index_path = _paths(args)
+    return codex_runtime_service(
+        library,
+        index_path,
+        workspace_root=Path(args.workspace).resolve(),
+        model=args.model,
+        reasoning_effort=args.reasoning_effort,
+        timeout_seconds=args.timeout,
+        executable=args.codex_executable,
+    )
+
+
+def _runtime_failure(exc: Exception) -> int:
+    if isinstance(exc, RuntimeOrchestratorError):
+        _print_yaml(exc.as_dict())
+    else:
+        _print_yaml({"runtime_error": {"code": "RUNTIME_TRANSACTION_FAILED", "stage": "runtime", "task_id": None, "attempt": None, "retryable": False, "message": str(exc), "source_ids": [], "details": {}}})
+    return 1
+
+
+def command_runtime_start(args: argparse.Namespace) -> int:
+    try:
+        request = _planning_request_from_args(args)
+        if args.task_id:
+            request["request_id"] = args.task_id
+            request["task_id"] = args.task_id
+        result = _runtime_service(args).start(
+            request,
+            run_id=args.run_id,
+            executor={"provider": "codex", "model": args.model, "reasoning_effort": args.reasoning_effort},
+        )
+    except Exception as exc:
+        return _runtime_failure(exc)
+    _print_yaml(result)
+    return 0
+
+
+def command_runtime_resume(args: argparse.Namespace) -> int:
+    try:
+        result = _runtime_service(args).resume(args.task_id, story_id=args.story_id)
+    except Exception as exc:
+        return _runtime_failure(exc)
+    _print_yaml(result)
+    return 0
+
+
+def command_runtime_retry(args: argparse.Namespace) -> int:
+    try:
+        result = _runtime_service(args).retry(args.task_id, stage=args.stage, story_id=args.story_id)
+    except Exception as exc:
+        return _runtime_failure(exc)
+    _print_yaml(result)
+    return 0
+
+
+def command_runtime_authorize_revision(args: argparse.Namespace) -> int:
+    try:
+        result = _runtime_service(args).authorize_revision(
+            args.task_id,
+            authorized_action_ids=args.action_id,
+            story_id=args.story_id,
+        )
+    except Exception as exc:
+        return _runtime_failure(exc)
+    _print_yaml(result)
+    return 0
+
+
+def command_runtime_approve(args: argparse.Namespace) -> int:
+    try:
+        result = _runtime_service(args).approve(
+            args.task_id,
+            draft_sha256=args.draft_sha256,
+            story_id=args.story_id,
+        )
+    except Exception as exc:
+        return _runtime_failure(exc)
+    _print_yaml(result)
+    return 0
+
+
+def _state_delta_from_args(args: argparse.Namespace) -> dict[str, object] | None:
+    path_value = getattr(args, "state_delta_proposal", None)
+    if not path_value:
+        return None
+    import yaml
+    path = Path(path_value).resolve()
+    value = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(value, dict):
+        raise ValueError("state delta proposal must be a YAML mapping")
+    return value
+
+
+def command_runtime_writeback_dry_run(args: argparse.Namespace) -> int:
+    try:
+        result = _runtime_service(args).writeback_dry_run(
+            args.task_id,
+            story_id=args.story_id,
+            state_delta_proposal=_state_delta_from_args(args),
+        )
+    except Exception as exc:
+        return _runtime_failure(exc)
+    _print_yaml(result)
+    return 0
+
+
+def command_runtime_writeback(args: argparse.Namespace) -> int:
+    try:
+        result = _runtime_service(args).writeback(
+            args.task_id,
+            story_id=args.story_id,
+            state_delta_proposal=_state_delta_from_args(args),
+        )
+    except Exception as exc:
+        return _runtime_failure(exc)
+    _print_yaml(result)
+    return 0
+
+
+def command_runtime_inspect(args: argparse.Namespace) -> int:
+    try:
+        result = _runtime_service(args).inspect(args.task_id, story_id=args.story_id)
+    except Exception as exc:
+        return _runtime_failure(exc)
+    _print_yaml(result)
+    return 0
+
+
+def command_runtime_list(args: argparse.Namespace) -> int:
+    try:
+        result = _runtime_service(args).list(story_id=args.story, status=args.status)
+    except Exception as exc:
+        return _runtime_failure(exc)
+    _print_yaml(result)
+    return 0
+
+
+def command_runtime_cancel(args: argparse.Namespace) -> int:
+    try:
+        result = _runtime_service(args).cancel(args.task_id, story_id=args.story_id)
+    except Exception as exc:
+        return _runtime_failure(exc)
+    _print_yaml(result)
+    return 0
+
+
+def command_runtime_cleanup(args: argparse.Namespace) -> int:
+    try:
+        result = _runtime_service(args).cleanup(
+            story_id=args.story,
+            older_than_seconds=args.older_than_seconds,
+            dry_run=not args.apply,
+        )
+    except Exception as exc:
+        return _runtime_failure(exc)
+    _print_yaml(result)
+    return 0
+
+
 def _generator_failure(exc: Exception) -> int:
     if isinstance(exc, GeneratorPipelineError):
         _print_yaml(exc.as_dict())
@@ -588,6 +750,14 @@ def _add_planning_request_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--user-request", default="按当前大纲建立生成计划")
 
 
+def _add_runtime_executor_arguments(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--workspace", default=str(Path(__file__).resolve().parents[1]))
+    parser.add_argument("--model", default="gpt-5.6-sol")
+    parser.add_argument("--reasoning-effort", default="high", choices=("low", "medium", "high", "xhigh", "max", "ultra"))
+    parser.add_argument("--timeout", type=int, default=900)
+    parser.add_argument("--codex-executable")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="小说生成 RAG 管理工具")
     parser.add_argument("--library", default=str(LIBRARY_ROOT), help="知识库根目录")
@@ -719,6 +889,65 @@ def build_parser() -> argparse.ArgumentParser:
     audit_revision = audit_commands.add_parser("build-revision-plan", help="Build a plan-only revision plan from stored report")
     audit_revision.add_argument("--story-id", required=True)
     audit_revision.set_defaults(func=command_audit_build_revision_plan)
+    runtime = subparsers.add_parser("runtime", help="Transactional Runtime Orchestrator")
+    runtime_commands = runtime.add_subparsers(dest="runtime_command", required=True)
+    runtime_start = runtime_commands.add_parser("start", help="Create and run a Runtime task to STOP_BEFORE_REVISION")
+    _add_planning_request_arguments(runtime_start)
+    _add_runtime_executor_arguments(runtime_start)
+    runtime_start.add_argument("--task-id")
+    runtime_start.add_argument("--run-id")
+    runtime_start.set_defaults(func=command_runtime_start)
+    for name, command, help_text in (
+        ("resume", command_runtime_resume, "Resume from the latest validated checkpoint"),
+        ("inspect", command_runtime_inspect, "Read-only task inspection"),
+        ("cancel", command_runtime_cancel, "Cancel a non-terminal task"),
+    ):
+        child = runtime_commands.add_parser(name, help=help_text)
+        child.add_argument("task_id")
+        child.add_argument("--story-id")
+        _add_runtime_executor_arguments(child)
+        child.set_defaults(func=command)
+    runtime_retry = runtime_commands.add_parser("retry", help="Retry the current failed stage")
+    runtime_retry.add_argument("task_id")
+    runtime_retry.add_argument("--stage", required=True, choices=tuple(STAGE_REGISTRY))
+    runtime_retry.add_argument("--story-id")
+    _add_runtime_executor_arguments(runtime_retry)
+    runtime_retry.set_defaults(func=command_runtime_retry)
+    runtime_authorize = runtime_commands.add_parser("authorize-revision", help="Authorize selected local revision actions and run one Reviser/Re-Audit round")
+    runtime_authorize.add_argument("task_id")
+    runtime_authorize.add_argument("--story-id")
+    runtime_authorize.add_argument("--action-id", action="append", required=True)
+    _add_runtime_executor_arguments(runtime_authorize)
+    runtime_authorize.set_defaults(func=command_runtime_authorize_revision)
+    runtime_approve = runtime_commands.add_parser("approve", help="Approve one exact revised draft artifact hash")
+    runtime_approve.add_argument("task_id")
+    runtime_approve.add_argument("--story-id")
+    runtime_approve.add_argument("--draft-sha256", required=True)
+    _add_runtime_executor_arguments(runtime_approve)
+    runtime_approve.set_defaults(func=command_runtime_approve)
+    runtime_dry_run = runtime_commands.add_parser("writeback-dry-run", help="Prepare, preview, and validate a production writeback without mutation")
+    runtime_dry_run.add_argument("task_id")
+    runtime_dry_run.add_argument("--story-id")
+    runtime_dry_run.add_argument("--state-delta-proposal")
+    _add_runtime_executor_arguments(runtime_dry_run)
+    runtime_dry_run.set_defaults(func=command_runtime_writeback_dry_run)
+    runtime_writeback = runtime_commands.add_parser("writeback", help="Commit an approved and validated canonical writeback transaction")
+    runtime_writeback.add_argument("task_id")
+    runtime_writeback.add_argument("--story-id")
+    runtime_writeback.add_argument("--state-delta-proposal")
+    _add_runtime_executor_arguments(runtime_writeback)
+    runtime_writeback.set_defaults(func=command_runtime_writeback)
+    runtime_list = runtime_commands.add_parser("list", help="List Runtime tasks")
+    runtime_list.add_argument("--story")
+    runtime_list.add_argument("--status", choices=tuple(state.value for state in RuntimeState))
+    _add_runtime_executor_arguments(runtime_list)
+    runtime_list.set_defaults(func=command_runtime_list)
+    runtime_cleanup = runtime_commands.add_parser("cleanup", help="Inspect or clean uncommitted Runtime temporaries")
+    runtime_cleanup.add_argument("--story")
+    runtime_cleanup.add_argument("--older-than-seconds", type=int)
+    runtime_cleanup.add_argument("--apply", action="store_true", help="Apply temporary-file cleanup; default is dry-run")
+    _add_runtime_executor_arguments(runtime_cleanup)
+    runtime_cleanup.set_defaults(func=command_runtime_cleanup)
     return parser
 
 

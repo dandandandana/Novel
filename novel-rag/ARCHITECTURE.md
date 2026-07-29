@@ -187,6 +187,8 @@ stage_output
 
 `draft_coverage.nodes` 按 `generation_plan.scenes[].nodes[].node_id` 原序逐一对应。span 使用 Python 字符偏移：零起点、右端不含；一个节点可有多个不重叠 span。merge 节点用 `status: merged + merge_with` 表示，并与目标共享相同 span；`merge_with` 必须保持规划中的原始形状（当前规划为字符串列表，兼容旧标量/null）。compressed 节点使用短 span；C 节点只能 `omitted/forbidden` 且没有 span。`actual_size` 是各 span 的 `end-start` 之和。Skeleton 与 Rendering 共用此 schema；Rendering 的 `inherited_from_skeleton` 是完整已验证 Skeleton coverage 的稳定 JSON 哈希，该精确值由合同提供，并保持节点身份、importance、treatment、merge、authorization 和 disposition 不变。
 
+merge/compress 预算由 `generator_coverage.effective_node_budget` 单一计算：`compression_ratio=0.85`，`effective_max_chars=floor(planned_chars × compression_ratio)`。`planned_chars`、`compression_ratio`、`effective_max_chars` 同时进入 generation/runtime coverage budget；Prompt 逐节点给出实际整数上限，Validator 调用同一函数，不另存一份阈值。
+
 模型响应首先原样保存，然后依次执行：
 
 ```text
@@ -265,6 +267,58 @@ audit-stage.yaml
 
 通过和阻断报告都可以保留，但阻断报告只能标记 `release_blocked`。阶段始终以 `revision_executed: false`、`STOP_BEFORE_REVISION` 停止，不覆盖 `rendered-draft.md`，不索引 runtime，也不写 History、State、Outline、Canon 或数据库。
 
+## Runtime Orchestrator Foundation
+
+Core Pipeline 与 Runtime Orchestrator 是两层职责：Pipeline 决定一个 stage 做什么，并由各模块的正式 validator 决定产物是否合法；Runtime 只决定何时调用 stage、保存哪些产物、下一步是否合法、失败后在哪里停止以及从哪个 checkpoint 恢复。Runtime 不复制 Ruler、Judgment、Generator 或 Audit 的业务 schema，也不参与小说语义判断。
+
+统一链路为：
+
+```text
+Runtime Request → Task → Planning
+→ Ruler → execution_contract validator
+→ Judgment → generation_plan validator
+→ Skeleton → coverage + skeleton validators
+→ Rendering → coverage + rendering validators
+→ Audit → audit_report validator
+→ Revision Plan validator
+→ STOP_BEFORE_REVISION
+```
+
+显式状态定义在 `novel_rag.runtime.RuntimeState`，合法边由 `SUCCESS_TRANSITIONS` 单点注册。任何 validated 状态都必须携带对应正式 validator 的 PASS 结果；Runtime 不允许跨阶段跳转。生成阶段先停在 `STOP_BEFORE_REVISION`；显式授权后可进入一次 Reviser/Re-Audit，并停在 `AWAITING_USER_APPROVAL`。只有绑定 exact revised-draft artifact SHA-256 的正式 approval 才能继续，经 `USER_APPROVED → WRITEBACK_PREPARING → WRITEBACK_PREPARED → WRITEBACK_VALIDATING → WRITEBACK_VALIDATED → WRITEBACK_COMMITTING → WRITEBACK_COMMITTED` 到达生产成功终态。
+
+Runtime task 位于现有故事 runtime 内，不建立第二套资料库：
+
+```text
+stories/<story_id>/runtime/
+├── current-task/                 # 兼容现有已验证 Pipeline layout
+└── tasks/<task_id>/              # 统一事务 task
+    ├── task.yaml                 # 唯一 commit pointer / 权威 manifest
+    ├── artifacts.yaml            # 由 manifest 派生，可恢复
+    ├── lock.yaml
+    ├── cancel-request.yaml
+    ├── checkpoints/
+    ├── attempts/<stage>/attempt-NN/
+    ├── artifacts/<stage>/attempt-NN/
+    ├── logs/
+    └── errors/
+```
+
+Artifact identity 绑定 `relative path + sha256 + stage + 完整 task identity`；完整 identity 至少含 `story_id + timeline_id + task_id`。文件存在不等于可复用。只有正式 validator 通过的 artifact 才能进入 checkpoint；resume 会重新验证 identity、hash、validator result 和上游依赖。Retry 只运行当前 FAILED stage，创建新 attempt，且上游 hash 改变时返回 `RUNTIME_RETRY_DEPENDENCY_CHANGED`。
+
+`task.yaml` 是事务的最终 commit pointer。stage 输出先写不可变 attempt/artifact 文件并 fsync，再验证、计算 hash、写 checkpoint 和派生 registry，最后原子替换 manifest。崩溃时未被 manifest 引用的临时或半成品不会成为 validated state；恢复以最后合法 checkpoint 为准。每个 task 使用本机 O_EXCL 锁，记录 owner、pid、host 与 acquired time；Windows 通过只读进程句柄判断 stale lock，不使用可能终止进程的 `os.kill(pid, 0)`。
+
+正常阶段与 commit 完成后均设置：
+
+```yaml
+safety:
+  production_write_allowed: false
+  runtime_index_allowed: false
+```
+
+只有 `WRITEBACK_VALIDATED → WRITEBACK_COMMITTING` 的事务窗口会发放 scoped production capability；它同时绑定 `transaction_id`、精确 target 列表和 expected-before hashes，commit 或 rollback 后立即失效。该权限不是全局开关。
+
+Runtime path 不属于可索引文档目录。stage 前后继续复用现有 production snapshot guard，任何 History、Character State、World State、Outline、Canon、feedback 或隔离索引变化都会失败。Inspect/List 是纯只读；cleanup 默认 dry-run，且不会删除 validated checkpoint、raw response 或最终 task manifest。
+
 ## 新建小说
 
 ```powershell
@@ -306,3 +360,5 @@ novel-rag create-story <story_id> --title "作品名"
 - 模块映射只能指向本小说系统覆盖或共享系统文档。
 - `document_id` 在当前加载范围内必须唯一。
 - 任一校验错误都会阻止索引更新。
+- Runtime approval、state delta、writeback plan/preview/journal/verification/report 永不进入 production index。
+- Canonical writeback 必须 index-last；任何 required operation 失败都按 journal 逆序恢复并验证 before manifest。

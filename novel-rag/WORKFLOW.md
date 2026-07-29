@@ -197,6 +197,8 @@ canonicalization 只允许显式别名、单 span 转 list、空 list、计数�
 
 span 是零起点、右开区间的 Python 字符范围。每个 plan node 恰有一条 disposition；merge 节点与目标共享 span，且 `merge_with` 保持 generation plan 的原始列表/旧标量形状；C 节点没有 span。coverage 绑定精确 draft hash，正文任何变化都会令 coverage 失效。Rendering 继承 Skeleton 节点身份，只能更新合法 span 和长度，不能改变 importance/treatment/merge/authorization，不能使 B/C 膨胀或回流。Rendering 的 `inherited_from_skeleton` 是必填字段，精确等于完整已验证 Skeleton coverage 的稳定 JSON 哈希；权威 prompt 和 repair 输入直接提供该值，不能以 Skeleton 正文哈希代替。
 
+merge/compress 节点的预算不是隐含阈值：统一预算函数以十进制定点计算 `effective_max_chars=floor(planned_chars × 0.85)`。coverage budget 必须同时携带 `planned_chars`、`compression_ratio`、`effective_max_chars`；真实 Prompt 直接列出每个节点的整数上限，Validator 读取同一函数结果。不得在 Prompt、Validator 或测试中另行复制 0.85 规则。
+
 若 coverage 首次失败且错误可修复，系统调用一次：
 
 ```text
@@ -272,6 +274,87 @@ python scripts\verify_multi_story_isolation.py
 ```
 
 测试报告必须区分 static、deterministic fake 与 real semantic execution。静态与 fake 通过不等于文学语义通过；当前真实 executor 不可用时，真实语义 Audit 保持 blocked。
+
+## Runtime：统一事务启动、恢复与检查
+
+Pipeline 命令仍可单独用于开发和 validator 验证；正常的统一运行由 Runtime Service 调度。CLI 只解析参数并调用 service，不包含状态机分支。
+
+### 启动
+
+```powershell
+python -m novel_rag.cli runtime start `
+  --story-id <story_id> --timeline-id main `
+  --volume 4 --chapter 18 `
+  --task-id <unique_task_id> --run-id <unique_run_id> `
+  --task-type chapter_generation `
+  --scene-type dialogue --scene-type relationship `
+  --target-length 4000 `
+  --model gpt-5.6-sol --reasoning-effort high
+```
+
+`start` 创建唯一 task，按 deterministic state machine 自动运行现有 stage，并在首个失败处持久化统一 error envelope。成功时只到 `STOP_BEFORE_REVISION`；不会执行 Reviser 或回写。相同 task_id 再次 start 返回 `RUNTIME_TASK_ALREADY_EXISTS`，不会创建第二份 task。
+
+### Resume 与 Retry
+
+```powershell
+python -m novel_rag.cli runtime resume <task_id> --story-id <story_id>
+python -m novel_rag.cli runtime retry <task_id> --story-id <story_id> --stage audit
+```
+
+Resume 从最新 validated checkpoint 自动选择下一阶段，不把 FAILED 当作 resume；FAILED 必须显式 retry。Retry 只允许当前失败 stage，上游 checkpoint identity/hash 改变即拒绝，旧 attempt 永不覆盖。对 `STOP_BEFORE_REVISION` 执行 resume 是严格 no-op：零模型调用、零语义文件变化，并返回 `already_at_terminal_boundary`。
+
+### Inspect、List、Cancel、Cleanup
+
+```powershell
+python -m novel_rag.cli runtime inspect <task_id> --story-id <story_id>
+python -m novel_rag.cli runtime list --story <story_id> --status FAILED
+python -m novel_rag.cli runtime cancel <task_id> --story-id <story_id>
+python -m novel_rag.cli runtime cleanup --story <story_id>
+# 只有明确要求清理未提交临时文件时才加 --apply
+```
+
+Inspect 显示 identity、状态、当前 stage、最新 checkpoint、attempt 数、artifact path/hash、最后错误、stop reason 和生产写权限，不调用模型。List 支持 story/status 过滤。Cancel 保留 artifact、checkpoint、日志和 raw response；若 orchestrator 正持有锁，会写入 cancel request，并在下一个确定性边界转为 `CANCELLED`。Cancel 后默认不能 resume。Cleanup 默认 dry-run，第一版只识别 FAILED/CANCELLED task 的未提交临时文件，绝不进入 Canon、History、State、Outline 或 production indexes。
+
+### Runtime 验证
+
+```powershell
+python -m pytest `
+  tests\test_runtime_state_machine.py `
+  tests\test_runtime_artifacts.py `
+  tests\test_runtime_checkpoint.py `
+  tests\test_runtime_resume.py `
+  tests\test_runtime_retry.py `
+  tests\test_runtime_transaction.py `
+  tests\test_runtime_lock.py `
+  tests\test_runtime_cancel.py `
+  tests\test_runtime_isolation.py `
+  tests\test_runtime_cli.py `
+  tests\test_runtime_pipeline.py -q
+```
+
+单测使用 deterministic fake；`test_runtime_pipeline.py` 额外通过 Existing Pipeline adapter 调用正式 Planning、Generator 与 Audit validators。真实 Runtime E2E 只使用新的 task_id/run_id 执行一次，已有 real-11/12/13 只作为证据，不修改。
+
+### Approval 与 Canonical Writeback
+
+Reviser/Re-Audit 通过后，Runtime 停在 `AWAITING_USER_APPROVAL`。聊天语义、文件名和“最新 draft”都不能授权生产写回；必须运行：
+
+```powershell
+python -m novel_rag.cli runtime approve <task_id> `
+  --story-id <story_id> `
+  --draft-sha256 <exact_revised_draft_artifact_sha256>
+
+python -m novel_rag.cli runtime writeback-dry-run <task_id> `
+  --story-id <story_id> `
+  --state-delta-proposal <optional-reviewed-proposal.yaml>
+
+python -m novel_rag.cli runtime writeback <task_id> --story-id <story_id>
+```
+
+Approval 同时绑定 revised draft、revision plan、Re-Audit report 和 authorized action IDs。dry-run 固定零模型调用、零生产 mutation，生成 state-delta validation、writeback plan、preview 和 validation。commit 前重新验证 approval freshness、Re-Audit release、production manifest、逐目标 CAS、路径白名单、delete 禁令、rollback 完整性和 index-last 顺序。
+
+多文件提交先在 task 的 `writeback-transactions/<transaction_id>/` 构造 after-images、备份和 journal，再按 canonical prose、History、Character State、World State、Outline completion metadata、production index 的唯一顺序提交。崩溃恢复依据 journal 和实际 hashes 决定安全继续或完整 rollback；成功事务的重复 `resume`/`writeback` 返回 `already_committed`，零模型调用、零 mutation、零重复事件。
+
+GUI approval、多人审批、distributed/cloud transaction、streaming Writeback、自动二次 Reviser、后台队列、分布式 worker 和并行模型 stage 仍是明确的未来边界。
 
 ## 进入正式库的前置条件
 

@@ -4,6 +4,7 @@ import copy
 import hashlib
 import json
 from dataclasses import dataclass
+from decimal import Decimal, ROUND_FLOOR
 from typing import Any, Literal, Mapping, Sequence
 
 import yaml
@@ -28,6 +29,20 @@ AUTHORIZATION_ENUM = (
     "compression_only",
     "omit_only",
 )
+
+COMPRESSION_TREATMENTS = frozenset(("compress", "merge"))
+COMPRESSION_RATIO = Decimal("0.85")
+NON_COMPRESSION_RATIO = Decimal("1.00")
+BUDGET_ROUNDING_MODE = "floor"
+
+# These are separate policies even while their current numeric values match.
+# Keeping the names distinct prevents a future change to one policy from
+# silently changing another.  All integer caps are produced by the helpers
+# below so Prompt and validators never reimplement the arithmetic.
+B_PLANNED_GROWTH_RATIO = Decimal("1.10")
+RENDERING_B_RELATIVE_GROWTH_RATIO = Decimal("1.10")
+RENDERING_MERGE_COMPRESS_RELATIVE_GROWTH_RATIO = Decimal("1.10")
+RENDERING_PRESERVE_ONLY_A_RELATIVE_GROWTH_RATIO = Decimal("1.12")
 
 ROOT_REQUIRED_FIELDS = (
     "contract_version",
@@ -159,13 +174,136 @@ def planned_chars(generator_input: Mapping[str, Any]) -> dict[str, int]:
     return result
 
 
+def effective_node_budget(planned: int, treatment: Any) -> dict[str, Any]:
+    """Return the single authoritative per-node compression budget.
+
+    Character limits are integers.  The effective cap is always rounded down
+    so prompt, runtime payloads, and validation cannot disagree at a fractional
+    boundary (for example 104 * 0.85 = 88.4 becomes 88).
+    """
+    planned_value = max(0, int(planned))
+    ratio = COMPRESSION_RATIO if str(treatment) in COMPRESSION_TREATMENTS else NON_COMPRESSION_RATIO
+    effective = int((Decimal(planned_value) * ratio).to_integral_value(rounding=ROUND_FLOOR))
+    return {
+        "planned_chars": planned_value,
+        "compression_ratio": float(ratio),
+        "effective_max_chars": effective,
+    }
+
+
 def expected_budget(generator_input: Mapping[str, Any], node: Mapping[str, Any]) -> dict[str, Any]:
     node_id = str(node.get("node_id"))
+    budget = effective_node_budget(
+        planned_chars(generator_input).get(node_id, 0),
+        node.get("treatment"),
+    )
     return {
-        "planned_chars": planned_chars(generator_input).get(node_id, 0),
+        **budget,
         "max_sentences": node.get("max_sentences"),
         "max_paragraphs": node.get("max_paragraphs"),
         "relative_weight": node.get("relative_weight"),
+    }
+
+
+def _floor_growth_cap(baseline: int, ratio: Decimal) -> int:
+    return int((Decimal(max(0, int(baseline))) * ratio).to_integral_value(rounding=ROUND_FLOOR))
+
+
+def compute_planned_node_budget(
+    *,
+    importance: Any,
+    treatment: Any,
+    planned_chars: int,
+    effective_max_chars: int,
+) -> dict[str, Any]:
+    """Return the authoritative plan-relative enforcement budget.
+
+    The B/planned rule and the compression rule are independent policies.
+    They happen to overlap for a B compress/merge node, so the effective cap
+    is the minimum of every policy that actually applies.
+    """
+
+    importance_value = str(importance)
+    treatment_value = str(treatment)
+    planned_value = max(0, int(planned_chars))
+    effective_value = max(0, int(effective_max_chars))
+    b_applies = importance_value == "B"
+    compression_applies = treatment_value in COMPRESSION_TREATMENTS
+    b_max = _floor_growth_cap(planned_value, B_PLANNED_GROWTH_RATIO) if b_applies else None
+    caps = [value for value in (
+        effective_value if compression_applies else None,
+        b_max,
+    ) if value is not None]
+    return {
+        "planned_chars": planned_value,
+        "effective_max_chars": effective_value,
+        "compression_budget_applies": compression_applies,
+        "b_planned_growth_ratio": float(B_PLANNED_GROWTH_RATIO) if b_applies else None,
+        "b_planned_growth_max_chars": b_max,
+        "planned_effective_max_chars": min(caps) if caps else None,
+        "rounding_mode": BUDGET_ROUNDING_MODE,
+    }
+
+
+def compute_rendering_node_budget(
+    *,
+    importance: Any,
+    treatment: Any,
+    planned_chars: int,
+    effective_max_chars: int,
+    skeleton_actual_size: int | None,
+    authorization: Any = None,
+) -> dict[str, Any]:
+    """Return the single authoritative Rendering growth budget contract.
+
+    Relative-growth policies remain independently named.  The summarized
+    rendering_growth_ratio/relative_growth_max_chars pair represents the
+    tightest applicable relative policy, while rendering_growth_constraints
+    preserves every policy for diagnostics and Prompt transparency.
+    """
+
+    planned_budget = compute_planned_node_budget(
+        importance=importance,
+        treatment=treatment,
+        planned_chars=planned_chars,
+        effective_max_chars=effective_max_chars,
+    )
+    importance_value = str(importance)
+    treatment_value = str(treatment)
+    authorization_value = str(authorization)
+    baseline = None if skeleton_actual_size is None else max(0, int(skeleton_actual_size))
+    policies: list[tuple[str, Decimal]] = []
+    if importance_value == "B":
+        policies.append(("b_importance", RENDERING_B_RELATIVE_GROWTH_RATIO))
+    if treatment_value in COMPRESSION_TREATMENTS:
+        policies.append(("merge_compress", RENDERING_MERGE_COMPRESS_RELATIVE_GROWTH_RATIO))
+    if importance_value == "A" and authorization_value == "preserve_only":
+        policies.append(("a_preserve_only", RENDERING_PRESERVE_ONLY_A_RELATIVE_GROWTH_RATIO))
+    constraints = [
+        {
+            "policy": policy,
+            "ratio": float(ratio),
+            "max_chars": None if baseline is None else _floor_growth_cap(max(1, baseline), ratio),
+        }
+        for policy, ratio in policies
+    ]
+    complete_constraints = [row for row in constraints if row["max_chars"] is not None]
+    tightest = min(complete_constraints, key=lambda row: (int(row["max_chars"]), str(row["policy"]))) if complete_constraints else None
+    relative_max = int(tightest["max_chars"]) if tightest is not None else None
+    caps = [
+        value for value in (
+            planned_budget["planned_effective_max_chars"],
+            relative_max,
+        ) if value is not None
+    ]
+    return {
+        **planned_budget,
+        "skeleton_actual_size": baseline,
+        "rendering_growth_constraints": constraints,
+        "rendering_growth_ratio": float(tightest["ratio"]) if tightest is not None else None,
+        "relative_growth_max_chars": relative_max,
+        "rendering_effective_max_chars": min(caps) if caps else None,
+        "instruction": "rendered coverage actual_size must not exceed rendering_effective_max_chars",
     }
 
 
@@ -187,7 +325,14 @@ def coverage_contract_facts() -> dict[str, Any]:
         "coverage_disposition_enum": list(COVERAGE_STATUSES),
         "span_representation": {"type": "character_range", "base": "character", "indexing": "zero_based", "end": "exclusive"},
         "merge_rules": "copy merge_with exactly from generation_plan (active shape is an ordered string list; legacy scalar/null remains valid); merged rows share identical output_spans with every named target",
-        "compression_rules": "status=compressed; span must be non-empty and remain within the plan budget",
+        "compression_rules": {
+            "treatments": sorted(COMPRESSION_TREATMENTS),
+            "compression_ratio": float(COMPRESSION_RATIO),
+            "effective_max_chars_formula": "floor(planned_chars * compression_ratio)",
+            "rounding_mode": BUDGET_ROUNDING_MODE,
+            "enforcement": "merge/compress actual_size must be <= effective_max_chars",
+            "source": "novel_rag.generator_coverage.effective_node_budget",
+        },
         "c_node_rules": "status is omitted or forbidden and output_spans is empty",
         "authorization_rules": "copied exactly from the validated generation_plan-derived authorization",
         "multiple_spans_per_node": True,
@@ -224,10 +369,15 @@ def draft_coverage_schema(*, stage: str | None = None) -> dict[str, Any]:
             "actual_size": {"type": "integer", "minimum": 0},
             "budget": {
                 "type": "object",
-                "required": ["planned_chars", "max_sentences", "max_paragraphs", "relative_weight"],
+                "required": [
+                    "planned_chars", "compression_ratio", "effective_max_chars",
+                    "max_sentences", "max_paragraphs", "relative_weight",
+                ],
                 "additionalProperties": False,
                 "properties": {
                     "planned_chars": {"type": "integer", "minimum": 0},
+                    "compression_ratio": {"type": "number", "minimum": 0, "maximum": 1},
+                    "effective_max_chars": {"type": "integer", "minimum": 0},
                     "max_sentences": {"type": ["integer", "null"]},
                     "max_paragraphs": {"type": ["integer", "null"]},
                     "relative_weight": {"type": ["integer", "number"]},
@@ -636,21 +786,53 @@ def coverage_contract_payload(
     skeleton_coverage: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     nodes = flatten_plan_nodes(generator_input.get("generation_plan", {}))
+    skeleton_rows = {
+        str(row.get("plan_node_id")): row
+        for row in (skeleton_coverage or {}).get("nodes", [])
+        if isinstance(row, Mapping)
+    }
+    plan_rows: list[dict[str, Any]] = []
+    for node in nodes:
+        budget = expected_budget(generator_input, node)
+        row = {
+            "plan_node_id": node.get("node_id"),
+            "outline_node_ids": [str(node.get("source_event_id"))],
+            "importance": node.get("importance"),
+            "treatment": node.get("treatment"),
+            "merge_with": node.get("merge_with"),
+            "authorization": expected_authorization(node),
+            "budget": budget,
+        }
+        # The stored generator_input contract is stage-neutral and remains
+        # byte/semantic compatible with already validated Skeleton artifacts.
+        # Stage-specific enforcement is added only to the real Prompt contract.
+        if stage == "skeleton":
+            row["planned_budget_contract"] = compute_planned_node_budget(
+                importance=node.get("importance"),
+                treatment=node.get("treatment"),
+                planned_chars=int(budget["planned_chars"]),
+                effective_max_chars=int(budget["effective_max_chars"]),
+            )
+        elif stage == "rendering":
+            node_id = str(node.get("node_id"))
+            skeleton_row = skeleton_rows.get(node_id)
+            row["rendering_budget_contract"] = compute_rendering_node_budget(
+                importance=node.get("importance"),
+                treatment=node.get("treatment"),
+                planned_chars=int(budget["planned_chars"]),
+                effective_max_chars=int(budget["effective_max_chars"]),
+                skeleton_actual_size=(
+                    int(skeleton_row.get("actual_size", 0) or 0)
+                    if skeleton_row is not None
+                    else None
+                ),
+                authorization=expected_authorization(node),
+            )
+        plan_rows.append(row)
     payload = {
         "facts": coverage_contract_facts(),
         "schema": draft_coverage_schema(stage=stage),
-        "plan_nodes": [
-            {
-                "plan_node_id": node.get("node_id"),
-                "outline_node_ids": [str(node.get("source_event_id"))],
-                "importance": node.get("importance"),
-                "treatment": node.get("treatment"),
-                "merge_with": node.get("merge_with"),
-                "authorization": expected_authorization(node),
-                "budget": expected_budget(generator_input, node),
-            }
-            for node in nodes
-        ],
+        "plan_nodes": plan_rows,
     }
     if stage is not None:
         payload["expected_stage_root"] = {"stage": stage}
@@ -728,8 +910,18 @@ def render_coverage_prompt_contract(
             "compute zero-based end-exclusive Python character spans after finalizing content",
             "compute actual_size from spans and draft_hash from the exact content",
             "C nodes have no spans; merged nodes share spans with merge_with",
+            "for each merge/compress node, actual_size must be <= that node's listed budget.effective_max_chars",
         ],
     }
+    if protocol_stage == "skeleton":
+        contract["self_check"].append(
+            "for each node with non-null planned_budget_contract.planned_effective_max_chars, actual_size must not exceed that exact integer cap"
+        )
+    else:
+        contract["self_check"].extend([
+            "for each node with non-null rendering_budget_contract.rendering_effective_max_chars, actual_size must not exceed that exact integer cap",
+            "never recalculate a growth limit; use the listed rendering_effective_max_chars produced by the authoritative contract",
+        ])
     return "AUTHORITATIVE GENERATOR OUTPUT CONTRACT (do not invent aliases or enums):\n" + yaml.safe_dump(contract, allow_unicode=True, sort_keys=False, width=140)
 
 
@@ -765,6 +957,7 @@ def build_coverage_repair_input(
             "do not modify, rewrite, add to, or delete from immutable_draft",
             "do not redo Judgment or change generation_plan",
             "do not change importance, treatment, merge_with, compression, authorization, or node order",
+            "for each merge/compress node, actual_size must be <= authoritative_coverage_contract.plan_nodes[].budget.effective_max_chars",
             "map only text already present in immutable_draft",
             "never map every unrelated node to the whole draft",
             "if a required node is absent from the draft, set that node status to missing_in_draft with no span",

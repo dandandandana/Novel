@@ -6,11 +6,12 @@ import pytest
 
 from novel_rag.generator import (
     GeneratorPipelineError,
+    _budget_validation,
     _stable_hash,
     run_skeleton_stage,
     validate_skeleton,
 )
-from novel_rag.generator_coverage import coverage_contract_payload
+from novel_rag.generator_coverage import coverage_contract_payload, effective_node_budget
 
 from .generator_support import DeterministicGeneratorExecutor, build_generator_fixture_context
 
@@ -103,3 +104,51 @@ def test_skeleton_executor_malformed_output_fails_without_repair(tmp_path):
     with pytest.raises(GeneratorPipelineError) as caught:
         _output(modules, wrapper, "malformed")
     assert caught.value.code == "GENERATOR_SKELETON_INVALID"
+
+
+@pytest.mark.parametrize("actual_size", [91, 98])
+def test_compression_examples_over_effective_85_percent_are_rejected(actual_size):
+    node = {
+        "node_id": "compress-node",
+        "source_event_id": "compress-node",
+        "importance": "B",
+        "treatment": "compress",
+        "relative_weight": 1,
+    }
+    generator_input = {
+        "metadata": {"target_length": 104},
+        "generation_plan": {
+            "global_budget": {"target_length": 104},
+            "scenes": [{"scene_id": "scene", "nodes": [node]}],
+        },
+    }
+    coverage = {"nodes": [{"plan_node_id": "compress-node", "actual_size": actual_size}]}
+    report, errors, codes = _budget_validation(generator_input, coverage, stage="skeleton")
+    assert effective_node_budget(104, "compress")["effective_max_chars"] == 88
+    assert report["by_node"][0]["effective_max_chars"] == 88
+    assert report["by_node"][0]["status"] == "compressed_node_expanded"
+    assert errors == ["compress-node: merge/compress node exceeds its budget"]
+    assert codes["compress-node"] == "GENERATOR_BUDGET_VIOLATION"
+
+
+def test_compression_effective_floor_boundary_is_accepted():
+    node = {
+        "node_id": "compress-node",
+        "source_event_id": "compress-node",
+        "importance": "B",
+        "treatment": "merge",
+        "relative_weight": 1,
+    }
+    generator_input = {
+        "metadata": {"target_length": 104},
+        "generation_plan": {
+            "global_budget": {"target_length": 104},
+            "scenes": [{"scene_id": "scene", "nodes": [node]}],
+        },
+    }
+    coverage = {"nodes": [{"plan_node_id": "compress-node", "actual_size": 88}]}
+    report, errors, codes = _budget_validation(generator_input, coverage, stage="skeleton")
+    assert report["by_node"][0]["effective_max_chars"] == 88
+    assert report["by_node"][0]["status"] == "within_budget"
+    assert errors == []
+    assert codes == {}

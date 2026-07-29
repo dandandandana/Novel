@@ -1,0 +1,1759 @@
+schema_version: state-delta-proposal-v1.0
+task_id: legacy-overturned-world-fujimaru-main-v04-c020-return-correction-001
+story_id: overturned-world-fujimaru
+timeline_id: main
+source_draft_sha256: 822f9f73190665abd4b72bfedc391d7e1c9f74d110fbe0ae2b2aede5cfd24f21
+extraction:
+  executor: approved-legacy-prose-deterministic-adapter
+  model_calls: 0
+  intermediate_current_state_policy: defer-transient-current-state-to-final-contiguous-chapter
+history_events: []
+character_state_changes:
+- delta_id: correction-fujimaru-return-party
+  type: character_state
+  target: character-state/current/fujimaru-ritsuka.yaml
+  before:
+    metadata:
+      document_id: state-current-fujimaru-ritsuka-v1.4
+      story_id: overturned-world-fujimaru
+      timeline_id: main
+      document_type: character_state
+      title: 当前状态-藤丸立香
+      character_id: fujimaru-ritsuka
+      variant_id: fujimaru-ritsuka-main
+      snapshot_type: current
+      effective_at: volume-04-chapter-020
+      last_updated: '2026-07-29'
+      version: '1.4'
+      status: active
+      supersedes: state-current-fujimaru-ritsuka-v1.3
+      source_file: D:\Novel\outputs\第四卷_第18章_续写.txt; D:\Novel\outputs\第四卷_第19章_续写.txt; D:\Novel\outputs\第四卷_第20章_续写.txt
+    character_state:
+      current_position:
+        location: 迦勒底灵子转移筐体／医疗接收区
+        companions:
+        - 玛修·基列莱特
+        - 言峰士郎
+        - 千子村正
+        - 祁荒
+        - 吉尔伽美什
+        faction: 迦勒底
+      physical:
+        health: 重度消耗并带伤返回，保持清醒并立即组织救治
+        injuries:
+        - 脸侧旧伤再次裂开
+        - 右手失去全部令咒，只余三道苍白痕迹
+        - 掌心留有握持圣杯造成的出血与弧形压痕
+        fatigue: 连续维持撤离、回收圣杯与灵子转移后的极重度消耗
+        temporary_conditions: []
+        permanent_changes: []
+      mental:
+        dominant_emotions:
+        - 悲痛
+        - 克制
+        - 继续前进的决意
+        current_pressure:
+        - 杨浞生命与灵基信号丢失
+        - 多名归还者重伤
+        - 卫宫白仍在跨界斩线前牵制神琦灰
+        desires:
+        - 先救治所有归还同伴
+        - 继续后续旅程
+        fears: []
+        unresolved_conflicts: []
+        behavior_effects:
+        - 在确认日本特异点修复后压住悲痛，立即命令所有能行动者参与救治
+      knowledge:
+        known:
+        - 神琦灰以白桦木法杖跨界袭击并试图夺取圣杯
+        - 终末人理圆满装置完成圣杯交接并以残躯维持撤离
+        - 杨浞拒绝所有只保全自己的活路并留在炮线前
+        - 卫宫白跨界后以一剑压回神琦灰最强炮击
+        - 圣杯回收成功，日本特异点消失，人理基盘修复完成
+        unknown:
+        - 杨浞在信号丢失后的真实状态
+        - 卫宫白与神琦灰对峙的后续
+        - AE言峰士郎与阿尔托莉雅的后续选择
+        mistaken_beliefs: []
+        suspicions: []
+        secrets_held: []
+      goals:
+        immediate:
+        - 救治所有归还同伴
+        - 完成伤亡与失联确认
+        short_term:
+        - 整理日本特异点报告并准备下一段旅程
+        long_term:
+        - 继续修复后续特异点并跨越未来
+        priorities:
+        - 同伴生存
+        - 确认特异点异常
+        obstacles:
+        - 令咒耗尽
+        - 多人重伤
+        - 杨浞失联
+      relationships:
+      - target_character: mash-kyrielight
+        relationship_type: 前辈与后辈／御主与从者
+        trust: 高
+        dependence: 战斗与精神支援
+        hostility: 无
+        current_attitude: 将最后两道令咒中的一道作为英杰之帜交给玛修
+        unresolved_issues:
+        - 玛修左臂与武装伤势
+        recent_change: 英杰之帜改由玛修承载并完成终战正面对轰
+      abilities:
+        available:
+        - 降格术
+        - 英杰之帜
+        unavailable: []
+        newly_acquired: []
+        consumed_resources:
+        - 第三道也是最后一道令咒用于强化杨浞
+        active_costs:
+        - 令咒耗尽
+        - 重度疲劳与手部伤势
+      inventory:
+        carried: []
+        lost: []
+        damaged: []
+      narrative:
+        current_arc: 日本下篇结束：圣杯回收与人理修复完成
+        completed_changes:
+        - 以最后一道令咒强化杨浞
+        - 在四十八秒倒计时内完成圣杯回收
+        - 带领六名同行者返回迦勒底
+        - 确认日本特异点消失与人理基盘修复
+        unresolved_flags:
+        - 杨浞信号丢失
+        - 卫宫白与神琦灰仍在斩线两侧
+        - AE言峰士郎与阿尔托莉雅留在神琦灰一侧
+        active_promises: []
+        future_pressure:
+        - 日本篇的胜利以杨浞失联及新的终局敌对关系为代价
+  after:
+    metadata:
+      document_id: state-current-fujimaru-ritsuka-v1.4
+      story_id: overturned-world-fujimaru
+      timeline_id: main
+      document_type: character_state
+      title: 当前状态-藤丸立香
+      character_id: fujimaru-ritsuka
+      variant_id: fujimaru-ritsuka-main
+      snapshot_type: current
+      effective_at: volume-04-chapter-020
+      last_updated: '2026-07-29'
+      version: '1.4'
+      status: active
+      supersedes: state-current-fujimaru-ritsuka-v1.3
+      source_file: D:\Novel\outputs\第四卷_第18章_续写.txt; D:\Novel\outputs\第四卷_第19章_续写.txt; D:\Novel\outputs\第四卷_第20章_续写.txt
+    character_state:
+      current_position:
+        location: 迦勒底灵子转移筐体／医疗接收区
+        companions:
+        - 玛修·基列莱特
+        - 言峰士郎
+        - 吉尔伽美什
+        faction: 迦勒底
+      physical:
+        health: 重度消耗并带伤返回，保持清醒并立即组织救治
+        injuries:
+        - 脸侧旧伤再次裂开
+        - 右手失去全部令咒，只余三道苍白痕迹
+        - 掌心留有握持圣杯造成的出血与弧形压痕
+        fatigue: 连续维持撤离、回收圣杯与灵子转移后的极重度消耗
+        temporary_conditions: []
+        permanent_changes: []
+      mental:
+        dominant_emotions:
+        - 悲痛
+        - 克制
+        - 继续前进的决意
+        current_pressure:
+        - 杨浞生命与灵基信号丢失
+        - 千子村正与祁荒未进入回收坐标
+        - 多名归还者重伤
+        - 卫宫白仍在跨界斩线前牵制神琦灰
+        desires:
+        - 先救治所有归还同伴
+        - 继续后续旅程
+        fears: []
+        unresolved_conflicts: []
+        behavior_effects:
+        - 在确认日本特异点修复后压住悲痛，立即命令所有能行动者参与救治
+      knowledge:
+        known:
+        - 神琦灰以白桦木法杖跨界袭击并试图夺取圣杯
+        - 终末人理圆满装置完成圣杯交接并以残躯维持撤离
+        - 杨浞拒绝所有只保全自己的活路并留在炮线前
+        - 卫宫白跨界后以一剑压回神琦灰最强炮击
+        - 千子村正与祁荒没有进入灵子转移回收坐标
+        - 圣杯回收成功、日本特异点消失、人理基盘修复完成
+        unknown:
+        - 杨浞在信号丢失后的真实状态
+        - 千子村正与祁荒在金地修复后的去向
+        - 卫宫白与神琦灰对峙的后续
+        - AE言峰士郎与阿尔托莉雅的后续选择
+        mistaken_beliefs: []
+        suspicions: []
+        secrets_held: []
+      goals:
+        immediate:
+        - 救治所有归还同伴
+        - 确认杨浞、千子村正与祁荒的状态
+        short_term:
+        - 整理日本特异点报告并准备下一段旅程
+        long_term:
+        - 继续修复后续特异点并跨越未来
+        priorities:
+        - 同伴生存
+        - 确认特异点异常
+        obstacles:
+        - 令咒耗尽
+        - 多人重伤
+        - 杨浞失联
+        - 千子村正与祁荒未返回
+      relationships:
+      - target_character: mash-kyrielight
+        relationship_type: 前辈与后辈／御主与从者
+        trust: 高
+        dependence: 战斗与精神支援
+        hostility: 无
+        current_attitude: 将最后两道令咒中的一道作为英杰之帜交给玛修
+        unresolved_issues:
+        - 玛修左臂与武装伤势
+        recent_change: 英杰之帜改由玛修承载并完成终战正面对轰
+      abilities:
+        available:
+        - 降格术
+        - 英杰之帜
+        unavailable: []
+        newly_acquired: []
+        consumed_resources:
+        - 第三道也是最后一道令咒用于强化杨浞
+        active_costs:
+        - 令咒耗尽
+        - 重度疲劳与手部伤势
+      inventory:
+        carried: []
+        lost: []
+        damaged: []
+      narrative:
+        current_arc: 日本下篇结束：圣杯回收与人理修复完成
+        completed_changes:
+        - 以最后一道令咒强化杨浞
+        - 在四十八秒倒计时内完成圣杯回收
+        - 带领玛修、言峰士郎与吉尔伽美什返回迦勒底
+        - 确认日本特异点消失与人理基盘修复
+        unresolved_flags:
+        - 杨浞信号丢失
+        - 千子村正与祁荒未返回且去向未确认
+        - 卫宫白与神琦灰仍在斩线两侧
+        - AE言峰士郎与阿尔托莉雅留在神琦灰一侧
+        active_promises: []
+        future_pressure:
+        - 日本篇的胜利以杨浞失联及新的终局敌对关系为代价
+  expected_before_hash: f0d04e3250216672d153b30ab53cd853a20043575a78997a113bf39c002e6a49
+  operation: update
+  evidence_span:
+    start: 3927
+    end: 3975
+  evidence_text_hash: df1c49e9b7f8fa37428044001a2c6396f5d2a4d898f1d5e8034b9027f0678356
+  confidence: 1.0
+  required: true
+  requires_review: false
+- delta_id: correction-mash-return-party
+  type: character_state
+  target: character-state/current/mash-kyrielight.yaml
+  before:
+    metadata:
+      document_id: state-current-mash-kyrielight-v1.3
+      story_id: overturned-world-fujimaru
+      timeline_id: main
+      document_type: character_state
+      title: 当前状态-玛修·基列莱特
+      character_id: mash-kyrielight
+      variant_id: mash-kyrielight-main
+      snapshot_type: current
+      effective_at: volume-04-chapter-020
+      last_updated: '2026-07-29'
+      version: '1.3'
+      status: active
+      supersedes: state-current-mash-kyrielight-v1.2
+      source_file: D:\Novel\outputs\第四卷_第18章_续写.txt; D:\Novel\outputs\第四卷_第19章_续写.txt; D:\Novel\outputs\第四卷_第20章_续写.txt
+    character_state:
+      current_position:
+        location: 迦勒底灵子转移筐体／医疗接收区
+        companions:
+        - 藤丸立香
+        - 言峰士郎
+        - 千子村正
+        - 祁荒
+        - 吉尔伽美什
+        faction: 迦勒底
+      physical:
+        health: 重伤返回，仍保持对前辈的支撑与保护
+        injuries:
+        - 左肩与左臂重创，左臂仍无法使用
+        - 盾面与多功能武装在连续炮击中进一步变形受损
+        - 全身承受神琦灰炮击与撤离阵冲击
+        fatigue: 盾阵、撤离与灵子转移后的极重度消耗
+        temporary_conditions:
+        - 左臂暂时无法使用
+        permanent_changes: []
+      mental:
+        dominant_emotions:
+        - 担忧
+        - 悲痛
+        - 坚定
+        current_pressure:
+        - 前辈情绪与伤势
+        - 杨浞信号丢失
+        - 全员医疗救治
+        desires:
+        - 保护前辈
+        - 协助归还人员救治
+        fears: []
+        unresolved_conflicts: []
+        behavior_effects:
+        - 即使盾与身体都会裂，仍保持防线不退
+      knowledge:
+        known:
+        - 杨浞留在最后炮线并失去信号
+        - 圣杯回收和人理修复已经完成
+        - 伊耶那美作为本地神灵被归还原有时代
+        unknown:
+        - 杨浞真实状态
+        - 卫宫白与神琦灰对峙后续
+        mistaken_beliefs: []
+        suspicions: []
+        secrets_held: []
+      goals:
+        immediate:
+        - 接受治疗
+        - 协助前辈完成救治指挥
+        short_term:
+        - 修复左臂与盾牌
+        - 整理撤离记录
+        long_term:
+        - 修复特异点并返回正常人理
+        priorities:
+        - 同伴生存
+        - 确认特异点异常
+        obstacles:
+        - 左臂失去功能
+        - 武装受损
+        - 跨界异常
+      relationships:
+      - target_character: fujimaru-ritsuka
+        relationship_type: 后辈与前辈
+        trust: 高
+        dependence: 战斗协作
+        hostility: 无
+        current_attitude: 承接前辈交出的英杰之帜并完成使命
+        unresolved_issues: []
+        recent_change: 接受一道令咒所化的英杰之帜强化
+      abilities:
+        available:
+        - 圆桌之盾
+        - 多功能武装
+        - 追回明日的迦勒底利刃
+        unavailable: []
+        newly_acquired:
+        - 英杰之帜强化（持续时间未明确）
+        consumed_resources: []
+        active_costs:
+        - 左肩与左臂重创
+        - 多功能武装炮形态在对轰后炸开
+      inventory:
+        carried:
+        - 圆桌之盾／多功能武装
+        lost: []
+        damaged:
+        - 炮形态装甲与外骨骼受损
+      narrative:
+        current_arc: 日本下篇结束：返回迦勒底
+        completed_changes:
+        - 在神琦灰第一炮前继续承担盾阵核心
+        - 抱住立香进入灵子转移阵并一同返回
+        unresolved_flags:
+        - 左臂与武装修复
+        - 杨浞信号丢失
+        active_promises: []
+        future_pressure:
+        - 胜利后仍需在左臂无法使用的情况下承担保护职责
+  after:
+    metadata:
+      document_id: state-current-mash-kyrielight-v1.3
+      story_id: overturned-world-fujimaru
+      timeline_id: main
+      document_type: character_state
+      title: 当前状态-玛修·基列莱特
+      character_id: mash-kyrielight
+      variant_id: mash-kyrielight-main
+      snapshot_type: current
+      effective_at: volume-04-chapter-020
+      last_updated: '2026-07-29'
+      version: '1.3'
+      status: active
+      supersedes: state-current-mash-kyrielight-v1.2
+      source_file: D:\Novel\outputs\第四卷_第18章_续写.txt; D:\Novel\outputs\第四卷_第19章_续写.txt; D:\Novel\outputs\第四卷_第20章_续写.txt
+    character_state:
+      current_position:
+        location: 迦勒底灵子转移筐体／医疗接收区
+        companions:
+        - 藤丸立香
+        - 言峰士郎
+        - 吉尔伽美什
+        faction: 迦勒底
+      physical:
+        health: 重伤返回，仍保持对前辈的支撑与保护
+        injuries:
+        - 左肩与左臂重创，左臂仍无法使用
+        - 盾面与多功能武装在连续炮击中进一步变形受损
+        - 全身承受神琦灰炮击与撤离阵冲击
+        fatigue: 盾阵、撤离与灵子转移后的极重度消耗
+        temporary_conditions:
+        - 左臂暂时无法使用
+        permanent_changes: []
+      mental:
+        dominant_emotions:
+        - 担忧
+        - 悲痛
+        - 坚定
+        current_pressure:
+        - 前辈情绪与伤势
+        - 杨浞信号丢失
+        - 千子村正与祁荒未返回
+        - 全员医疗救治
+        desires:
+        - 保护前辈
+        - 协助归还人员救治
+        fears: []
+        unresolved_conflicts: []
+        behavior_effects:
+        - 即使盾与身体都会裂，仍保持防线不退
+      knowledge:
+        known:
+        - 杨浞留在最后炮线并失去信号
+        - 千子村正与祁荒没有进入回收坐标
+        - 圣杯回收和人理修复已经完成
+        - 伊耶那美作为本地神灵被归还原有时代
+        unknown:
+        - 杨浞真实状态
+        - 千子村正与祁荒后续去向
+        - 卫宫白与神琦灰对峙后续
+        mistaken_beliefs: []
+        suspicions: []
+        secrets_held: []
+      goals:
+        immediate:
+        - 接受治疗
+        - 协助前辈完成救治指挥
+        short_term:
+        - 修复左臂与盾牌
+        - 整理撤离记录
+        long_term:
+        - 修复特异点并返回正常人理
+        priorities:
+        - 同伴生存
+        - 确认特异点异常
+        obstacles:
+        - 左臂失去功能
+        - 武装受损
+        - 跨界异常
+      relationships:
+      - target_character: fujimaru-ritsuka
+        relationship_type: 后辈与前辈
+        trust: 高
+        dependence: 战斗协作
+        hostility: 无
+        current_attitude: 承接前辈交出的英杰之帜并完成使命
+        unresolved_issues: []
+        recent_change: 接受一道令咒所化的英杰之帜强化
+      abilities:
+        available:
+        - 圆桌之盾
+        - 多功能武装
+        - 追回明日的迦勒底利刃
+        unavailable: []
+        newly_acquired:
+        - 英杰之帜强化（持续时间未明确）
+        consumed_resources: []
+        active_costs:
+        - 左肩与左臂重创
+        - 多功能武装炮形态在对轰后炸开
+      inventory:
+        carried:
+        - 圆桌之盾／多功能武装
+        lost: []
+        damaged:
+        - 炮形态装甲与外骨骼受损
+      narrative:
+        current_arc: 日本下篇结束：返回迦勒底
+        completed_changes:
+        - 在神琦灰第一炮前继续承担盾阵核心
+        - 抱住立香进入灵子转移阵并一同返回
+        unresolved_flags:
+        - 左臂与武装修复
+        - 杨浞信号丢失
+        - 千子村正与祁荒未返回
+        active_promises: []
+        future_pressure:
+        - 胜利后仍需在左臂无法使用的情况下承担保护职责
+  expected_before_hash: 8eb144380e0a8dded99f41292b6d55f2ae0c12aa60540bfc7f408b6be05c456f
+  operation: update
+  evidence_span:
+    start: 3927
+    end: 3975
+  evidence_text_hash: df1c49e9b7f8fa37428044001a2c6396f5d2a4d898f1d5e8034b9027f0678356
+  confidence: 1.0
+  required: true
+  requires_review: false
+- delta_id: correction-kotomine-shirou-return-party
+  type: character_state
+  target: character-state/current/kotomine-shirou.yaml
+  before:
+    metadata:
+      document_id: state-current-kotomine-shirou-v1.3
+      story_id: overturned-world-fujimaru
+      timeline_id: main
+      document_type: character_state
+      title: 当前状态-言峰士郎
+      character_id: kotomine-shirou
+      variant_id: kotomine-shirou-main
+      snapshot_type: current
+      effective_at: volume-04-chapter-020
+      last_updated: '2026-07-29'
+      version: '1.3'
+      status: active
+      supersedes: state-current-kotomine-shirou-v1.2
+      source_file: D:\Novel\outputs\第四卷_第18章_续写.txt; D:\Novel\outputs\第四卷_第19章_续写.txt; D:\Novel\outputs\第四卷_第20章_续写.txt
+    character_state:
+      current_position:
+        location: 迦勒底灵子转移筐体／医疗接收区
+        companions:
+        - 藤丸立香
+        - 玛修·基列莱特
+        - 千子村正
+        - 祁荒
+        - 吉尔伽美什
+        faction: 迦勒底协同行动方
+      physical:
+        health: 重伤返回，拟造躯壳仍在缓慢修复
+        injuries:
+        - 右臂仍从肩部失去知觉
+        - 左腕在抵挡神琦灰攻击时折断
+        - 右侧投影回路与全身旧伤进一步恶化
+        fatigue: 濒临灵基承载上限
+        temporary_conditions:
+        - 双臂均暂时无法正常战斗
+        permanent_changes: []
+      mental:
+        dominant_emotions:
+        - 克制
+        - 保护欲
+        - 对卫宫白的复杂确认
+        current_pressure:
+        - 双臂伤势
+        - 立香与同伴伤亡确认
+        desires:
+        - 留在立香身边
+        - 接受治疗并确认卫宫白后续
+        fears: []
+        unresolved_conflicts: []
+        behavior_effects:
+        - 即使身体濒临崩溃，仍选择钉住弥勒为同伴开路
+      knowledge:
+        known:
+        - 神琦灰称自己为她培养出的刀
+        - AE言峰士郎明确站在神琦灰阵营
+        - 卫宫白成功跨界并以一剑压制神琦灰炮击
+        - 自己随立香返回迦勒底
+        unknown:
+        - 卫宫白身份与自身关系的完整答案
+        - AE言峰士郎后续
+        mistaken_beliefs: []
+        suspicions: []
+        secrets_held: []
+      goals:
+        immediate:
+        - 稳定双臂与投影回路
+        - 保护并协助立香
+        short_term:
+        - 恢复行动能力
+        - 理清卫宫白与神琦灰关系
+        long_term:
+        - 修复特异点并返回正常人理
+        priorities:
+        - 同伴生存
+        - 确认特异点异常
+        obstacles:
+        - 右臂完全失去知觉
+        - 拟造躯壳修复缓慢
+        - 未知跨界来者
+      relationships:
+      - target_character: fujimaru-ritsuka
+        relationship_type: 伴侣与从者
+        trust: 高
+        dependence: 相互支持
+        hostility: 无
+        current_attitude: 按立香指挥承担最危险的钉住任务
+        unresolved_issues:
+        - 两人均处于严重消耗状态
+        recent_change: 在终战中以身体与无名大戟投影为她争取三秒窗口
+      abilities:
+        available:
+        - 投影魔术
+        - 拟造躯壳
+        unavailable:
+        - 无名大戟投影已经崩散
+        newly_acquired:
+        - 曾短时读取无名大戟的残缺动作轨迹
+        consumed_resources: []
+        active_costs:
+        - 右臂失去知觉
+        - 左腕骨折
+        - 投影回路重创
+      inventory:
+        carried:
+        - 纸星星复制品
+        lost: []
+        damaged:
+        - 无名大戟投影已崩散
+      narrative:
+        current_arc: 日本下篇结束：返回迦勒底
+        completed_changes:
+        - 参与抵挡神琦灰并保护撤离阵
+        - 与AE言峰士郎完成阵线两侧的告别
+        - 亲眼确认卫宫白跨界
+        unresolved_flags:
+        - 双臂修复
+        - 卫宫白关系
+        - AE言峰士郎后续
+        active_promises: []
+        future_pressure:
+        - 未知兵器带来的短时战力已经消失，只留下严重反作用
+  after:
+    metadata:
+      document_id: state-current-kotomine-shirou-v1.3
+      story_id: overturned-world-fujimaru
+      timeline_id: main
+      document_type: character_state
+      title: 当前状态-言峰士郎
+      character_id: kotomine-shirou
+      variant_id: kotomine-shirou-main
+      snapshot_type: current
+      effective_at: volume-04-chapter-020
+      last_updated: '2026-07-29'
+      version: '1.3'
+      status: active
+      supersedes: state-current-kotomine-shirou-v1.2
+      source_file: D:\Novel\outputs\第四卷_第18章_续写.txt; D:\Novel\outputs\第四卷_第19章_续写.txt; D:\Novel\outputs\第四卷_第20章_续写.txt
+    character_state:
+      current_position:
+        location: 迦勒底灵子转移筐体／医疗接收区
+        companions:
+        - 藤丸立香
+        - 玛修·基列莱特
+        - 吉尔伽美什
+        faction: 迦勒底协同行动方
+      physical:
+        health: 重伤返回，拟造躯壳仍在缓慢修复
+        injuries:
+        - 右臂仍从肩部失去知觉
+        - 左腕在抵挡神琦灰攻击时折断
+        - 右侧投影回路与全身旧伤进一步恶化
+        fatigue: 濒临灵基承载上限
+        temporary_conditions:
+        - 双臂均暂时无法正常战斗
+        permanent_changes: []
+      mental:
+        dominant_emotions:
+        - 克制
+        - 保护欲
+        - 对卫宫白的复杂确认
+        current_pressure:
+        - 双臂伤势
+        - 立香与同伴伤亡确认
+        - 千子村正与祁荒未返回
+        desires:
+        - 留在立香身边
+        - 接受治疗并确认卫宫白后续
+        fears: []
+        unresolved_conflicts: []
+        behavior_effects:
+        - 即使身体濒临崩溃，仍选择钉住弥勒为同伴开路
+      knowledge:
+        known:
+        - 神琦灰称自己为她培养出的刀
+        - AE言峰士郎明确站在神琦灰阵营
+        - 卫宫白成功跨界并以一剑压制神琦灰炮击
+        - 千子村正与祁荒没有进入回收坐标
+        - 自己随立香返回迦勒底
+        unknown:
+        - 卫宫白身份与自身关系的完整答案
+        - AE言峰士郎后续
+        - 千子村正与祁荒后续去向
+        mistaken_beliefs: []
+        suspicions: []
+        secrets_held: []
+      goals:
+        immediate:
+        - 稳定双臂与投影回路
+        - 保护并协助立香
+        short_term:
+        - 恢复行动能力
+        - 理清卫宫白与神琦灰关系
+        long_term:
+        - 修复特异点并返回正常人理
+        priorities:
+        - 同伴生存
+        - 确认特异点异常
+        obstacles:
+        - 右臂完全失去知觉
+        - 拟造躯壳修复缓慢
+        - 未知跨界来者
+      relationships:
+      - target_character: fujimaru-ritsuka
+        relationship_type: 伴侣与从者
+        trust: 高
+        dependence: 相互支持
+        hostility: 无
+        current_attitude: 按立香指挥承担最危险的钉住任务
+        unresolved_issues:
+        - 两人均处于严重消耗状态
+        recent_change: 在终战中以身体与无名大戟投影为她争取三秒窗口
+      abilities:
+        available:
+        - 投影魔术
+        - 拟造躯壳
+        unavailable:
+        - 无名大戟投影已经崩散
+        newly_acquired:
+        - 曾短时读取无名大戟的残缺动作轨迹
+        consumed_resources: []
+        active_costs:
+        - 右臂失去知觉
+        - 左腕骨折
+        - 投影回路重创
+      inventory:
+        carried:
+        - 纸星星复制品
+        lost: []
+        damaged:
+        - 无名大戟投影已崩散
+      narrative:
+        current_arc: 日本下篇结束：返回迦勒底
+        completed_changes:
+        - 参与抵挡神琦灰并保护撤离阵
+        - 与AE言峰士郎完成阵线两侧的告别
+        - 亲眼确认卫宫白跨界
+        unresolved_flags:
+        - 双臂修复
+        - 卫宫白关系
+        - AE言峰士郎后续
+        - 千子村正与祁荒未返回
+        active_promises: []
+        future_pressure:
+        - 未知兵器带来的短时战力已经消失，只留下严重反作用
+  expected_before_hash: c44c06a77b7c20a42de8886bdfdc3a74ca4d0bcb559769a73a48f3737a8a8b63
+  operation: update
+  evidence_span:
+    start: 3927
+    end: 3975
+  evidence_text_hash: df1c49e9b7f8fa37428044001a2c6396f5d2a4d898f1d5e8034b9027f0678356
+  confidence: 1.0
+  required: true
+  requires_review: false
+- delta_id: correction-gilgamesh-return-party
+  type: character_state
+  target: character-state/current/gilgamesh.yaml
+  before:
+    metadata:
+      document_id: state-current-gilgamesh-v1.2
+      story_id: overturned-world-fujimaru
+      timeline_id: main
+      document_type: character_state
+      title: 当前状态-吉尔伽美什
+      character_id: gilgamesh
+      variant_id: gilgamesh-main
+      snapshot_type: current
+      effective_at: volume-04-chapter-020
+      last_updated: '2026-07-29'
+      version: '1.2'
+      status: active
+      supersedes: state-current-gilgamesh-v1.1
+      source_file: D:\Novel\outputs\第四卷_第18章_续写.txt; D:\Novel\outputs\第四卷_第19章_续写.txt; D:\Novel\outputs\第四卷_第20章_续写.txt
+    character_state:
+      current_position:
+        location: 迦勒底灵子转移筐体／医疗接收区
+        companions:
+        - 藤丸立香
+        - 玛修·基列莱特
+        - 言峰士郎
+        - 千子村正
+        - 祁荒
+        faction: 迦勒底协同行动方
+      physical:
+        health: 延续重伤并完成强制撤离，左腿仍无法正常支撑
+        injuries:
+        - 左肩、锁骨和胸腔缺损
+        - 左腿失去知觉，落地时左膝重击金属板
+        - 连续开启王之财宝后进一步消耗
+        fatigue: 重度战斗消耗，未返回正面战场
+        temporary_conditions: []
+        permanent_changes: []
+      mental:
+        dominant_emotions:
+        - 愤怒
+        - 悲痛
+        - 高傲
+        current_pressure:
+        - 杨浞信号丢失
+        - 问武平清觯断裂
+        desires:
+        - 确认杨浞状态
+        - 拒绝放弃回收尝试
+        fears: []
+        unresolved_conflicts: []
+        behavior_effects:
+        - 按杨浞提示打开宝库最深处门扉，但只允许士郎观看原件
+      knowledge:
+        known:
+        - 杨浞把问武平清觯交给自己后返回正面战场
+        - 杨浞主动拒绝只保全自己的活路
+        - 杨浞信号在撤离前丢失
+        - 日本特异点已经修复
+        unknown:
+        - 杨浞是否仍能从更深处返回
+        - 问武平清觯能否修复
+        mistaken_beliefs: []
+        suspicions: []
+        secrets_held: []
+      goals:
+        immediate:
+        - 稳定重伤
+        - 保存断裂的问武平清觯
+        short_term:
+        - 确认杨浞状态并修复宝具
+        long_term:
+        - 修复特异点并返回正常人理
+        priorities:
+        - 同伴生存
+        - 确认特异点异常
+        obstacles:
+        - 严重伤势
+        - 连续解放EA后的消耗
+        - 行动受限
+      relationships:
+      - target_character: yang-zhuo
+        relationship_type: 并肩作战的王者
+        trust: 接受关键战术提示
+        dependence: 情报与宝库资源互补
+        hostility: 竞争性口角
+        current_attitude: 不满其卖关子，但仍立即按提示取出大戟
+        unresolved_issues:
+        - 杨浞如何知道宝库藏品
+        recent_change: 共同通过通讯支援士郎完成投影
+      abilities:
+        available:
+        - 王之财宝
+        - EA／开天辟地乖离之星
+        - 千里眼
+        unavailable: []
+        newly_acquired: []
+        consumed_resources: []
+        active_costs:
+        - EA连续解放后的重度消耗
+        - 重伤限制移动
+      inventory:
+        carried:
+        - EA
+        - 九枚时间卵
+        - 无名大戟原件（仍在王之财宝）
+        - 断成两半的问武平清觯
+        lost: []
+        damaged:
+        - 问武平清觯断成两半
+      narrative:
+        current_arc: 日本下篇结束：返回迦勒底
+        completed_changes:
+        - 以王之财宝输送杨浞与宝具支援
+        - 在撤离前反复尝试回收杨浞
+        - 随众人返回迦勒底
+        unresolved_flags:
+        - 杨浞信号丢失
+        - 问武平清觯修复
+        active_promises: []
+        future_pressure:
+        - 仍保有宝库资源，但本人暂时无法返回正面战场
+  after:
+    metadata:
+      document_id: state-current-gilgamesh-v1.2
+      story_id: overturned-world-fujimaru
+      timeline_id: main
+      document_type: character_state
+      title: 当前状态-吉尔伽美什
+      character_id: gilgamesh
+      variant_id: gilgamesh-main
+      snapshot_type: current
+      effective_at: volume-04-chapter-020
+      last_updated: '2026-07-29'
+      version: '1.2'
+      status: active
+      supersedes: state-current-gilgamesh-v1.1
+      source_file: D:\Novel\outputs\第四卷_第18章_续写.txt; D:\Novel\outputs\第四卷_第19章_续写.txt; D:\Novel\outputs\第四卷_第20章_续写.txt
+    character_state:
+      current_position:
+        location: 迦勒底灵子转移筐体／医疗接收区
+        companions:
+        - 藤丸立香
+        - 玛修·基列莱特
+        - 言峰士郎
+        faction: 迦勒底协同行动方
+      physical:
+        health: 延续重伤并完成强制撤离，左腿仍无法正常支撑
+        injuries:
+        - 左肩、锁骨和胸腔缺损
+        - 左腿失去知觉，落地时左膝重击金属板
+        - 连续开启王之财宝后进一步消耗
+        fatigue: 重度战斗消耗，未返回正面战场
+        temporary_conditions: []
+        permanent_changes: []
+      mental:
+        dominant_emotions:
+        - 愤怒
+        - 悲痛
+        - 高傲
+        current_pressure:
+        - 杨浞信号丢失
+        - 千子村正与祁荒未返回
+        - 问武平清觯断裂
+        desires:
+        - 确认杨浞状态
+        - 拒绝放弃回收尝试
+        fears: []
+        unresolved_conflicts: []
+        behavior_effects:
+        - 按杨浞提示打开宝库最深处门扉，但只允许士郎观看原件
+      knowledge:
+        known:
+        - 杨浞把问武平清觯交给自己后返回正面战场
+        - 杨浞主动拒绝只保全自己的活路
+        - 杨浞信号在撤离前丢失
+        - 千子村正与祁荒没有进入回收坐标
+        - 日本特异点已经修复
+        unknown:
+        - 杨浞是否仍能从更深处返回
+        - 千子村正与祁荒后续去向
+        - 问武平清觯能否修复
+        mistaken_beliefs: []
+        suspicions: []
+        secrets_held: []
+      goals:
+        immediate:
+        - 稳定重伤
+        - 保存断裂的问武平清觯
+        short_term:
+        - 确认杨浞状态并修复宝具
+        long_term:
+        - 修复特异点并返回正常人理
+        priorities:
+        - 同伴生存
+        - 确认特异点异常
+        obstacles:
+        - 严重伤势
+        - 连续解放EA后的消耗
+        - 行动受限
+      relationships:
+      - target_character: yang-zhuo
+        relationship_type: 并肩作战的王者
+        trust: 接受关键战术提示
+        dependence: 情报与宝库资源互补
+        hostility: 竞争性口角
+        current_attitude: 不满其卖关子，但仍立即按提示取出大戟
+        unresolved_issues:
+        - 杨浞如何知道宝库藏品
+        recent_change: 共同通过通讯支援士郎完成投影
+      abilities:
+        available:
+        - 王之财宝
+        - EA／开天辟地乖离之星
+        - 千里眼
+        unavailable: []
+        newly_acquired: []
+        consumed_resources: []
+        active_costs:
+        - EA连续解放后的重度消耗
+        - 重伤限制移动
+      inventory:
+        carried:
+        - EA
+        - 九枚时间卵
+        - 无名大戟原件（仍在王之财宝）
+        - 断成两半的问武平清觯
+        lost: []
+        damaged:
+        - 问武平清觯断成两半
+      narrative:
+        current_arc: 日本下篇结束：返回迦勒底
+        completed_changes:
+        - 以王之财宝输送杨浞与宝具支援
+        - 在撤离前反复尝试回收杨浞
+        - 随众人返回迦勒底
+        unresolved_flags:
+        - 杨浞信号丢失
+        - 千子村正与祁荒未返回
+        - 问武平清觯修复
+        active_promises: []
+        future_pressure:
+        - 仍保有宝库资源，但本人暂时无法返回正面战场
+  expected_before_hash: 3e8e9ff8fa1ac1b121fbb60056084c1fca74ab267beccd1863a73ac052707f18
+  operation: update
+  evidence_span:
+    start: 3927
+    end: 3975
+  evidence_text_hash: df1c49e9b7f8fa37428044001a2c6396f5d2a4d898f1d5e8034b9027f0678356
+  confidence: 1.0
+  required: true
+  requires_review: false
+- delta_id: correction-sengo-muramasa-not-returned
+  type: character_state
+  target: character-state/current/sengo-muramasa.yaml
+  before:
+    metadata:
+      document_id: state-current-sengo-muramasa-v1.2
+      story_id: overturned-world-fujimaru
+      timeline_id: main
+      document_type: character_state
+      title: 当前状态-千子村正
+      character_id: sengo-muramasa
+      variant_id: sengo-muramasa-main
+      snapshot_type: current
+      effective_at: volume-04-chapter-020
+      last_updated: '2026-07-29'
+      version: '1.2'
+      status: active
+      supersedes: state-current-sengo-muramasa-v1.1
+      source_file: D:\Novel\outputs\第四卷_第18章_续写.txt; D:\Novel\outputs\第四卷_第19章_续写.txt; D:\Novel\outputs\第四卷_第20章_续写.txt
+    character_state:
+      current_position:
+        location: 迦勒底灵子转移筐体／医疗接收区
+        companions:
+        - 藤丸立香
+        - 玛修·基列莱特
+        - 言峰士郎
+        - 祁荒
+        - 吉尔伽美什
+        faction: 迦勒底协同行动方
+      physical:
+        health: 极重伤返回，仍需立即治疗
+        injuries:
+        - 右臂大半皮肉烧尽并布满黑色骨裂
+        - 白火在抵挡神琦灰时被压回胸口
+        - 终战与撤离冲击令旧伤持续恶化
+        fatigue: 连续承载多种禊祓并完成最终斩击后的极重度消耗
+        temporary_conditions:
+        - 右臂暂时无法正常再生
+        permanent_changes: []
+      mental:
+        dominant_emotions:
+        - 务实
+        - 疲惫
+        - 坚定
+        current_pressure:
+        - 右臂严重损毁
+        - 多种禊祓状态不明
+        desires:
+        - 确认同伴伤势
+        - 完成治疗
+        fears: []
+        unresolved_conflicts: []
+        behavior_effects:
+        - 拒绝因看不见未来而替养育自己的人认输
+      knowledge:
+        known:
+        - 神琦灰为跨界袭击者
+        - 卫宫白压回最强炮击
+        - 日本特异点已修复
+        unknown:
+        - 右臂与禊祓恢复时间
+        - 杨浞真实状态
+        mistaken_beliefs: []
+        suspicions: []
+        secrets_held: []
+      goals:
+        immediate:
+        - 稳定右臂与禊祓反噬
+        - 协助伤员
+        short_term:
+        - 恢复锻造与战斗能力
+        long_term:
+        - 修复特异点并返回正常人理
+        priorities:
+        - 同伴生存
+        - 确认特异点异常
+        obstacles:
+        - 右臂骨骼裂纹
+        - 禊祓状态不明
+        - 多名同伴重伤
+      relationships:
+      - target_character: kotomine-shirou
+        relationship_type: 并肩作战者
+        trust: 能够接替其拼命争取的战位
+        dependence: 终战开路协作
+        hostility: 无
+        current_attitude: 用嘴硬方式拉起同样右臂重伤的士郎
+        unresolved_issues: []
+        recent_change: 在士郎钉住弥勒后接手最后一刀
+      abilities:
+        available:
+        - 灼阳之禊祓
+        - 清净之禊祓
+        - 创造之禊祓
+        - 怨仇之禊祓
+        unavailable:
+        - 斩尽三千繁华梦与天羽羽斩已经崩散
+        newly_acquired: []
+        consumed_resources: []
+        active_costs:
+        - 四种禊祓可用状态未明
+        - 右臂大半烧毁
+        - 心口火纹熄灭
+      inventory:
+        carried: []
+        lost: []
+        damaged:
+        - 终战短刀与天羽羽斩均已崩散
+      narrative:
+        current_arc: 日本下篇结束：返回迦勒底
+        completed_changes:
+        - 参与盾阵与撤离防护
+        - 随灵子转移返回迦勒底
+        unresolved_flags:
+        - 右臂修复
+        - 禊祓恢复
+        - 杨浞信号丢失
+        active_promises: []
+        future_pressure:
+        - 终战核心已经完成，但代价使其短期无法再次承担同等级斩击
+  after:
+    metadata:
+      document_id: state-current-sengo-muramasa-v1.2
+      story_id: overturned-world-fujimaru
+      timeline_id: main
+      document_type: character_state
+      title: 当前状态-千子村正
+      character_id: sengo-muramasa
+      variant_id: sengo-muramasa-main
+      snapshot_type: current
+      effective_at: volume-04-chapter-020
+      last_updated: '2026-07-29'
+      version: '1.2'
+      status: active
+      supersedes: state-current-sengo-muramasa-v1.1
+      source_file: D:\Novel\outputs\第四卷_第18章_续写.txt; D:\Novel\outputs\第四卷_第19章_续写.txt; D:\Novel\outputs\第四卷_第20章_续写.txt
+    character_state:
+      current_position:
+        location: 伊耶那岐金地；未进入回收坐标，特异点修复后去向未确认
+        companions:
+        - 祁荒
+        faction: 迦勒底协同行动方／未归还
+      physical:
+        health: 极重伤，最后被观察时仍留在金地
+        injuries:
+        - 右臂大半皮肉烧尽并布满黑色骨裂
+        - 白火在抵挡神琦灰时被压回胸口
+        - 终战与撤离冲击令旧伤持续恶化
+        fatigue: 连续承载多种禊祓并完成最终斩击后的极重度消耗
+        temporary_conditions:
+        - 右臂暂时无法正常再生
+        permanent_changes: []
+      mental:
+        dominant_emotions:
+        - 务实
+        - 疲惫
+        - 坚定
+        current_pressure:
+        - 右臂严重损毁
+        - 多种禊祓状态不明
+        - 未进入灵子转移回收坐标
+        desires:
+        - 稳定右臂与禊祓反噬
+        - 后续状态未确认
+        fears: []
+        unresolved_conflicts: []
+        behavior_effects:
+        - 拒绝因看不见未来而替养育自己的人认输
+      knowledge:
+        known:
+        - 神琦灰为跨界袭击者
+        - 卫宫白压回最强炮击
+        - 自己与祁荒没有进入回收坐标
+        unknown:
+        - 右臂与禊祓恢复时间
+        - 杨浞真实状态
+        - 特异点修复后的自身去向
+        mistaken_beliefs: []
+        suspicions: []
+        secrets_held: []
+      goals:
+        immediate:
+        - 状态未确认
+        short_term:
+        - 状态未确认
+        long_term:
+        - 状态未确认
+        priorities:
+        - 同伴生存
+        - 确认特异点异常
+        obstacles:
+        - 右臂骨骼裂纹
+        - 禊祓状态不明
+        - 多名同伴重伤
+      relationships:
+      - target_character: kotomine-shirou
+        relationship_type: 并肩作战者
+        trust: 能够接替其拼命争取的战位
+        dependence: 终战开路协作
+        hostility: 无
+        current_attitude: 用嘴硬方式拉起同样右臂重伤的士郎
+        unresolved_issues: []
+        recent_change: 在士郎钉住弥勒后接手最后一刀
+      abilities:
+        available:
+        - 灼阳之禊祓
+        - 清净之禊祓
+        - 创造之禊祓
+        - 怨仇之禊祓
+        unavailable:
+        - 斩尽三千繁华梦与天羽羽斩已经崩散
+        newly_acquired: []
+        consumed_resources: []
+        active_costs:
+        - 四种禊祓可用状态未明
+        - 右臂大半烧毁
+        - 心口火纹熄灭
+      inventory:
+        carried: []
+        lost: []
+        damaged:
+        - 终战短刀与天羽羽斩均已崩散
+      narrative:
+        current_arc: 日本下篇结束：未进入回收坐标
+        completed_changes:
+        - 参与盾阵与撤离防护
+        - 与祁荒一同留在金地
+        unresolved_flags:
+        - 特异点修复后的去向
+        - 右臂修复
+        - 禊祓恢复
+        - 杨浞信号丢失
+        active_promises: []
+        future_pressure:
+        - 终战核心已经完成，但代价使其短期无法再次承担同等级斩击
+  expected_before_hash: 8413ea39fa4ee5da294743476f997f878d00c15309827e83228a00c2d990ea3b
+  operation: update
+  evidence_span:
+    start: 3712
+    end: 3737
+  evidence_text_hash: 757327dea73a860d665977f0c134a2eb23455c666c76c4356efb87489df7f1bf
+  confidence: 1.0
+  required: true
+  requires_review: false
+- delta_id: correction-qihuang-not-returned
+  type: character_state
+  target: character-state/current/qihuang.yaml
+  before:
+    metadata:
+      document_id: state-current-qihuang-v1.3
+      story_id: overturned-world-fujimaru
+      timeline_id: main
+      document_type: character_state
+      title: 当前状态-祁荒
+      character_id: qihuang
+      variant_id: qihuang-main
+      snapshot_type: current
+      effective_at: volume-04-chapter-020
+      last_updated: '2026-07-29'
+      version: '1.3'
+      status: active
+      supersedes: state-current-qihuang-v1.2
+      source_file: D:\Novel\outputs\第四卷_第18章_续写.txt; D:\Novel\outputs\第四卷_第19章_续写.txt; D:\Novel\outputs\第四卷_第20章_续写.txt
+    character_state:
+      current_position:
+        location: 迦勒底灵子转移筐体／医疗接收区
+        companions:
+        - 藤丸立香
+        - 玛修·基列莱特
+        - 言峰士郎
+        - 千子村正
+        - 吉尔伽美什
+        faction: 迦勒底协同行动方
+      physical:
+        health: 双手与坐标术式重创后返回
+        injuries:
+        - 双手在跨界坐标挤压中持续渗血
+        - 金刚杵承受神琦灰压制与最终定门负荷
+        - 杨枝净瓶在灵子转移后出现裂缝
+        fatigue: 长时间维持窄门、防护水幕与撤离阵补全
+        temporary_conditions: []
+        permanent_changes: []
+      mental:
+        dominant_emotions:
+        - 满足
+        - 警觉
+        - 对卫宫白的熟悉关切
+        current_pressure:
+        - 卫宫白仍留在斩线前
+        - 杨浞信号丢失
+        desires:
+        - 确认卫宫白后续
+        - 观察迦勒底继续前进
+        fears: []
+        unresolved_conflicts: []
+        behavior_effects:
+        - 弥勒死亡后仍因居民互相矛盾的愿望而真诚愉悦
+      knowledge:
+        known:
+        - 神琦灰是反向挤压坐标并跨界袭击的人
+        - 卫宫白成功通过自己维持的窄门
+        - 最终坐标补全使迦勒底成员完成撤离
+        - 日本特异点修复完成
+        unknown:
+        - 卫宫白与神琦灰对峙结果
+        - 净瓶内佛果后续
+        mistaken_beliefs: []
+        suspicions: []
+        secrets_held: []
+      goals:
+        immediate:
+        - 处理双手与净瓶损伤
+        - 确认归还者状态
+        short_term:
+        - 恢复坐标能力并观察跨界对峙后续
+        long_term:
+        - 修复特异点并返回正常人理
+        priorities:
+        - 同伴生存
+        - 确认特异点异常
+        obstacles:
+        - 坐标空间错位
+        - 身份不稳定的无脸人影
+        - 自身双手伤口
+      relationships:
+      - target_character: fujimaru-ritsuka
+        relationship_type: 同行协作者
+        trust: 能够共同维持降格坐标
+        dependence: 坐标、防护与战场指挥协作
+        hostility: 无
+        current_attitude: 一边保护她，一边坦白自己对众生欲望的享受
+        unresolved_issues:
+        - 来者身份尚未向立香说明
+        recent_change: 维持降格坐标并在主炮余波中托住立香
+      abilities:
+        available:
+        - 文明侵蚀
+        - 收藏家
+        - 伪装从者
+        - 阵地建造
+        - 寻声救苦
+        - 大慈大悲法门
+        - 此世全部之欲
+        - 变化自在
+        - 金刚杵
+        - 杨枝净瓶
+        unavailable: []
+        newly_acquired: []
+        consumed_resources: []
+        active_costs:
+        - 金刚杵坐标阵与道场承压
+        - 杨枝净瓶收纳金色佛果
+      inventory:
+        carried:
+        - 金刚杵
+        - 杨枝净瓶（出现裂缝，内有金色佛果）
+        lost: []
+        damaged:
+        - 杨枝净瓶出现裂缝
+        - 金刚杵与坐标术式过载
+      narrative:
+        current_arc: 日本下篇结束：返回迦勒底
+        completed_changes:
+        - 守住卫宫白跨界窄门
+        - 补全灵子转移阵外缘
+        - 随众人返回迦勒底
+        unresolved_flags:
+        - 卫宫白与神琦灰对峙
+        - 净瓶佛果处理
+        active_promises: []
+        future_pressure:
+        - 终战后的特异点空位正在吸引新的跨界异常
+  after:
+    metadata:
+      document_id: state-current-qihuang-v1.3
+      story_id: overturned-world-fujimaru
+      timeline_id: main
+      document_type: character_state
+      title: 当前状态-祁荒
+      character_id: qihuang
+      variant_id: qihuang-main
+      snapshot_type: current
+      effective_at: volume-04-chapter-020
+      last_updated: '2026-07-29'
+      version: '1.3'
+      status: active
+      supersedes: state-current-qihuang-v1.2
+      source_file: D:\Novel\outputs\第四卷_第18章_续写.txt; D:\Novel\outputs\第四卷_第19章_续写.txt; D:\Novel\outputs\第四卷_第20章_续写.txt
+    character_state:
+      current_position:
+        location: 伊耶那岐金地；未进入回收坐标，特异点修复后去向未确认
+        companions:
+        - 千子村正
+        faction: 迦勒底协同行动方／未归还
+      physical:
+        health: 双手与坐标术式重创，最后被观察时仍留在金地
+        injuries:
+        - 双手在跨界坐标挤压中持续渗血
+        - 金刚杵承受神琦灰压制与最终定门负荷
+        - 杨枝净瓶在灵子转移后出现裂缝
+        fatigue: 长时间维持窄门、防护水幕与撤离阵补全
+        temporary_conditions: []
+        permanent_changes: []
+      mental:
+        dominant_emotions:
+        - 满足
+        - 警觉
+        - 对卫宫白的熟悉关切
+        current_pressure:
+        - 卫宫白仍留在斩线前
+        - 杨浞信号丢失
+        - 自己与千子村正未进入回收坐标
+        desires:
+        - 确认卫宫白后续
+        - 后续状态未确认
+        fears: []
+        unresolved_conflicts: []
+        behavior_effects:
+        - 弥勒死亡后仍因居民互相矛盾的愿望而真诚愉悦
+      knowledge:
+        known:
+        - 神琦灰是反向挤压坐标并跨界袭击的人
+        - 卫宫白成功通过自己维持的窄门
+        - 最终坐标补全使迦勒底回收目标完成撤离
+        - 自己与千子村正没有进入回收坐标
+        unknown:
+        - 卫宫白与神琦灰对峙结果
+        - 净瓶内佛果后续
+        - 特异点修复后的自身去向
+        mistaken_beliefs: []
+        suspicions: []
+        secrets_held: []
+      goals:
+        immediate:
+        - 状态未确认
+        short_term:
+        - 状态未确认
+        long_term:
+        - 状态未确认
+        priorities:
+        - 同伴生存
+        - 确认特异点异常
+        obstacles:
+        - 坐标空间错位
+        - 身份不稳定的无脸人影
+        - 自身双手伤口
+      relationships:
+      - target_character: fujimaru-ritsuka
+        relationship_type: 同行协作者
+        trust: 能够共同维持降格坐标
+        dependence: 坐标、防护与战场指挥协作
+        hostility: 无
+        current_attitude: 一边保护她，一边坦白自己对众生欲望的享受
+        unresolved_issues:
+        - 来者身份尚未向立香说明
+        recent_change: 维持降格坐标并在主炮余波中托住立香
+      abilities:
+        available:
+        - 文明侵蚀
+        - 收藏家
+        - 伪装从者
+        - 阵地建造
+        - 寻声救苦
+        - 大慈大悲法门
+        - 此世全部之欲
+        - 变化自在
+        - 金刚杵
+        - 杨枝净瓶
+        unavailable: []
+        newly_acquired: []
+        consumed_resources: []
+        active_costs:
+        - 金刚杵坐标阵与道场承压
+        - 杨枝净瓶收纳金色佛果
+      inventory:
+        carried:
+        - 金刚杵
+        - 杨枝净瓶（出现裂缝，内有金色佛果）
+        lost: []
+        damaged:
+        - 杨枝净瓶出现裂缝
+        - 金刚杵与坐标术式过载
+      narrative:
+        current_arc: 日本下篇结束：未进入回收坐标
+        completed_changes:
+        - 守住卫宫白跨界窄门
+        - 补全灵子转移阵外缘
+        - 与千子村正一同留在金地
+        unresolved_flags:
+        - 特异点修复后的去向
+        - 卫宫白与神琦灰对峙
+        - 净瓶佛果处理
+        active_promises: []
+        future_pressure:
+        - 终战后的特异点空位正在吸引新的跨界异常
+  expected_before_hash: fd9feccee2a71b6c2e5444844aea7023f7f8f9ca7d6c50b8e09ee3ca24272c01
+  operation: update
+  evidence_span:
+    start: 3712
+    end: 3737
+  evidence_text_hash: 757327dea73a860d665977f0c134a2eb23455c666c76c4356efb87489df7f1bf
+  confidence: 1.0
+  required: true
+  requires_review: false
+world_state_changes:
+- delta_id: correction-world-return-party
+  type: world_state
+  target: world-state/current/current.yaml
+  before:
+    metadata:
+      document_id: world-state-current-v1.4
+      story_id: overturned-world-fujimaru
+      timeline_id: main
+      document_type: world_state
+      title: 第四卷第20章后世界状态
+      version: '1.4'
+      status: active
+      effective_at: volume-04-chapter-020
+      supersedes: world-state-current-v1.3
+      source_file: D:\Novel\outputs\第四卷_第18章_续写.txt; D:\Novel\outputs\第四卷_第19章_续写.txt; D:\Novel\outputs\第四卷_第20章_续写.txt
+      updated_at: '2026-07-29'
+    world_state:
+      timeline_position: 第四卷第20章末，圣杯回收，日本特异点消失，人理基盘修复完成
+      locations:
+      - location_id: chaldea-rayshift-reception
+        current_condition: 藤丸立香、玛修、言峰士郎、千子村正、祁荒与吉尔伽美什重伤返回，医疗与救援开始
+        controlling_faction: 迦勒底
+        accessibility: 灵子转移筐体已完成接收
+        known_hazards:
+        - 多名归还者重伤
+        - 杨浞未随行返回
+        recent_events:
+        - 圣杯回收确认
+        - 六名同行者返回
+        - 立香下令先救人
+      - location_id: restored-japan
+        current_condition: 日本特异点已经消失并归入修复后的人理基盘
+        controlling_faction: 原有时代秩序
+        accessibility: 无法再以特异点坐标进入
+        known_hazards: []
+        recent_events:
+        - 伊耶那美作为本地神灵被归还原有时代
+        - 人理基盘修复完成
+      - location_id: cross-world-coordinate
+        current_condition: 卫宫白站在斩线前压制神琦灰炮光，迦勒底撤离后对峙结果未确认
+        controlling_faction: 卫宫白与神琦灰相互制衡
+        accessibility: 祁荒补全撤离阵后随迦勒底离开，原窄门状态未知
+        known_hazards:
+        - 神琦灰最强炮击
+        - 跨世界裂隙崩塌
+        - 距离与空间失真
+        recent_events:
+        - 卫宫白完成跨界
+        - 一剑压回最强炮击
+        - 神琦灰被逼退一步
+      factions:
+      - faction_id: chaldea
+        current_goal: 救治归还同伴、确认杨浞状态并继续后续旅程
+        leadership: 藤丸立香
+        alliances:
+        - 祁荒
+        - 千子村正
+        - 吉尔伽美什
+        enemies:
+        - 神琦灰
+        known_information:
+        - 圣杯回收完成
+        - 日本特异点消失
+        - 人理基盘修复完成
+        - 杨浞信号丢失
+        resources:
+        - 已回收圣杯形成的新回路
+        - 迦勒底医疗与后勤
+        recent_changes:
+        - 全员令咒耗尽
+        - 六名同行者重伤返回
+        - 杨浞未返回
+      - faction_id: shenqi-hui
+        current_goal: 突破卫宫白压制并延续对迦勒底的追击
+        leadership: 神琦灰
+        alliances:
+        - 言峰士郎（AE）
+        - 阿尔托莉雅·潘德拉贡 Alter
+        enemies:
+        - 迦勒底
+        - 卫宫白
+        known_information:
+        - 迦勒底已完成灵子转移
+        resources:
+        - 白桦木法杖
+        - 根源魔术
+        - 跨界炮击
+        recent_changes:
+        - 最强炮击被卫宫白一剑压回
+        - 神琦灰被逼退进裂隙一步
+      global_events:
+      - 神琦灰跨界袭击伊耶那岐金地
+      - 杨浞以最后一道令咒强化后偏转第一炮并在最终倒计时中失去信号
+      - 终末人理圆满装置交出圣杯并以兽化残舰维持撤离
+      - 伊耶那美驰援后被归还原有时代
+      - 卫宫白跨界并以一剑压回神琦灰最强炮击
+      - 圣杯回收确认
+      - 日本特异点消失
+      - 人理基盘修复完成
+      public_knowledge:
+      - 迦勒底控制室确认圣杯回收、日本特异点消失与人理基盘修复
+      - 归还人员立即进入救治流程
+      hidden_world_changes:
+      - 杨浞生命与灵基信号丢失，但正文没有确认其最终状态
+      - 卫宫白与神琦灰仍隔斩线对峙
+      - AE言峰士郎与阿尔托莉雅留在神琦灰一侧
+      - 终末人理圆满装置在最后一只手崩散后的状态未知
+      unresolved_world_flags:
+      - 杨浞信号丢失后的真实状态
+      - 卫宫白与神琦灰对峙结果
+      - AE言峰士郎与阿尔托莉雅后续
+      - 终末人理圆满装置是否仍有残存
+  after:
+    metadata:
+      document_id: world-state-current-v1.4
+      story_id: overturned-world-fujimaru
+      timeline_id: main
+      document_type: world_state
+      title: 第四卷第20章后世界状态
+      version: '1.4'
+      status: active
+      effective_at: volume-04-chapter-020
+      supersedes: world-state-current-v1.3
+      source_file: D:\Novel\outputs\第四卷_第18章_续写.txt; D:\Novel\outputs\第四卷_第19章_续写.txt; D:\Novel\outputs\第四卷_第20章_续写.txt
+      updated_at: '2026-07-29'
+    world_state:
+      timeline_position: 第四卷第20章末，圣杯回收，日本特异点消失，人理基盘修复完成
+      locations:
+      - location_id: chaldea-rayshift-reception
+        current_condition: 藤丸立香、玛修、言峰士郎与吉尔伽美什重伤返回，医疗与救援开始
+        controlling_faction: 迦勒底
+        accessibility: 灵子转移筐体已完成接收
+        known_hazards:
+        - 多名归还者重伤
+        - 杨浞、千子村正与祁荒未随行返回
+        recent_events:
+        - 圣杯回收确认
+        - 四名回收目标返回
+        - 立香下令先救人
+      - location_id: restored-japan
+        current_condition: 日本特异点已经消失并归入修复后的人理基盘
+        controlling_faction: 原有时代秩序
+        accessibility: 无法再以特异点坐标进入
+        known_hazards: []
+        recent_events:
+        - 伊耶那美作为本地神灵被归还原有时代
+        - 千子村正与祁荒未进入回收坐标且修复后去向未确认
+        - 人理基盘修复完成
+      - location_id: cross-world-coordinate
+        current_condition: 卫宫白站在斩线前压制神琦灰炮光，迦勒底撤离后对峙结果未确认
+        controlling_faction: 卫宫白与神琦灰相互制衡
+        accessibility: 祁荒补全撤离阵但未随回收目标离开，原窄门状态未知
+        known_hazards:
+        - 神琦灰最强炮击
+        - 跨世界裂隙崩塌
+        - 距离与空间失真
+        recent_events:
+        - 卫宫白完成跨界
+        - 一剑压回最强炮击
+        - 神琦灰被逼退一步
+      factions:
+      - faction_id: chaldea
+        current_goal: 救治归还同伴并确认杨浞、千子村正与祁荒状态
+        leadership: 藤丸立香
+        alliances:
+        - 吉尔伽美什
+        enemies:
+        - 神琦灰
+        known_information:
+        - 圣杯回收完成
+        - 日本特异点消失
+        - 人理基盘修复完成
+        - 杨浞信号丢失
+        - 千子村正与祁荒未进入回收坐标
+        resources:
+        - 已回收圣杯形成的新回路
+        - 迦勒底医疗与后勤
+        recent_changes:
+        - 全员令咒耗尽
+        - 四名回收目标重伤返回
+        - 杨浞、千子村正与祁荒未返回
+      - faction_id: shenqi-hui
+        current_goal: 突破卫宫白压制并延续对迦勒底的追击
+        leadership: 神琦灰
+        alliances:
+        - 言峰士郎（AE）
+        - 阿尔托莉雅·潘德拉贡 Alter
+        enemies:
+        - 迦勒底
+        - 卫宫白
+        known_information:
+        - 迦勒底回收目标已完成灵子转移
+        resources:
+        - 白桦木法杖
+        - 根源魔术
+        - 跨界炮击
+        recent_changes:
+        - 最强炮击被卫宫白一剑压回
+        - 神琦灰被逼退进裂隙一步
+      global_events:
+      - 神琦灰跨界袭击伊耶那岐金地
+      - 杨浞以最后一道令咒强化后偏转第一炮并在最终倒计时中失去信号
+      - 终末人理圆满装置交出圣杯并以兽化残舰维持撤离
+      - 伊耶那美驰援后被归还原有时代
+      - 卫宫白跨界并以一剑压回神琦灰最强炮击
+      - 千子村正与祁荒未进入灵子转移回收坐标
+      - 圣杯回收确认
+      - 日本特异点消失
+      - 人理基盘修复完成
+      public_knowledge:
+      - 迦勒底控制室确认圣杯回收、日本特异点消失与人理基盘修复
+      - 归还人员立即进入救治流程
+      hidden_world_changes:
+      - 杨浞生命与灵基信号丢失，但正文没有确认其最终状态
+      - 千子村正与祁荒最后留在金地，特异点修复后的去向未确认
+      - 卫宫白与神琦灰仍隔斩线对峙
+      - AE言峰士郎与阿尔托莉雅留在神琦灰一侧
+      - 终末人理圆满装置在最后一只手崩散后的状态未知
+      unresolved_world_flags:
+      - 杨浞信号丢失后的真实状态
+      - 千子村正与祁荒在特异点修复后的去向
+      - 卫宫白与神琦灰对峙结果
+      - AE言峰士郎与阿尔托莉雅后续
+      - 终末人理圆满装置是否仍有残存
+  expected_before_hash: 0d2ed51038b4fa1ec66d3cde0ecfae506c2190f8c5eab81496e5233898d4b97b
+  operation: update
+  evidence_span:
+    start: 3712
+    end: 3737
+  evidence_text_hash: 757327dea73a860d665977f0c134a2eb23455c666c76c4356efb87489df7f1bf
+  confidence: 1.0
+  required: true
+  requires_review: false
+outline_progress: []

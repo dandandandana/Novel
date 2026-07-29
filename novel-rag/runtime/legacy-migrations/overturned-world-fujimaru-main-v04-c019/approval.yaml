@@ -1,0 +1,15 @@
+schema_version: writeback-approval-v1.0
+task_id: legacy-overturned-world-fujimaru-main-v04-c019
+story_id: overturned-world-fujimaru
+timeline_id: main
+approved_draft_sha256: 26fe72203d94e37c1371bebd70ac1acff65c591d423aff93db5578b4d81d91be
+approved_revision_plan_sha256: ef9740ed5e9a7d650ecd7af86ca6658c85e54e21c9dfe8fe1ca0157e4dc0582a
+approved_reaudit_report_sha256: 0b92f8849402ccd81af01a90864dd9e17d72edaee5531c2ed240d82614b688d9
+approved_action_ids:
+- overturned-world-fujimaru-main-v04-c019
+approval_type: exact_artifact
+approval_id: approval-7f8a45abb50a8a9ebe691851
+canonical_hash_policy: utf-8-lf-final-newline-v1
+canonical_content_sha256: 26fe72203d94e37c1371bebd70ac1acff65c591d423aff93db5578b4d81d91be
+approved_at: '2026-07-29T09:19:28.447Z'
+production_write_authorized: true

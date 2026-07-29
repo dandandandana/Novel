@@ -1,0 +1,132 @@
+schema_version: writeback-journal-v1.0
+transaction_id: writeback-8bffdaf861c028c15bf0ab7c
+task_id: legacy-overturned-world-fujimaru-main-v04-c020
+approval_id: approval-4180f9e8f125d2ae25235f50
+status: COMMITTED
+production_before_manifest_sha256: fb8c28bac293218404d19dac27292bc2ae7a7c0320515608fd978802e4967e00
+production_expected_after_manifest_sha256: 1e364988d0479c44a655bc4adbfe55b0d4def481d085422e822637ae64f47cbe
+operation_order:
+- canonical-prose
+- character-artoria-pendragon-alter-v1.2
+- character-epohonsiereht-v1.2
+- character-fujimaru-ritsuka-v1.5
+- character-gilgamesh-v1.3
+- character-izanami-v1.3
+- character-kotomine-shirou-ae-v1.2
+- character-kotomine-shirou-v1.4
+- character-mash-kyrielight-v1.4
+- character-qihuang-v1.4
+- character-sengo-muramasa-v1.3
+- character-shenqi-hui-v1.0
+- character-yang-zhuo-v1.4
+- world-state-current-v1.5
+- production-index
+operations:
+- operation_id: canonical-prose
+  target: stories/overturned-world-fujimaru/history/volume-04/chapter-020.yaml
+  before_hash: null
+  backup_path: __missing__
+  staged_path: staged/canonical-prose.after
+  staged_after_hash: b71081fa2f2289fa0d1e16b76e6acd823152bc1e5ef0bd1aa6aafc8e1360e3b9
+  commit_status: verified
+- operation_id: character-artoria-pendragon-alter-v1.2
+  target: stories/overturned-world-fujimaru/character-state/current/artoria-pendragon-alter.yaml
+  before_hash: d5f3d72db55b53cf288ddcd095e01ec54e11f7863ac64337c5bd717d6447968a
+  backup_path: backups/character-artoria-pendragon-alter-v1.2.before
+  staged_path: staged/character-artoria-pendragon-alter-v1.2.after
+  staged_after_hash: 5d57a9129352a3f43ee7cb2f664344da8e3f96a90e28b2f5384eaa9cd4d3df77
+  commit_status: verified
+- operation_id: character-epohonsiereht-v1.2
+  target: stories/overturned-world-fujimaru/character-state/current/epohonsiereht.yaml
+  before_hash: 6a46bcb19b2751f4f60fd07a9533ca16708b5317c11b1d76cbe74bfb9262efb8
+  backup_path: backups/character-epohonsiereht-v1.2.before
+  staged_path: staged/character-epohonsiereht-v1.2.after
+  staged_after_hash: 77752e20634520c5d59fdb29567179fba4122f220ae177a0f81b58a25c0f1eba
+  commit_status: verified
+- operation_id: character-fujimaru-ritsuka-v1.5
+  target: stories/overturned-world-fujimaru/character-state/current/fujimaru-ritsuka.yaml
+  before_hash: d51f777e58a2ce297c5045a981e5c00d46ee61f45a5c6f7baa01fcb585ef02a8
+  backup_path: backups/character-fujimaru-ritsuka-v1.5.before
+  staged_path: staged/character-fujimaru-ritsuka-v1.5.after
+  staged_after_hash: f0d04e3250216672d153b30ab53cd853a20043575a78997a113bf39c002e6a49
+  commit_status: verified
+- operation_id: character-gilgamesh-v1.3
+  target: stories/overturned-world-fujimaru/character-state/current/gilgamesh.yaml
+  before_hash: 55dcae5d01618219cb9d7ca303d366f71314aa43e31ebcd46a19650934746192
+  backup_path: backups/character-gilgamesh-v1.3.before
+  staged_path: staged/character-gilgamesh-v1.3.after
+  staged_after_hash: 3e8e9ff8fa1ac1b121fbb60056084c1fca74ab267beccd1863a73ac052707f18
+  commit_status: verified
+- operation_id: character-izanami-v1.3
+  target: stories/overturned-world-fujimaru/character-state/current/izanami.yaml
+  before_hash: 136be6a7936ae3603ab5aa2d42e17b37ea2a6da9476d573b7ae9338f17f0368d
+  backup_path: backups/character-izanami-v1.3.before
+  staged_path: staged/character-izanami-v1.3.after
+  staged_after_hash: b92f9eb1d01fecb60c46f8b5814681c01f078583b8c550c01c092fe45219591f
+  commit_status: verified
+- operation_id: character-kotomine-shirou-ae-v1.2
+  target: stories/overturned-world-fujimaru/character-state/current/kotomine-shirou-ae.yaml
+  before_hash: 3783525a856311434b203e605c8c2caabb354a55647d6994cce6e4bdf6ce16b5
+  backup_path: backups/character-kotomine-shirou-ae-v1.2.before
+  staged_path: staged/character-kotomine-shirou-ae-v1.2.after
+  staged_after_hash: a3a991988d7ab4ceb841f741b2051f5a7f7932e8f98606570290cb2757a6b274
+  commit_status: verified
+- operation_id: character-kotomine-shirou-v1.4
+  target: stories/overturned-world-fujimaru/character-state/current/kotomine-shirou.yaml
+  before_hash: e56bd5c3b540b652e71b9ecc2d79297d295cd1c42689ba6a450b318e05f33c8f
+  backup_path: backups/character-kotomine-shirou-v1.4.before
+  staged_path: staged/character-kotomine-shirou-v1.4.after
+  staged_after_hash: c44c06a77b7c20a42de8886bdfdc3a74ca4d0bcb559769a73a48f3737a8a8b63
+  commit_status: verified
+- operation_id: character-mash-kyrielight-v1.4
+  target: stories/overturned-world-fujimaru/character-state/current/mash-kyrielight.yaml
+  before_hash: 176c9930950eaf2115303a644e5d227c029ed3088a33b6bfa166e038985dfa99
+  backup_path: backups/character-mash-kyrielight-v1.4.before
+  staged_path: staged/character-mash-kyrielight-v1.4.after
+  staged_after_hash: 8eb144380e0a8dded99f41292b6d55f2ae0c12aa60540bfc7f408b6be05c456f
+  commit_status: verified
+- operation_id: character-qihuang-v1.4
+  target: stories/overturned-world-fujimaru/character-state/current/qihuang.yaml
+  before_hash: 8cac103bb951f1cce22b993004998cadd7d2680cd6b64d8d5a8c49241704c231
+  backup_path: backups/character-qihuang-v1.4.before
+  staged_path: staged/character-qihuang-v1.4.after
+  staged_after_hash: fd9feccee2a71b6c2e5444844aea7023f7f8f9ca7d6c50b8e09ee3ca24272c01
+  commit_status: verified
+- operation_id: character-sengo-muramasa-v1.3
+  target: stories/overturned-world-fujimaru/character-state/current/sengo-muramasa.yaml
+  before_hash: b600a996a924afe18ee5c180a0b998d8bf2889e11bf2c0e82fa8b8243f6068f8
+  backup_path: backups/character-sengo-muramasa-v1.3.before
+  staged_path: staged/character-sengo-muramasa-v1.3.after
+  staged_after_hash: 8413ea39fa4ee5da294743476f997f878d00c15309827e83228a00c2d990ea3b
+  commit_status: verified
+- operation_id: character-shenqi-hui-v1.0
+  target: stories/overturned-world-fujimaru/character-state/current/shenqi-hui.yaml
+  before_hash: null
+  backup_path: __missing__
+  staged_path: staged/character-shenqi-hui-v1.0.after
+  staged_after_hash: 5f6a1381386856d06fd57766043518b1e32ff9f1818143a4c614da10b8d293ec
+  commit_status: verified
+- operation_id: character-yang-zhuo-v1.4
+  target: stories/overturned-world-fujimaru/character-state/current/yang-zhuo.yaml
+  before_hash: 5ac4a7cfc2e3f2e2ba17742d6dcffb36f6063462cc27edb0b494f4db038040ca
+  backup_path: backups/character-yang-zhuo-v1.4.before
+  staged_path: staged/character-yang-zhuo-v1.4.after
+  staged_after_hash: 559beb30a2796115d5f3a030ea93afeecb8e663035960697584fb9e3b2d53c6c
+  commit_status: verified
+- operation_id: world-state-current-v1.5
+  target: stories/overturned-world-fujimaru/world-state/current/current.yaml
+  before_hash: 56c5e9956866079d44b7c942938862bc2479cb878955242851dd8207fa6720c9
+  backup_path: backups/world-state-current-v1.5.before
+  staged_path: staged/world-state-current-v1.5.after
+  staged_after_hash: 0d2ed51038b4fa1ec66d3cde0ecfae506c2190f8c5eab81496e5233898d4b97b
+  commit_status: verified
+- operation_id: production-index
+  target: '@index/stories/overturned-world-fujimaru.db'
+  before_hash: 4fe947aa2ac07fe0d76e3c73711bcb90038fbaed1cbf470537de95b26e0f0a42
+  backup_path: backups/production-index.before
+  staged_path: staged/production-index.after
+  staged_after_hash: 310493f0dcc920fcf87b0f08312c58af112cc316414f141b0de5d8e28371f6ca
+  commit_status: verified
+started_at: '2026-07-29T09:40:58.242066Z'
+completed_at: '2026-07-29T09:40:58.667141Z'
+rollback: null

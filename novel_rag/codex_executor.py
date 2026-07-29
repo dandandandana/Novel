@@ -14,11 +14,12 @@ from typing import Any, Mapping
 
 import yaml
 
-from .audit import AuditExecutorFailure
+from .audit import AuditExecutorFailure, render_audit_prompt_contract
 from .generator import GeneratorExecutorFailure
 from .generator_coverage import COVERAGE_CONTRACT_VERSION, render_coverage_prompt_contract
 from .judgment_contract import JUDGMENT_CONTRACT_VERSION, render_prompt_contract
 from .planning import PlanningExecutorFailure
+from .revision import RevisionPipelineError, render_revision_prompt_contract
 
 
 REAL_CODEX_STAGES = (
@@ -30,6 +31,9 @@ REAL_CODEX_STAGES = (
     "generator_rendering",
     "generator_rendering_coverage_repair",
     "audit",
+    "reviser",
+    "reaudit",
+    "state_delta_extraction",
 )
 
 
@@ -76,6 +80,9 @@ def _resolve_codex_executable(explicit: str | None = None) -> str:
 
 
 def _json_schema(output_schema: Mapping[str, object]) -> dict[str, Any]:
+    transport_schema = output_schema.get("transport_schema")
+    if isinstance(transport_schema, Mapping):
+        return copy_json(transport_schema)
     if output_schema.get("type") == "object" and isinstance(output_schema.get("properties"), Mapping):
         schema = {
             key: value for key, value in dict(output_schema).items()
@@ -156,6 +163,8 @@ Inspect validate_execution_contract before finalizing the JSON.
 Build a generation_plan with complete one-to-one outline_coverage for every chapter node in execution_contract.
 Every coverage row must include outline_node_id, source_order, source_text, disposition, plan_scene_id,
 plan_node_ids, merge_target, importance, treatment, required_effect, judgment_basis, and nonempty source_trace.
+For this stage, the common provenance instruction applies only at schema-authorized paths. Keep source_trace only in
+outline_coverage.nodes[] coverage rows. Never add source_trace to scenes[].nodes[] plan nodes.
 Every plan node must include all validator-required fields and preserve source_event_id. Use at least two importance
 levels and two treatments. Node 8 is the relationship core and must be S or the uniquely highest-priority A.
 Node 7 must have controlled information_release without revealing the final plan. Merge or compress at least one
@@ -183,6 +192,16 @@ hesitation, dialogue, response, and immediate consequence. Limit node 7 to curre
 Declarations and factual_events must truthfully describe the draft. Use local computation if needed to verify spans.
 Do not return a naked coverage list. `draft_coverage` must be the exact authoritative mapping supplied below,
 including contract/version/identity/hash fields and the ordered `nodes` list.
+"""
+    if stage == "state_delta_extraction":
+        return common + """
+
+Extract only changes explicitly evidenced by the approved final prose. Return a proposal, never a production
+mutation. Evidence spans and hashes must be copied exactly from the payload's approved evidence candidates.
+Do not treat plans, audit findings, character thoughts, hints, or uncertainty as objective events. Do not infer
+death, knowledge, relationship, faction, inventory, or world-state changes. Use no_change or an empty group when
+the prose does not explicitly support a mutation. Every proposed operation must retain the provided exact target,
+expected-before hash/value, after image schema, required/review flags, and story/timeline identity.
 """
     if stage == "generator_skeleton_coverage_repair":
         return common + """
@@ -216,11 +235,15 @@ If a required effect is absent, report status=missing_in_draft; do not run a sec
 Perform all eight mandatory dimensions in this exact order: ruler_compliance, outline_canon, continuity,
 character, judgment_execution, structure, style, wording. Semantically compare contract, plan, Skeleton,
 Rendering, coverage, relevant state and active specs. Each issue needs a unique ID, legal severity/check_mode,
-code/title/description, all four evidence arrays (at least one nonempty), valid draft spans, nonempty source_trace,
-expected/actual/affected_scope/fix_scope, auto-fix permission, fallback, release blocking and dependencies.
+and must follow the exact generated `issues[]` nested contract below. Use `fallback_stage`, never the legacy
+`fallback` alias. Do not change an issue's semantic finding merely to satisfy its structural contract.
 Keep summary, dimension_results, metadata result/highest severity, and completion counts mathematically consistent.
 Critical/major block release. Return a valid report even when content issues are found; do not revise the draft.
 """
+    if stage == "reviser":
+        return common + "\n\n" + render_revision_prompt_contract("reviser")
+    if stage == "reaudit":
+        return common + "\n\n" + render_revision_prompt_contract("reaudit")
     raise ValueError(f"Unsupported Codex executor stage: {stage}")
 
 
@@ -234,6 +257,8 @@ def _provider_failure(stage: str, message: str, *, retryable: bool = False) -> E
         "generator_rendering_coverage_repair",
     }:
         return GeneratorExecutorFailure("provider", message, retryable=retryable)
+    if stage in {"reviser", "reaudit"}:
+        return RevisionPipelineError("REVISION_EXECUTOR_FAILURE", stage, message, retryable=retryable)
     return AuditExecutorFailure("provider", message, retryable=retryable)
 
 
@@ -314,16 +339,17 @@ class CodexStageExecutor:
         response_path = call_root / "last-message.json"
         events_path = call_root / "events.jsonl"
         stderr_path = call_root / "stderr.log"
-        contract_extension = (
-            render_coverage_prompt_contract(stage, payload)
-            if stage in {
+        if stage in {
                 "generator_skeleton",
                 "generator_rendering",
                 "generator_skeleton_coverage_repair",
                 "generator_rendering_coverage_repair",
-            }
-            else ""
-        )
+        }:
+            contract_extension = render_coverage_prompt_contract(stage, payload)
+        elif stage == "audit":
+            contract_extension = render_audit_prompt_contract()
+        else:
+            contract_extension = ""
         prompt = "\n\n".join(value for value in (
             "You are the real semantic stage executor for an isolated fiction E2E test.",
             _stage_contract(stage, output_schema),

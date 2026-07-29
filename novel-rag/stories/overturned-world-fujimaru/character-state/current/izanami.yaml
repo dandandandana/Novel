@@ -7,49 +7,58 @@ metadata:
   character_id: izanami
   variant_id: izanami-main
   snapshot_type: current
-  effective_at: volume-04-chapter-017
-  last_updated: '2026-07-18'
+  effective_at: volume-04-chapter-020
+  last_updated: '2026-07-29'
   version: '1.2'
   status: active
   supersedes: state-current-izanami-v1.1
-  source_file: D:\Novel\outputs\第四卷_第15章_重写.txt; D:\Novel\outputs\第四卷_第16章_重写.txt; D:\Novel\outputs\第四卷_第17章_重写.txt
+  source_file: D:\Novel\outputs\第四卷_第19章_续写.txt; D:\Novel\outputs\第四卷_第20章_续写.txt
 character_state:
   current_position:
-    location: 月读命金地城主府；第15至17章未再被观察
+    location: 日本原有时代／特异点修复后的归还位置未明确
     companions: []
-    faction: 迦勒底协同行动方
+    faction: 本地神灵／迦勒底协同行动方
   physical:
-    health: 第15至17章没有新的可观察伤势
-    injuries: []
+    health: 重伤，随特异点修复被归还原有时代
+    injuries:
+    - 胸口遭白桦木杖重击凹陷
+    - 右臂连同长枪与月刃被反卷力量撕碎
+    - 右肩齐肩断裂，黑甲在归还时化为光屑
     fatigue: 是否仍持续承载居民生命联系未在正文确认
-    temporary_conditions: []
+    temporary_conditions:
+    - 无法随迦勒底灵子转移离开
     permanent_changes: []
   mental:
     dominant_emotions:
-    - 专注
+    - 冷静
+    - 坚定
+    - 接受归还
     current_pressure:
-    - 第15至17章没有她的直接视角或对话
+    - 严重伤势
+    - 特异点修复后的本地状态
     desires:
-    - 延续保护月读命金地居民的目标
+    - 完成本地神灵归还
+    - 延续对日本居民的保护
     fears: []
     unresolved_conflicts: []
     behavior_effects:
     - 不根据世界状态替她补写已知信息
   knowledge:
     known:
-    - 截至最后一次被观察时，她仍在城主府维持居民生命联系
+    - 神琦灰跨界袭击
+    - 圣杯回收进入倒计时
+    - 自己将随特异点修复归还原有时代
     unknown:
-    - 她是否确认弥勒死亡
-    - 居民生命联系是否随金地解封而变化
-    - 特异点坐标偏移
+    - 迦勒底撤离后的状态
+    - 卫宫白与神琦灰结果
     mistaken_beliefs: []
     suspicions: []
     secrets_held: []
   goals:
     immediate:
-    - 维持并确认居民生命状态
+    - 在原有时代稳定断臂与胸口伤势
     short_term:
-    - 等待能够验证生命联系是否解除的直接证据
+    - 确认特异点修复后的日本状态
     long_term:
     - 修复特异点并返回正常人理
     priorities:
@@ -69,13 +78,14 @@ character_state:
     lost: []
     damaged: []
   narrative:
-    current_arc: 日本下篇：伊耶那岐金地终战后
+    current_arc: 日本下篇结束：本地神灵归还原有时代
     completed_changes:
-    - 第15至17章没有新的出场事件
+    - 以黑月与神枪驰援
+    - 解放BEAST形态牵制神琦灰
+    - 随人理修复归还原有时代
     unresolved_flags:
-    - 居民生命联系现状
-    - 是否获知弥勒死亡
-    - 特异点偏移
+    - 断臂与胸口伤势
+    - 归还后的具体位置
     active_promises: []
     future_pressure:
     - 不得把作者已经知道的终战结果自动赋予角色

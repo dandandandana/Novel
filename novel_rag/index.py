@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
+import uuid
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -182,6 +184,57 @@ class SqliteIndex:
         ) for row in rows]
 
 
+def rebuild_scope_index_atomically(
+    index_directory: Path,
+    documents: list[RagDocument],
+    *,
+    story_id: str | None = None,
+) -> IndexBuildResult:
+    """Rebuild exactly one isolated partition and atomically replace its DB.
+
+    This deliberately does not enumerate or remove any other story database.
+    Callers remain responsible for validating the supplied document set.
+    """
+    if story_id is None:
+        scope = "shared"
+        target = shared_index_path(index_directory)
+        expected_story = SHARED_STORY_ID
+    else:
+        scope = story_id
+        target = story_index_path(index_directory, story_id)
+        expected_story = story_id
+    wrong_scope = sorted({
+        str(document.metadata.get("story_id", ""))
+        for document in documents
+        if str(document.metadata.get("story_id", "")) != expected_story
+    })
+    if wrong_scope:
+        raise ValueError(f"索引文档越过目标 scope: {wrong_scope}")
+
+    target.parent.mkdir(parents=True, exist_ok=True)
+    token = uuid.uuid4().hex
+    temporary = target.with_name(f".{target.name}.{token}.tmp")
+    backup = target.with_name(f".{target.name}.{token}.bak")
+    replaced = False
+    try:
+        document_count, chunk_count = SqliteIndex(temporary).rebuild(documents)
+        if target.exists():
+            os.replace(target, backup)
+        os.replace(temporary, target)
+        replaced = True
+        return IndexBuildResult(scope, target, document_count, chunk_count)
+    except Exception:
+        if replaced and target.exists():
+            target.unlink()
+        if backup.exists():
+            os.replace(backup, target)
+        raise
+    finally:
+        temporary.unlink(missing_ok=True)
+        if replaced:
+            backup.unlink(missing_ok=True)
+
+
 def rebuild_isolated_indexes(
     index_directory: Path,
     documents: list[RagDocument],
@@ -251,4 +304,11 @@ def search_isolated(
         previous = deduplicated.get(item.document_id)
         if previous is None or item.score > previous.score:
             deduplicated[item.document_id] = item
-    return sorted(deduplicated.values(), key=lambda item: item.score, reverse=True)[:limit]
+    # Canon is fact authority; Reference is searchable context only. This tie-in
+    # affects only the new Reference type and preserves ordering among old types.
+    authority = {"canon": 2, "reference": 1}
+    return sorted(
+        deduplicated.values(),
+        key=lambda item: (authority.get(item.document_type, 2), item.score),
+        reverse=True,
+    )[:limit]

@@ -1,0 +1,12 @@
+status: passed
+expected_changes: 2
+actual_changes: 2
+unexpected_changes: []
+expected_manifest: 63082c6a447a688d0ec51489004d0e4a6cb15fc07ab303ee75d438bd48fd7d0d
+actual_manifest: 63082c6a447a688d0ec51489004d0e4a6cb15fc07ab303ee75d438bd48fd7d0d
+canonical_prose_hash: 5521bcdbe2f05bcb4b0bb0c1eec3c4192d2afead6117ecc160119cc88d1a96a9
+retrieval:
+  canonical_document_indexed: true
+isolation:
+  cross_story_leaks: 0
+runtime_artifact_indexed: 0

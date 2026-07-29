@@ -1,0 +1,402 @@
+schema_version: repository-cleanup-inventory-v1.0
+generated_at: '2026-07-29T18:30:00+08:00'
+repository: D:/Novel
+inventory_basis:
+  git_commit: af86dfdfbf9e36be55380e1dbffda4bd99945867
+  tracked_files_at_head: 131878
+  tracked_bytes_at_head: 807453373
+  note: Candidates are grouped trees; every file belongs to exactly one candidate tree. Pre-existing user modifications are preserved as the cleanup baseline.
+reference_analysis:
+  searched: [Python imports, filesystem paths, pytest fixtures, Markdown references, YAML sources, registry references, scripts, CLI references]
+  result: Generated basetemp paths are referenced only as writable roots; no historical contents are active dependencies. Historical tests/runtime E2E paths have no external references.
+legacy_approved_drafts:
+  classification: KEEP
+  state: all six recorded drafts are migrated or already migrated, but cleanup intentionally retains every source in outputs/
+  evidence: [approved-legacy-migration-plan.yaml, approved-legacy-canon-migration-acceptance.md]
+candidates:
+  - path: .gitignore, AGENTS.md, README.md, pyproject.toml, and current root acceptance/migration reports
+    type: repository_controls_and_current_reports
+    size: null
+    last_modified: '2026-07-29T18:30:00+08:00'
+    classification: KEEP
+    reason: Current entry points, repository policy, package contract, accepted migration evidence, and final Foundation reports.
+    referenced_by: [Git, Codex, package tooling, operator workflow]
+    test_dependency: true
+    runtime_dependency: true
+    production_dependency: true
+    safe_to_delete: false
+    safe_to_archive: false
+    recommended_action: keep
+  - path: .agents/ and .codex/
+    type: empty_local_tooling_directories
+    size: 0
+    last_modified: '2026-07-12T21:03:17+08:00'
+    classification: REVIEW
+    reason: Empty, but ownership and local-tool expectations are not established.
+    referenced_by: []
+    test_dependency: false
+    runtime_dependency: unknown
+    production_dependency: false
+    safe_to_delete: false
+    safe_to_archive: false
+    recommended_action: manual decision; no action
+  - path: novel_rag/
+    type: source_tree
+    size: 492462
+    last_modified: '2026-07-29T17:33:04+08:00'
+    classification: KEEP
+    reason: Current implementation, including pre-existing uncommitted Foundation work.
+    referenced_by: [pyproject.toml, scripts/, tests/]
+    test_dependency: true
+    runtime_dependency: true
+    production_dependency: true
+    safe_to_delete: false
+    safe_to_archive: false
+    recommended_action: keep unchanged
+  - path: novel-rag/
+    type: production_library
+    size: 32092527
+    last_modified: '2026-07-29T17:38:11+08:00'
+    classification: KEEP
+    reason: Protected production data, active specs, registry, runtime records, and indexes.
+    referenced_by: [novel_rag/, scripts/, tests/, skills/workflow.md]
+    test_dependency: true
+    runtime_dependency: true
+    production_dependency: true
+    safe_to_delete: false
+    safe_to_archive: false
+    recommended_action: protect with before/after manifest
+  - path: tests/
+    type: test_tree_excluding_grouped_runtime_evidence
+    size: 21120325
+    last_modified: '2026-07-29T17:45:10+08:00'
+    classification: KEEP
+    reason: Active deterministic regression and minimal real-failure fixtures; generated runtime subtrees are classified separately.
+    referenced_by: [pyproject.toml, verification scripts]
+    test_dependency: true
+    runtime_dependency: false
+    production_dependency: false
+    safe_to_delete: false
+    safe_to_archive: false
+    recommended_action: keep active tests and tests/fixtures
+  - path: tests/runtime/e2e-20260727*/
+    type: historical_real_and_structural_e2e_evidence
+    size: 65324312
+    last_modified: '2026-07-27T23:59:59+08:00'
+    classification: ARCHIVE
+    reason: Complete historical task trees are not referenced by tests; synthetic regressions now cover the contracts.
+    referenced_by: []
+    test_dependency: false
+    runtime_dependency: false
+    production_dependency: false
+    safe_to_delete: false
+    safe_to_archive: true
+    recommended_action: package under backups/archive/engineering-history
+  - path: tests/runtime/e2e-20260728*/
+    type: untracked_historical_real_e2e_evidence
+    size: null
+    last_modified: '2026-07-29T13:09:47+08:00'
+    classification: ARCHIVE
+    reason: Untracked completed runtime evidence; active regression tests do not refer to these paths.
+    referenced_by: []
+    test_dependency: false
+    runtime_dependency: false
+    production_dependency: false
+    safe_to_delete: false
+    safe_to_archive: true
+    recommended_action: include in runtime evidence archive
+  - path: tests/runtime/reviser-foundation/
+    type: untracked_acceptance_evidence
+    size: null
+    last_modified: '2026-07-29T13:09:47+08:00'
+    classification: ARCHIVE
+    reason: Completed large acceptance evidence; final reports and deterministic tests remain.
+    referenced_by: []
+    test_dependency: false
+    runtime_dependency: false
+    production_dependency: false
+    safe_to_delete: false
+    safe_to_archive: true
+    recommended_action: include in runtime evidence archive
+  - path: tests/runtime/runtime-pressure/
+    type: untracked_acceptance_evidence
+    size: null
+    last_modified: '2026-07-29T13:09:47+08:00'
+    classification: ARCHIVE
+    reason: Completed pressure evidence; final deterministic regression remains.
+    referenced_by: []
+    test_dependency: false
+    runtime_dependency: false
+    production_dependency: false
+    safe_to_delete: false
+    safe_to_archive: true
+    recommended_action: include in runtime evidence archive
+  - path: tests/runtime/judgment-contract-facts.yaml
+    type: minimal_regression_fixture
+    size: null
+    last_modified: '2026-07-29T13:09:47+08:00'
+    classification: KEEP
+    reason: Compact machine-readable contract evidence.
+    referenced_by: [tests]
+    test_dependency: true
+    runtime_dependency: false
+    production_dependency: false
+    safe_to_delete: false
+    safe_to_archive: false
+    recommended_action: keep
+  - path: .test-tmp/
+    type: generated_pytest_basetemp
+    size: 531265825
+    last_modified: '2026-07-29T16:55:06+08:00'
+    classification: DELETE
+    reason: Regenerable pytest workspaces; only the base path is referenced.
+    referenced_by: [novel-rag/WORKFLOW.md, verification scripts]
+    test_dependency: false
+    runtime_dependency: false
+    production_dependency: false
+    safe_to_delete: true
+    safe_to_archive: false
+    recommended_action: delete after dry-run and ignore future contents
+  - path: .planning-pipeline-temp/
+    type: generated_pytest_basetemp
+    size: 1544618
+    last_modified: '2026-07-29T10:03:33+08:00'
+    classification: DELETE
+    reason: Regenerable planning verification workspace.
+    referenced_by: [scripts/verify_planning_pipeline.py]
+    test_dependency: false
+    runtime_dependency: false
+    production_dependency: false
+    safe_to_delete: true
+    safe_to_archive: false
+    recommended_action: delete after dry-run and ignore future contents
+  - path: .outline-mvp-temp/
+    type: generated_temp
+    size: null
+    last_modified: '2026-07-29T10:03:34+08:00'
+    classification: DELETE
+    reason: Untracked, completed verification workspace.
+    referenced_by: [scripts/verify_outline_mvp.py]
+    test_dependency: false
+    runtime_dependency: false
+    production_dependency: false
+    safe_to_delete: true
+    safe_to_archive: false
+    recommended_action: delete after dry-run and ignore future contents
+  - path: pytest-full-final/
+    type: generated_pytest_basetemp
+    size: 54433066
+    last_modified: '2026-07-27T13:18:56+08:00'
+    classification: DELETE
+    reason: Completed full-suite workspace with no external references.
+    referenced_by: []
+    test_dependency: false
+    runtime_dependency: false
+    production_dependency: false
+    safe_to_delete: true
+    safe_to_archive: false
+    recommended_action: delete
+  - path: pytest-generator-second-fix-03/
+    type: generated_pytest_basetemp
+    size: 24927063
+    last_modified: '2026-07-27T12:45:13+08:00'
+    classification: DELETE
+    reason: Completed generator test workspace with no external references.
+    referenced_by: []
+    test_dependency: false
+    runtime_dependency: false
+    production_dependency: false
+    safe_to_delete: true
+    safe_to_archive: false
+    recommended_action: delete
+  - path: pytest-inherited-hash-fix/
+    type: generated_pytest_basetemp
+    size: 9830691
+    last_modified: '2026-07-27T13:08:24+08:00'
+    classification: DELETE
+    reason: Completed hash regression workspace with no external references.
+    referenced_by: []
+    test_dependency: false
+    runtime_dependency: false
+    production_dependency: false
+    safe_to_delete: true
+    safe_to_archive: false
+    recommended_action: delete
+  - path: pytest-*/
+    type: other_generated_pytest_basetemps
+    size: null
+    last_modified: '2026-07-28T20:00:00+08:00'
+    classification: DELETE
+    reason: Untracked completed test workspaces listed in the worktree status.
+    referenced_by: []
+    test_dependency: false
+    runtime_dependency: false
+    production_dependency: false
+    safe_to_delete: true
+    safe_to_archive: false
+    recommended_action: delete only enumerated root directories
+  - path: tests/runtime/pytest-generator-second-fix-02/
+    type: generated_pytest_basetemp
+    size: 25256199
+    last_modified: '2026-07-27T12:45:00+08:00'
+    classification: DELETE
+    reason: Completed generated workspace; tests do not reference its contents.
+    referenced_by: []
+    test_dependency: false
+    runtime_dependency: false
+    production_dependency: false
+    safe_to_delete: true
+    safe_to_archive: false
+    recommended_action: delete
+  - path: tests/runtime/pytest-merge-list-fix/
+    type: generated_pytest_basetemp
+    size: 9353403
+    last_modified: '2026-07-27T12:45:00+08:00'
+    classification: DELETE
+    reason: Completed generated workspace; tests do not reference its contents.
+    referenced_by: []
+    test_dependency: false
+    runtime_dependency: false
+    production_dependency: false
+    safe_to_delete: true
+    safe_to_archive: false
+    recommended_action: delete
+  - path: .pytest_cache/ and **/__pycache__/
+    type: generated_cache
+    size: null
+    last_modified: '2026-07-29T18:30:00+08:00'
+    classification: DELETE
+    reason: Generated-only cache covered by ignore rules.
+    referenced_by: []
+    test_dependency: false
+    runtime_dependency: false
+    production_dependency: false
+    safe_to_delete: true
+    safe_to_archive: false
+    recommended_action: delete
+  - path: outputs/
+    type: human_authored_and_workflow_outputs
+    size: 1015264
+    last_modified: '2026-07-29T16:54:12+08:00'
+    classification: KEEP
+    reason: Contains approved drafts and possible human assets; migration status does not authorize source cleanup in this goal.
+    referenced_by: [approved-legacy-migration-plan.yaml, Canon source metadata]
+    test_dependency: false
+    runtime_dependency: false
+    production_dependency: true
+    safe_to_delete: false
+    safe_to_archive: false
+    recommended_action: keep byte-for-byte
+  - path: backups/
+    type: recovery_assets
+    size: 20540456
+    last_modified: '2026-07-18T20:42:15+08:00'
+    classification: KEEP
+    reason: Goal forbids aggressive backup cleanup; includes restore baseline.
+    referenced_by: [scripts/verify_backup_restore.py]
+    test_dependency: true
+    runtime_dependency: false
+    production_dependency: false
+    safe_to_delete: false
+    safe_to_archive: false
+    recommended_action: keep; add engineering-history archive only
+  - path: scripts/
+    type: maintenance_scripts
+    size: 439885
+    last_modified: '2026-07-29T16:21:55+08:00'
+    classification: KEEP
+    reason: ACTIVE verification runners coexist with LEGACY/ONE_SHOT migration tools whose future data-maintenance use is not fully resolvable.
+    referenced_by: [README.md, WORKFLOW.md, acceptance reports]
+    test_dependency: true
+    runtime_dependency: true
+    production_dependency: true
+    safe_to_delete: false
+    safe_to_archive: false
+    recommended_action: keep; classify individual scripts below
+  - path: repo-inventory.txt
+    type: superseded_generated_inventory
+    size: 81726
+    last_modified: '2026-07-26T11:00:43+08:00'
+    classification: ARCHIVE
+    reason: Historical tree/inventory superseded by this cleanup inventory.
+    referenced_by: []
+    test_dependency: false
+    runtime_dependency: false
+    production_dependency: false
+    safe_to_delete: false
+    safe_to_archive: true
+    recommended_action: move to docs/archive/engineering-history
+  - path: codex-goal-*.md and project-tree.txt
+    type: superseded_design_and_tree_documents
+    size: 21841908
+    last_modified: '2026-07-29T18:24:25+08:00'
+    classification: ARCHIVE
+    reason: These eight tracked files were already deleted from the root before cleanup; the baseline commit remains authoritative historical evidence.
+    referenced_by: []
+    test_dependency: false
+    runtime_dependency: false
+    production_dependency: false
+    safe_to_delete: false
+    safe_to_archive: true
+    recommended_action: preserve the pre-cleanup Git blobs in backups/archive/design-history without restoring root copies
+  - path: exports/
+    type: engineering_diagrams
+    size: 823889
+    last_modified: '2026-07-28T20:32:37+08:00'
+    classification: KEEP
+    reason: Current architecture, workflow, and project-tree diagrams; regenerate only current file tree after cleanup.
+    referenced_by: [human documentation]
+    test_dependency: false
+    runtime_dependency: false
+    production_dependency: false
+    safe_to_delete: false
+    safe_to_archive: true
+    recommended_action: keep current diagrams
+  - path: .writing-deps/
+    type: bundled_tooling_dependencies
+    size: 7002533
+    last_modified: '2026-07-26T16:51:01+08:00'
+    classification: REVIEW
+    reason: Tracked dependency bundle; reproducibility and ownership are unclear.
+    referenced_by: [local writing tooling]
+    test_dependency: unknown
+    runtime_dependency: false
+    production_dependency: false
+    safe_to_delete: false
+    safe_to_archive: false
+    recommended_action: manual decision; no action
+  - path: 111.py
+    type: unknown_script
+    size: 2131
+    last_modified: '2026-07-27T18:59:12+08:00'
+    classification: REVIEW
+    reason: Purpose and authorship are not sufficiently established.
+    referenced_by: []
+    test_dependency: false
+    runtime_dependency: unknown
+    production_dependency: unknown
+    safe_to_delete: false
+    safe_to_archive: false
+    recommended_action: manual decision; no action
+  - path: add/
+    type: user_input_boundary
+    size: 176
+    last_modified: '2026-07-12T21:27:59+08:00'
+    classification: REVIEW
+    reason: Contains `Userwork.txt`; user-authored input boundaries are never inferred to be cleanup artifacts.
+    referenced_by: [user workflow]
+    test_dependency: false
+    runtime_dependency: unknown
+    production_dependency: unknown
+    safe_to_delete: false
+    safe_to_archive: false
+    recommended_action: manual decision; no action
+script_classification:
+  ACTIVE: [run_retrieval_tests.py, verify_audit_foundation.py, verify_backup_restore.py, verify_generator_foundation.py, verify_multi_story_isolation.py, verify_outline_mvp.py, verify_planning_pipeline.py, run_codex_self_e2e.py, retry_runtime_orchestrator_e2e.py, run_reviser_foundation_e2e.py, run_runtime_orchestrator_e2e.py, run_runtime_pressure_acceptance.py, run_writeback_foundation_e2e.py]
+  LEGACY: [migrate_to_multi_story_layout.py, import_chapter14_history.py, import_character_expansion.py, import_fate_sources.py, import_li_zhouwei_character.py, import_master_style_patch.py, import_native_chinese_dialogue.py, import_style_constraints.py, import_style_continuity_modules.py, promote_chapters_11_13.py, promote_rewritten_chapters_15_17.py, write_chapter14_current_state.py]
+  ONE_SHOT: [consolidate_chapter_14_paragraphs.py, consolidate_chapters_15_17_paragraphs.py]
+  UNKNOWN: [audit_chapter_14.py, audit_chapter_14_style.py, audit_chapters_15_17.py, audit_chapters_15_17_rewrite.py, check_chapter14_li_zhouwei_import.py, check_qihuang_rag_import.py]
+known_preexisting_issue:
+  path: novel-rag/stories/overturned-world-fujimaru/registry/module-map.yaml
+  issue: judgment-global-v1.1 remains referenced by active_versions although deprecated
+  action: report only; do not repair

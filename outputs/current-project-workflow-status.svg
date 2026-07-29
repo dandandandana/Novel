@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1380" viewBox="0 0 1900 1380" role="img" aria-labelledby="title desc">
+  <title id="title">Novel RAG 当前端到端工程流程</title>
+  <desc id="desc">展示从精确 Outline Stack、Planning、生成、审计、授权修订、用户审批到原子正式回写的完整流程，以及失败、恢复和隔离边界。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06101d"/><stop offset="1" stop-color="#121d32"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".34"/></filter>
+    <marker id="green" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0L12 6 0 12Z" fill="#54d6a1"/></marker>
+    <marker id="blue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0L12 6 0 12Z" fill="#60a5fa"/></marker>
+    <marker id="amber" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0L12 6 0 12Z" fill="#f4b454"/></marker>
+    <marker id="red" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0L12 6 0 12Z" fill="#ee7780"/></marker>
+    <style>
+      .title{font:700 44px "Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#f7fbff}.sub{font:400 18px "Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#9eb1c7}.lane{font:700 18px "Microsoft YaHei",sans-serif;fill:#8ca3bb;letter-spacing:2px}.head{font:700 20px "Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#f5f9ff}.body{font:400 14px "Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#c0cedd}.small{font:400 12px "Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#92a7bb}.mono{font:500 12px Consolas,"Microsoft YaHei",monospace;fill:#b9cfe2}.badge{font:700 12px "Microsoft YaHei",sans-serif}.flow{fill:none;stroke:#54d6a1;stroke-width:3;marker-end:url(#green)}.gateflow{fill:none;stroke:#60a5fa;stroke-width:3;marker-end:url(#blue)}.authflow{fill:none;stroke:#f4b454;stroke-width:3;marker-end:url(#amber)}.fail{fill:none;stroke:#ee7780;stroke-width:2;stroke-dasharray:7 6;marker-end:url(#red)}.support{fill:none;stroke:#66819c;stroke-width:2;stroke-dasharray:6 6}.node{fill:#103432;stroke:#4fd1a1;stroke-width:2}.gate{fill:#153252;stroke:#60a5fa;stroke-width:2}.auth{fill:#3a2c17;stroke:#f4b454;stroke-width:2}.io{fill:#172839;stroke:#6f8eaa;stroke-width:1.8}.failbox{fill:#391f28;stroke:#ee7780;stroke-width:1.8}.rail{fill:#151f2e;stroke:#526b83;stroke-width:1.5}.commit{fill:#173d35;stroke:#7be0b4;stroke-width:2.4}
+    </style>
+  </defs>
+  <rect width="1900" height="1380" fill="url(#bg)"/><circle cx="1740" cy="70" r="260" fill="#1c456f" opacity=".18"/><circle cx="90" cy="1320" r="280" fill="#0b5b4a" opacity=".10"/>
+  <text x="64" y="68" class="title">Novel RAG · 当前端到端工程流程</text>
+  <text x="66" y="104" class="sub">精确资料边界 → 合同化规划 → 两阶段生成 → 八维审计 → 授权修订 → 哈希审批 → 原子回写</text>
+  <g transform="translate(1470 38)"><rect width="365" height="78" rx="16" fill="#0d1928" stroke="#2d4359"/><circle cx="24" cy="25" r="7" fill="#54d6a1"/><text x="39" y="30" class="small">自动执行与 validator gate</text><circle cx="205" cy="25" r="7" fill="#f4b454"/><text x="220" y="30" class="small">显式授权 / 审批</text><circle cx="24" cy="54" r="7" fill="#ee7780"/><text x="39" y="59" class="small">失败后停止并保留证据</text></g>
+
+  <rect x="46" y="145" width="1808" height="204" rx="22" fill="#0b1625" stroke="#24394f"/><text x="66" y="178" class="lane">1 · 输入与精确解析</text>
+  <path class="flow" d="M320 252H389"/><path class="flow" d="M673 252H742"/><path class="flow" d="M1026 252H1095"/><path class="flow" d="M1379 252H1448"/>
+  <g filter="url(#shadow)">
+    <rect class="io" x="72" y="199" width="248" height="108" rx="16"/><text x="96" y="233" class="head">Runtime Request</text><text x="96" y="260" class="body">story / timeline / 卷章坐标</text><text x="96" y="283" class="small">task_id · run_id · target length</text>
+    <rect class="io" x="389" y="199" width="284" height="108" rx="16"/><text x="413" y="233" class="head">Exact Outline Stack</text><text x="413" y="260" class="body">series → volume → chapter</text><text x="413" y="283" class="small">scene 可缺失；不做相似度猜测</text>
+    <rect class="node" x="742" y="199" width="284" height="108" rx="16"/><text x="766" y="233" class="head">Resolved Contract</text><text x="766" y="260" class="body">约束、节点与 source trace</text><text x="766" y="283" class="small">hard conflict 立即停止</text>
+    <rect class="io" x="1095" y="199" width="284" height="108" rx="16"/><text x="1119" y="233" class="head">精确资料检索</text><text x="1119" y="260" class="body">目标 story.db + shared.db</text><text x="1119" y="283" class="small">Canon / History / State 最小上下文</text>
+    <rect class="gate" x="1448" y="199" width="330" height="108" rx="16"/><text x="1472" y="233" class="head">Identity / Provenance Gate</text><text x="1472" y="260" class="body">作品、世界线、模块版本、来源</text><text x="1472" y="283" class="small">跨作品与 deprecated 输入拒绝</text>
+  </g>
+
+  <rect x="46" y="371" width="1808" height="226" rx="22" fill="#0b1625" stroke="#24394f"/><text x="66" y="404" class="lane">2 · PLANNING：只生成执行合同与资源计划</text>
+  <path class="flow" d="M335 493H413"/><path class="gateflow" d="M683 493H761"/><path class="flow" d="M1031 493H1109"/><path class="gateflow" d="M1379 493H1457"/>
+  <g filter="url(#shadow)">
+    <rect class="node" x="72" y="433" width="263" height="122" rx="16"/><text x="96" y="468" class="head">Ruler</text><text x="96" y="496" class="body">消费 resolved contract</text><text x="96" y="519" class="body">产出 execution contract</text><text x="96" y="540" class="small">不重读原始 Outline</text>
+    <rect class="gate" x="413" y="433" width="270" height="122" rx="16"/><text x="437" y="468" class="head">Execution Validator</text><text x="437" y="496" class="body">身份、约束、blocking unknown</text><text x="437" y="519" class="body">模块与 source trace</text><text x="437" y="540" class="small">PASS 才可继续</text>
+    <rect class="node" x="761" y="433" width="270" height="122" rx="16"/><text x="785" y="468" class="head">Writing Context</text><text x="785" y="496" class="body">最小检索上下文</text><text x="785" y="519" class="body">active module selection</text><text x="785" y="540" class="small">持久资料只读</text>
+    <rect class="node" x="1109" y="433" width="270" height="122" rx="16"/><text x="1133" y="468" class="head">Judgment</text><text x="1133" y="496" class="body">节点轻重、合并与预算</text><text x="1133" y="519" class="body">generation-plan-v1.1</text><text x="1133" y="540" class="small">可选一次受限 repair</text>
+    <rect class="gate" x="1457" y="433" width="321" height="122" rx="16"/><text x="1481" y="468" class="head">Generation Plan Gate</text><text x="1481" y="496" class="body">节点顺序 / coverage / budget</text><text x="1481" y="519" class="body">不变量与 canonicalization</text><text x="1481" y="540" class="small">STOP_BEFORE_GENERATOR handoff</text>
+  </g>
+
+  <rect x="46" y="619" width="1808" height="230" rx="22" fill="#0b1625" stroke="#24394f"/><text x="66" y="652" class="lane">3 · GENERATE &amp; AUDIT：逐级验证，失败不越过下一门</text>
+  <path class="flow" d="M338 745H410"/><path class="flow" d="M688 745H760"/><path class="flow" d="M1038 745H1110"/><path class="gateflow" d="M1388 745H1460"/>
+  <g filter="url(#shadow)">
+    <rect class="node" x="72" y="682" width="266" height="128" rx="16"/><text x="96" y="717" class="head">Generator Skeleton</text><text x="96" y="745" class="body">完整因果骨架与低修辞正文</text><text x="96" y="768" class="body">coverage / span / budget</text><text x="96" y="791" class="small">失败 → STOP_BEFORE_RENDERING</text>
+    <rect class="node" x="410" y="682" width="278" height="128" rx="16"/><text x="434" y="717" class="head">Generator Rendering</text><text x="434" y="745" class="body">仅强化已授权 S / A</text><text x="434" y="768" class="body">继承 Skeleton coverage hash</text><text x="434" y="791" class="small">失败 → STOP_BEFORE_AUDIT</text>
+    <rect class="node" x="760" y="682" width="278" height="128" rx="16"/><text x="784" y="717" class="head">Eight-Dimension Audit</text><text x="784" y="745" class="body">Ruler / Canon / 连续性 / 人物</text><text x="784" y="768" class="body">Judgment / 结构 / 文风 / 句词</text><text x="784" y="791" class="small">critical / major 阻止 release</text>
+    <rect class="node" x="1110" y="682" width="278" height="128" rx="16"/><text x="1134" y="717" class="head">Revision Plan</text><text x="1134" y="745" class="body">按依赖排序的局部修订动作</text><text x="1134" y="768" class="body">此处不修改正文</text><text x="1134" y="791" class="small">validator 通过才建立 checkpoint</text>
+    <rect class="gate" x="1460" y="682" width="318" height="128" rx="16"/><text x="1484" y="717" class="head">STOP_BEFORE_REVISION</text><text x="1484" y="745" class="body">默认成功边界</text><text x="1484" y="768" class="body">resume 为严格 no-op</text><text x="1484" y="791" class="small">需要显式 authorize-revision</text>
+  </g>
+
+  <rect x="46" y="871" width="1808" height="218" rx="22" fill="#0b1625" stroke="#3f392b"/><text x="66" y="904" class="lane">4 · 授权修订与用户审批：两道人工权限边界</text>
+  <path class="authflow" d="M355 985H421"/><path class="authflow" d="M705 985H771"/><path class="authflow" d="M1055 985H1121"/><path class="authflow" d="M1405 985H1471"/>
+  <g filter="url(#shadow)">
+    <rect class="auth" x="72" y="937" width="283" height="104" rx="16"/><text x="96" y="971" class="head">Authorize Revision</text><text x="96" y="998" class="body">只授权选中的 action IDs</text><text x="96" y="1021" class="small">局部、可验证、不可扩权</text>
+    <rect class="auth" x="421" y="937" width="284" height="104" rx="16"/><text x="445" y="971" class="head">Reviser</text><text x="445" y="998" class="body">执行一次修订并验证 contract</text><text x="445" y="1021" class="small">输出 revised draft artifact</text>
+    <rect class="auth" x="771" y="937" width="284" height="104" rx="16"/><text x="795" y="971" class="head">Re-Audit</text><text x="795" y="998" class="body">复核授权动作与 release gate</text><text x="795" y="1021" class="small">不通过则回到失败边界</text>
+    <rect class="auth" x="1121" y="937" width="284" height="104" rx="16"/><text x="1145" y="971" class="head">Awaiting Approval</text><text x="1145" y="998" class="body">等待用户明确确认</text><text x="1145" y="1021" class="small">聊天语义和文件名均不算批准</text>
+    <rect class="auth" x="1471" y="937" width="307" height="104" rx="16"/><text x="1495" y="971" class="head">Approve Exact SHA-256</text><text x="1495" y="998" class="body">绑定修订稿、计划、Re-Audit</text><text x="1495" y="1021" class="small">状态 → USER_APPROVED</text>
+  </g>
+
+  <rect x="46" y="1111" width="1808" height="196" rx="22" fill="#0b1625" stroke="#3f392b"/><text x="66" y="1144" class="lane">5 · CANONICAL WRITEBACK：预演、事务提交与可恢复终态</text>
+  <path class="authflow" d="M385 1224H471"/><path class="authflow" d="M815 1224H901"/><path class="authflow" d="M1245 1224H1331"/>
+  <g filter="url(#shadow)">
+    <rect class="auth" x="72" y="1173" width="313" height="105" rx="16"/><text x="96" y="1207" class="head">Writeback Dry-Run</text><text x="96" y="1234" class="body">state delta / plan / preview / validation</text><text x="96" y="1257" class="small">零模型调用 · 零生产 mutation</text>
+    <rect class="auth" x="471" y="1173" width="344" height="105" rx="16"/><text x="495" y="1207" class="head">Stage Transaction</text><text x="495" y="1234" class="body">after-images / backups / journal</text><text x="495" y="1257" class="small">逐目标 CAS 与 production manifest</text>
+    <rect class="auth" x="901" y="1173" width="344" height="105" rx="16"/><text x="925" y="1207" class="head">Ordered Commit</text><text x="925" y="1234" class="body">正文 → History → State → Outline</text><text x="925" y="1257" class="small">索引最后提交；崩溃可恢复或回滚</text>
+    <rect class="commit" x="1331" y="1173" width="447" height="105" rx="16"/><text x="1355" y="1207" class="head">WRITEBACK_COMMITTED</text><text x="1355" y="1234" class="body">正式资料与隔离索引一致</text><text x="1355" y="1257" class="small">重复 resume/writeback 幂等返回 already_committed</text>
+  </g>
+
+  <path class="support" d="M1812 199V1278"/>
+  <g transform="translate(1515 1318)"><rect class="rail" x="0" y="0" width="310" height="42" rx="14"/><text x="18" y="26" class="small">全程：manifest · hash · attempt · checkpoint</text></g>
+  <path class="fail" d="M548 555V585H1840V1330H1710"/><path class="fail" d="M1244 555V585"/><path class="fail" d="M899 810V836"/><path class="fail" d="M913 1041V1064"/><path class="fail" d="M1073 1278V1328H1388"/>
+  <g transform="translate(1180 1318)"><rect class="failbox" x="0" y="0" width="300" height="42" rx="14"/><text x="18" y="26" class="small">FAILED / CANCELLED · 保留证据 · 显式 retry</text></g>
+  <text x="66" y="1348" class="small">持久边界：Planning、Generator、Audit、Reviser 默认只写 runtime；只有精确哈希审批与 writeback validation 全部通过后，事务才可修改 Canon / History / State / Outline / Index。</text>
+</svg>

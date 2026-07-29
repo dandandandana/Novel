@@ -7,67 +7,63 @@ metadata:
   character_id: sengo-muramasa
   variant_id: sengo-muramasa-main
   snapshot_type: current
-  effective_at: volume-04-chapter-017
-  last_updated: '2026-07-18'
+  effective_at: volume-04-chapter-020
+  last_updated: '2026-07-29'
   version: '1.2'
   status: active
   supersedes: state-current-sengo-muramasa-v1.1
-  source_file: D:\Novel\outputs\第四卷_第15章_重写.txt; D:\Novel\outputs\第四卷_第16章_重写.txt; D:\Novel\outputs\第四卷_第17章_重写.txt
+  source_file: D:\Novel\outputs\第四卷_第18章_续写.txt; D:\Novel\outputs\第四卷_第19章_续写.txt; D:\Novel\outputs\第四卷_第20章_续写.txt
 character_state:
   current_position:
-    location: 伊耶那岐宫废墟
+    location: 伊耶那岐金地；未进入回收坐标，特异点修复后去向未确认
     companions:
-    - 藤丸立香
-    - 言峰士郎
-    - 玛修·基列莱特
     - 祁荒
-    faction: 迦勒底协同行动方
+    faction: 迦勒底协同行动方／未归还
   physical:
-    health: 重伤，仍能勉强站立与拖拽同伴
+    health: 极重伤，最后被观察时仍留在金地
     injuries:
-    - 右肋遭弥勒拳锋撕裂
-    - 右臂大半皮肉烧尽
-    - 裸露骨骼布满黑色裂纹
-    - 心口禊祓火纹在终战后熄灭
+    - 右臂大半皮肉烧尽并布满黑色骨裂
+    - 白火在抵挡神琦灰时被压回胸口
+    - 终战与撤离冲击令旧伤持续恶化
     fatigue: 连续承载多种禊祓并完成最终斩击后的极重度消耗
     temporary_conditions:
     - 右臂暂时无法正常再生
     permanent_changes: []
   mental:
     dominant_emotions:
-    - 坚定
-    - 疲惫
     - 务实
+    - 疲惫
+    - 坚定
     current_pressure:
     - 右臂严重损毁
     - 多种禊祓状态不明
+    - 未进入灵子转移回收坐标
     desires:
-    - 确认同伴伤势并处理终战后续
+    - 稳定右臂与禊祓反噬
+    - 后续状态未确认
     fears: []
     unresolved_conflicts: []
     behavior_effects:
     - 拒绝因看不见未来而替养育自己的人认输
   knowledge:
     known:
-    - 众人能够为自己争取三秒开路窗口
-    - 斩尽三千繁华梦完成后地底出现带旧伤的惨白弧面
-    - 自己在斩击时无法确认地底异常的本质
-    - 弥勒已经死亡，金地封锁解除
+    - 神琦灰为跨界袭击者
+    - 卫宫白压回最强炮击
+    - 自己与祁荒没有进入回收坐标
     unknown:
-    - 地底惨白弧面的身份与完整结构
-    - 四种禊祓恢复时间
-    - 特异点偏移原因
+    - 右臂与禊祓恢复时间
+    - 杨浞真实状态
+    - 特异点修复后的自身去向
     mistaken_beliefs: []
     suspicions: []
     secrets_held: []
   goals:
     immediate:
-    - 稳定右臂与禊祓反噬
-    - 协助照看负伤同伴
+    - 状态未确认
     short_term:
-    - 查明地底异常与特异点偏移
+    - 状态未确认
     long_term:
-    - 修复特异点并返回正常人理
+    - 状态未确认
     priorities:
     - 同伴生存
     - 确认特异点异常
@@ -104,16 +100,15 @@ character_state:
     damaged:
     - 终战短刀与天羽羽斩均已崩散
   narrative:
-    current_arc: 日本下篇：伊耶那岐金地终战后
+    current_arc: 日本下篇结束：未进入回收坐标
     completed_changes:
-    - 以三秒窗口集约禊祓完成最终刀
-    - 解放斩尽三千繁华梦与天羽羽斩
-    - 斩开弥勒并令对星余量折入地底
+    - 参与盾阵与撤离防护
+    - 与祁荒一同留在金地
     unresolved_flags:
-    - 地底异常本质
-    - 禊祓恢复
+    - 特异点修复后的去向
     - 右臂修复
-    - 特异点坐标偏移
+    - 禊祓恢复
+    - 杨浞信号丢失
     active_promises: []
     future_pressure:
     - 终战核心已经完成，但代价使其短期无法再次承担同等级斩击

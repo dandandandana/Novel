@@ -1,0 +1,114 @@
+metadata:
+  document_id: state-current-yang-zhuo-v1.3
+  story_id: overturned-world-fujimaru
+  timeline_id: main
+  document_type: character_state
+  title: 当前状态-杨浞
+  character_id: yang-zhuo
+  variant_id: yang-zhuo-main
+  snapshot_type: current
+  effective_at: volume-04-chapter-020
+  last_updated: '2026-07-29'
+  version: '1.3'
+  status: active
+  supersedes: state-current-yang-zhuo-v1.2
+  source_file: D:\Novel\outputs\第四卷_第18章_续写.txt; D:\Novel\outputs\第四卷_第19章_续写.txt; D:\Novel\outputs\第四卷_第20章_续写.txt
+character_state:
+  current_position:
+    location: 日本特异点最终炮线；修复后去向未确认
+    companions: []
+    faction: 迦勒底协同行动方
+  physical:
+    health: 生命与灵基信号丢失，真实状态未获正文确认
+    injuries:
+    - 左臂缺失
+    - 右手与小臂被第一炮烧毁
+    - 胸口被断鞭与白桦木杖贯穿
+    - 腹部伤口彻底撕开
+    - 最终在神琦灰白光前倒下
+    fatigue: 全部真炁、水火与重压能力耗尽
+    temporary_conditions:
+    - 无法被王之财宝门扉回收
+    - 生命与灵基信号丢失
+    permanent_changes: []
+  mental:
+    dominant_emotions:
+    - 决绝
+    - 清醒
+    - 对同伴未来的信任
+    current_pressure:
+    - 所有可见活路都无法让全员跨过最后之门
+    desires:
+    - 让藤丸立香与所有同伴继续向前
+    fears: []
+    unresolved_conflicts: []
+    behavior_effects:
+    - 主动放弃能够保全自己的未来分支，不再为自己保留下一次
+  knowledge:
+    known:
+    - 自己存在大量能够独自活下来的分支
+    - 没有一条活路能让自己陪所有人跨过最后之门
+    - 立香一行仍会走向后续特异点并最终再面对神琦灰
+    unknown:
+    - 信号丢失后的自身状态
+    mistaken_beliefs: []
+    suspicions: []
+    secrets_held: []
+  goals:
+    immediate:
+    - 状态未确认
+    short_term:
+    - 若仍可返回，则在同伴跨越未来后再会
+    long_term:
+    - 让迦勒底继续向前
+    priorities:
+    - 同伴生存
+    - 确认特异点异常
+    obstacles:
+    - 严重伤势
+    - 宝具损伤
+    - 行动能力不足
+  relationships:
+  - target_character: gilgamesh
+    relationship_type: 并肩作战的王者
+    trust: 可以在关键时刻交换战术情报
+    dependence: 宝库与情报互补
+    hostility: 竞争性口角
+    current_attitude: 负伤期间仍直接指挥其从宝库取物
+    unresolved_issues:
+    - 大戟来历没有在场上说明
+    recent_change: 共同通过通讯把无名大戟交到士郎视野中
+  abilities:
+    available:
+    - 真炁六水火
+    - 修武星
+    - 霞羽客
+    - 檀真
+    - 天武真炁神煞真君
+    - 问武平清觯
+    - 奉真策玄鞭
+    unavailable: []
+    newly_acquired: []
+    consumed_resources: []
+    active_costs:
+    - 六重水火全部熄灭
+    - 真炁耗尽
+    - 无丈与未来分支不再为自身保留
+  inventory:
+    carried: []
+    lost:
+    - 问武平清觯（先交给吉尔伽美什，后断成两半）
+    damaged:
+    - 奉真策玄鞭彻底崩碎
+    - 问武平清觯断成两半
+  narrative:
+    current_arc: 日本下篇结束：最终炮线失联
+    completed_changes:
+    - 以最后一道令咒强化的身体偏转神琦灰第一炮
+    - 遍历大量未来分支并拒绝仅保全自己的活路
+    - 为灵子转移倒计时争取最后时间
+    unresolved_flags:
+    - 生命与灵基信号丢失后的真实状态
+    active_promises: []
+    future_pressure:
+    - 留下等同承诺的告别：等同伴跨越未来后还会再见

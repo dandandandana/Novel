@@ -9,7 +9,7 @@ modules:
   timeline_id: main
   module_type: judgment_spec
   active_versions:
-  - judgment-global-v1.1
+  - judgment-global-v1.2
 - story_id: overturned-world-fujimaru
   timeline_id: main
   module_type: style_audit

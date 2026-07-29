@@ -1,0 +1,28 @@
+{
+  "fixture_version": "generator-rendering-growth-real-pressure-v1.0",
+  "source": "runtime-pressure-test-20260728-pressure-01",
+  "stage": "generator_rendering",
+  "error": "GENERATOR_B_NODE_EXPANDED",
+  "node": {
+    "node_id": "node-1817ebc06e3fa82c",
+    "importance": "B",
+    "treatment": "compress",
+    "authorization": "compression_only",
+    "planned_chars": 173,
+    "effective_max_chars": 147,
+    "skeleton_actual_size": 91,
+    "rendering_actual_size": 103
+  },
+  "legacy_contract": {
+    "prompt_exposed_max_chars": 147,
+    "validator_relative_growth_max_chars": 100,
+    "mismatch": true
+  },
+  "closed_contract": {
+    "relative_growth_max_chars": 100,
+    "rendering_effective_max_chars": 100,
+    "rendering_100_valid": true,
+    "rendering_101_valid": false,
+    "rendering_103_valid": false
+  }
+}
