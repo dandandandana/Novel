@@ -75,5 +75,15 @@ def test_runtime_parser_exposes_all_service_commands():
     runtime_subcommands = next(action for action in runtime_parser._actions if action.dest == "runtime_command")
     assert set(runtime_subcommands.choices) == {
         "start", "resume", "retry", "inspect", "list", "cancel", "cleanup", "authorize-revision",
-        "approve", "writeback-dry-run", "writeback",
+            "submit-author-edit", "approve", "writeback-dry-run", "writeback",
     }
+
+
+def test_runtime_executor_flags_are_optional_overrides():
+    parser = cli.build_parser()
+    args = parser.parse_args([
+        "runtime", "start", "--story-id", "story-one", "--timeline-id", "main",
+        "--volume", "1", "--chapter", "2",
+    ])
+    assert args.model is None
+    assert args.reasoning_effort is None

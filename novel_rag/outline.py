@@ -24,9 +24,28 @@ from .layout import (
     story_registry_root,
     story_runtime_root,
 )
+from .outline_validation import (
+    validate_outline_storage_path as _validate_outline_storage_path,
+    validate_outline_version_relations as _validate_outline_version_relations,
+)
 
 
 WORKSPACE_ROOT = Path(__file__).resolve().parents[1]
+
+
+def _library_workspace_root(library_root: Path, workspace_root: Path | None = None) -> Path:
+    """Resolve the authority for one library without widening containment.
+
+    The repository root remains the default for standalone source parsing, but
+    an application-owned temporary library is authoritative for its own
+    library/index/runtime paths.  Callers can supply a wider, explicitly owned
+    workspace when source files and the library intentionally live in one
+    workspace.
+    """
+
+    return (workspace_root or library_root.resolve().parent).resolve()
+
+
 ACTIVE_OUTLINE_STATUSES = ("active",)
 LIST_FIELDS = (
     "goals",
@@ -132,9 +151,16 @@ def ensure_within_workspace(path: Path, *, workspace_root: Path = WORKSPACE_ROOT
     return target
 
 
-def _ensure_within(path: Path, parent: Path, label: str) -> Path:
-    target = ensure_within_workspace(path)
-    root = ensure_within_workspace(parent)
+def _ensure_within(
+    path: Path,
+    parent: Path,
+    label: str,
+    *,
+    workspace_root: Path | None = None,
+) -> Path:
+    authority = (workspace_root or parent.resolve()).resolve()
+    target = ensure_within_workspace(path, workspace_root=authority)
+    root = ensure_within_workspace(parent, workspace_root=authority)
     try:
         target.relative_to(root)
     except ValueError as exc:
@@ -142,8 +168,13 @@ def _ensure_within(path: Path, parent: Path, label: str) -> Path:
     return target
 
 
-def parse_outline_source(source: Path) -> list[ParsedOutlineSource]:
-    source = ensure_within_workspace(source)
+def parse_outline_source(
+    source: Path,
+    *,
+    workspace_root: Path | None = None,
+) -> list[ParsedOutlineSource]:
+    workspace_root = (workspace_root or WORKSPACE_ROOT).resolve()
+    source = ensure_within_workspace(source, workspace_root=workspace_root)
     if not source.is_file():
         raise OutlineError(f"Outline 源文件不存在: {source}")
     suffix = source.suffix.lower()
@@ -224,6 +255,7 @@ def _parse_block_header(text: str, index: int) -> dict[str, Any]:
 def normalize_outline_document(
     parsed: ParsedOutlineSource,
     *,
+    workspace_root: Path | None = None,
     story_id: str | None = None,
     timeline_id: str | None = None,
     level: str | None = None,
@@ -235,6 +267,7 @@ def normalize_outline_document(
     version: str | None = None,
     status: str | None = None,
 ) -> dict[str, Any]:
+    workspace_root = (workspace_root or WORKSPACE_ROOT).resolve()
     data = copy.deepcopy(parsed.data)
     raw_metadata = data.get("metadata", {})
     if raw_metadata is None:
@@ -294,7 +327,8 @@ def normalize_outline_document(
         metadata["outline_id"] = _default_outline_id(metadata)
     if not metadata.get("title"):
         metadata["title"] = _default_title(metadata)
-    metadata["source_file"] = str(parsed.source_path.relative_to(WORKSPACE_ROOT).as_posix())
+    source_path = ensure_within_workspace(parsed.source_path, workspace_root=workspace_root)
+    metadata["source_file"] = str(source_path.relative_to(workspace_root.resolve()).as_posix())
     metadata["source_span"] = parsed.source_span
     metadata.setdefault("created_at", date.today().isoformat())
     metadata["updated_at"] = metadata.get("updated_at") or date.today().isoformat()
@@ -588,8 +622,14 @@ def _parse_scene_text(lines: list[str]) -> tuple[str | None, dict[str, Any]]:
     return title or numbered_title, outline
 
 
-def validate_outline_documents(library_root: Path, documents: Iterable[dict[str, Any]]) -> list[str]:
-    library_root = _ensure_within(library_root, WORKSPACE_ROOT, "知识库")
+def validate_outline_documents(
+    library_root: Path,
+    documents: Iterable[dict[str, Any]],
+    *,
+    workspace_root: Path | None = None,
+) -> list[str]:
+    authority = _library_workspace_root(library_root, workspace_root)
+    library_root = _ensure_within(library_root, authority, "知识库", workspace_root=authority)
     stories, timelines = registry_values(library_root)
     errors: list[str] = []
     seen: set[str] = set()
@@ -664,48 +704,22 @@ def validate_outline_documents(library_root: Path, documents: Iterable[dict[str,
     return errors
 
 
-def validate_outline_document(library_root: Path, document: dict[str, Any]) -> list[str]:
+def validate_outline_document(
+    library_root: Path,
+    document: dict[str, Any],
+    *,
+    workspace_root: Path | None = None,
+) -> list[str]:
     """Validate one normalized Outline document without writing files or indexes."""
-    return validate_outline_documents(library_root, [document])
+    return validate_outline_documents(library_root, [document], workspace_root=workspace_root)
 
 
 def validate_outline_storage_path(library_root: Path, path: Path, metadata: dict[str, Any]) -> list[str]:
-    try:
-        expected = outline_document_path(
-            library_root, str(metadata.get("story_id", "")), str(metadata.get("outline_level", "")),
-            timeline_id=str(metadata.get("timeline_id", "main")),
-            volume=metadata.get("volume"), chapter=metadata.get("chapter"), scene=metadata.get("scene"),
-            outline_id=str(metadata.get("outline_id", "main")),
-        ).resolve()
-    except (ValueError, OutlineError) as exc:
-        return [str(exc)]
-    actual = path.resolve()
-    if metadata.get("status") in {"deprecated", "archived"}:
-        if "deprecated" not in actual.parts and "archive" not in actual.parts:
-            return ["deprecated/archived Outline 必须位于可追溯归档目录"]
-        return []
-    return [] if actual == expected else [f"Outline 路径与 metadata 坐标不一致，应为 {expected}"]
+    return _validate_outline_storage_path(library_root, path, metadata)
 
 
 def validate_outline_version_relations(documents: Iterable[RagDocument]) -> list[tuple[Path, str]]:
-    outlines = [document for document in documents if document.metadata.get("document_type") == "outline"]
-    by_id = {document.document_id: document for document in outlines}
-    errors: list[tuple[Path, str]] = []
-    for document in outlines:
-        if document.metadata.get("status") != "active":
-            continue
-        supersedes = document.metadata.get("supersedes")
-        references = supersedes if isinstance(supersedes, list) else ([supersedes] if supersedes else [])
-        for reference in references:
-            previous = by_id.get(str(reference))
-            if previous is None:
-                errors.append((document.path, f"Outline supersedes 未指向已入库文档: {reference}"))
-                continue
-            if previous.metadata.get("status") not in {"deprecated", "archived"}:
-                errors.append((document.path, f"Outline supersedes 必须指向 deprecated/archived 文档: {reference}"))
-            if previous.metadata.get("document_key") != document.metadata.get("document_key"):
-                errors.append((document.path, f"Outline supersedes 跨越 document_key: {reference}"))
-    return errors
+    return _validate_outline_version_relations(documents)
 
 
 def plan_outline_import(
@@ -714,8 +728,10 @@ def plan_outline_import(
     *,
     replace: bool = False,
     new_version: str | None = None,
+    workspace_root: Path | None = None,
 ) -> OutlineImportPlan:
-    errors = validate_outline_documents(library_root, documents)
+    authority = _library_workspace_root(library_root, workspace_root)
+    errors = validate_outline_documents(library_root, documents, workspace_root=authority)
     if errors:
         raise OutlineError("\n".join(errors))
     identities = {(d["metadata"]["story_id"], d["metadata"]["timeline_id"]) for d in documents}
@@ -798,10 +814,18 @@ def import_outline_documents(
     dry_run: bool = False,
     replace: bool = False,
     new_version: str | None = None,
+    workspace_root: Path | None = None,
 ) -> dict[str, Any]:
-    library_root = _ensure_within(library_root, WORKSPACE_ROOT, "知识库")
-    index_root = _ensure_within(index_root, WORKSPACE_ROOT, "索引")
-    plan = plan_outline_import(library_root, documents, replace=replace, new_version=new_version)
+    authority = _library_workspace_root(library_root, workspace_root)
+    library_root = _ensure_within(library_root, authority, "知识库", workspace_root=authority)
+    index_root = _ensure_within(index_root, authority, "索引", workspace_root=authority)
+    plan = plan_outline_import(
+        library_root,
+        documents,
+        replace=replace,
+        new_version=new_version,
+        workspace_root=authority,
+    )
     report = {
         "dry_run": dry_run,
         "source_files": sorted({d["metadata"]["source_file"] for d in documents}),
@@ -926,6 +950,84 @@ def _mkdir_tracked(path: Path, created: list[Path]) -> None:
         created.append(directory)
 
 
+def get_formal_outline_documents(
+    library_root: Path,
+    index_root: Path,
+    *,
+    story_id: str,
+    timeline_id: str,
+    workspace_root: Path | None = None,
+) -> tuple[RagDocument, ...]:
+    """Return every active formal Outline document for one logical timeline.
+
+    The exact index and document metadata are authoritative. Callers never need to
+    derive hierarchy or identity from storage paths and this query performs no writes.
+    """
+
+    authority = _library_workspace_root(library_root, workspace_root)
+    library_root = _ensure_within(library_root, authority, "知识库", workspace_root=authority)
+    index_root = _ensure_within(index_root, authority, "索引", workspace_root=authority)
+    stories, timelines = registry_values(library_root)
+    if story_id not in stories:
+        raise OutlineError(f"未注册 story_id: {story_id}")
+    if (story_id, timeline_id) not in timelines:
+        raise OutlineError(f"未注册 timeline_id: {story_id}/{timeline_id}")
+    database = story_index_path(index_root, story_id)
+    if not database.is_file():
+        return ()
+
+    rows = SqliteIndex(database).filter_documents(
+        story_id,
+        timeline_id,
+        document_type="outline",
+        statuses=list(ACTIVE_OUTLINE_STATUSES),
+    )
+    documents: list[RagDocument] = []
+    coordinates: dict[tuple[Any, ...], str] = {}
+    for row in rows:
+        path = _ensure_within(Path(row.source_file), story_outline_root(library_root, story_id), "Outline 来源")
+        document = load_document(path)
+        metadata = document.metadata
+        if metadata.get("story_id") != story_id or metadata.get("timeline_id") != timeline_id:
+            raise OutlineConflictError("Outline 索引与正式文档 scope 不一致")
+        level = str(metadata.get("outline_level", ""))
+        coordinate = (
+            level,
+            metadata.get("outline_id") if level == "series" else None,
+            metadata.get("volume"),
+            metadata.get("chapter"),
+            metadata.get("scene"),
+        )
+        if coordinate in coordinates:
+            raise OutlineConflictError(
+                f"同一层级坐标存在多个 active Outline: {level}",
+                [_conflict("duplicate_active", f"{level} 坐标存在多个 active 文档", coordinates[coordinate], document.document_id)],
+            )
+        coordinates[coordinate] = document.document_id
+        documents.append(document)
+
+    level_order = {"series": 0, "volume": 1, "chapter": 2, "scene": 3}
+    documents.sort(key=lambda item: (
+        level_order.get(str(item.metadata.get("outline_level")), 99),
+        int(item.metadata.get("volume") or -1),
+        int(item.metadata.get("chapter") or -1),
+        int(item.metadata.get("scene") or -1),
+        str(item.metadata.get("outline_id") or ""),
+    ))
+    return tuple(documents)
+
+
+def formal_document_sha256(document: RagDocument) -> str:
+    """Return the same canonical full-document digest used by Formal Outline views."""
+
+    value = {
+        "metadata": copy.deepcopy(dict(document.metadata)),
+        **copy.deepcopy(dict(document.body)),
+    }
+    payload = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), default=str)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
 def get_outline_stack(
     library_root: Path,
     index_root: Path,
@@ -935,9 +1037,11 @@ def get_outline_stack(
     volume: int | None = None,
     chapter: int | None = None,
     scene: int | None = None,
+    workspace_root: Path | None = None,
 ) -> OutlineStack:
-    library_root = _ensure_within(library_root, WORKSPACE_ROOT, "知识库")
-    index_root = _ensure_within(index_root, WORKSPACE_ROOT, "索引")
+    authority = _library_workspace_root(library_root, workspace_root)
+    library_root = _ensure_within(library_root, authority, "知识库", workspace_root=authority)
+    index_root = _ensure_within(index_root, authority, "索引", workspace_root=authority)
     stories, timelines = registry_values(library_root)
     if story_id not in stories:
         raise OutlineError(f"未注册 story_id: {story_id}")
@@ -992,6 +1096,7 @@ def get_outline_stack(
             "path": str(path),
             "source_file": document.metadata.get("source_file"),
             "version": document.metadata.get("version"),
+            "document_sha256": formal_document_sha256(document),
         })
     identity = {
         "story_id": story_id, "timeline_id": timeline_id,
@@ -1214,10 +1319,14 @@ def write_resolved_contract(
     story_id: str,
     output: Path,
     contract: dict[str, Any],
+    *,
+    workspace_root: Path | None = None,
 ) -> Path:
+    authority = _library_workspace_root(library_root, workspace_root)
+    library_root = _ensure_within(library_root, authority, "知识库", workspace_root=authority)
     runtime = story_runtime_root(library_root, story_id)
     target = output if output.is_absolute() else runtime / output
-    target = _ensure_within(target, runtime, "runtime 输出")
+    target = _ensure_within(target, runtime, "runtime 输出", workspace_root=authority)
     target.parent.mkdir(parents=True, exist_ok=True)
     temp = target.with_name(f".{target.name}.{uuid.uuid4().hex}.tmp")
     temp.write_bytes(_dump_yaml(contract))
@@ -1227,10 +1336,16 @@ def write_resolved_contract(
 
 def normalize_sources(
     sources: Iterable[Path],
+    *,
+    workspace_root: Path | None = None,
     **defaults: Any,
 ) -> list[dict[str, Any]]:
+    source_paths = [Path(source) for source in sources]
+    workspace_root = (workspace_root or WORKSPACE_ROOT).resolve()
     documents: list[dict[str, Any]] = []
-    for source in sources:
-        for parsed in parse_outline_source(source):
-            documents.append(normalize_outline_document(parsed, **defaults))
+    for source in source_paths:
+        for parsed in parse_outline_source(source, workspace_root=workspace_root):
+            documents.append(
+                normalize_outline_document(parsed, workspace_root=workspace_root, **defaults)
+            )
     return documents

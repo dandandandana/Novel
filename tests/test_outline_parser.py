@@ -2,10 +2,25 @@ from pathlib import Path
 
 import pytest
 
-from novel_rag.outline import OutlineError, normalize_sources, parse_outline_source
+from novel_rag.outline import OutlineError, normalize_sources as _normalize_sources, parse_outline_source
 
 
 FIXTURES = Path(__file__).parent / "fixtures" / "outline"
+
+
+def normalize_sources(sources, **kwargs):
+    values = [Path(source) for source in sources]
+    workspace_root = kwargs.pop("workspace_root", None)
+    if workspace_root is None:
+        repo_root = Path(__file__).resolve().parents[1]
+        try:
+            for source in values:
+                source.resolve().relative_to(repo_root)
+        except ValueError:
+            workspace_root = values[0].resolve().parent
+        else:
+            workspace_root = repo_root
+    return _normalize_sources(values, workspace_root=workspace_root, **kwargs)
 
 
 def test_series_natural_language_preserves_order_and_endings():
@@ -125,4 +140,4 @@ def test_malformed_block_boundary_fails_instead_of_merging(tmp_path):
     source = tmp_path / "bad.md"
     source.write_text(":::outline\nlevel: series\n:::\n内容", encoding="utf-8")
     with pytest.raises(OutlineError, match="边界"):
-        parse_outline_source(source)
+        parse_outline_source(source, workspace_root=tmp_path)
