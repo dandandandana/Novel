@@ -1,21 +1,23 @@
 import { createApp } from 'vue'
-import { createRouter, createWebHistory } from 'vue-router'
 import App from './App.vue'
-import BookshelfView from './views/BookshelfView.vue'
-import BookView from './views/BookView.vue'
-import WorkspaceView from './views/WorkspaceView.vue'
-import './styles/base.css'
+import { createGuiCompositionRoot, provideGuiCompositionRoot } from './app/compositionRoot'
+import { createAppearanceController, provideAppearanceController } from './app/preferences/appearance'
+import { router } from './app/router'
+import './styles/tokens.css'
+import './styles/frame-profiles.css'
+import './styles/palette-profiles.css'
+import './styles/editor-surfaces.css'
+import './styles/shell.css'
+import './styles/writing-workspace.css'
+import './styles/entry-pages.css'
+import './styles/knowledge-library.css'
+import './styles/outline-interface.css'
+import './styles/knowledge-import.css'
+import './styles/developer-mode.css'
 
-const router = createRouter({
-  history: createWebHistory(),
-  scrollBehavior: () => ({ top: 0 }),
-  routes: [
-    { path: '/', name: 'bookshelf', component: BookshelfView },
-    { path: '/book/:storyId', name: 'book', component: BookView },
-    { path: '/book/:storyId/chapter/:volume/:chapter', name: 'workspace', component: WorkspaceView },
-    { path: '/:pathMatch(.*)*', redirect: '/' },
-  ],
-})
-
-createApp(App).use(router).mount('#app')
-
+const app = createApp(App)
+const appearance = createAppearanceController()
+appearance.start()
+provideGuiCompositionRoot(app, createGuiCompositionRoot())
+provideAppearanceController(app, appearance)
+app.use(router).mount('#app')

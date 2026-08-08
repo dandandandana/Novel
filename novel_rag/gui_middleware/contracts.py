@@ -3,6 +3,8 @@ from __future__ import annotations
 import dataclasses
 from typing import Any, ClassVar
 
+from .schema_tools import dataclass_json_schema
+
 
 SCHEMA_VERSION = "novel-gui-v1.0"
 UNKNOWN_FIELD_POLICY = "ignore"
@@ -86,7 +88,9 @@ class TaskSnapshotView(GuiContract):
     runtime_state: str = "UNKNOWN"
     checkpoint: dict[str, Any] | None = None
     artifacts: dict[str, Any] = dataclasses.field(default_factory=dict)
+    active_draft: dict[str, Any] | None = None
     runtime_capabilities: tuple[dict[str, Any], ...] = ()
+    runtime_progress: dict[str, Any] = dataclasses.field(default_factory=dict)
     snapshot_token: str = ""
     production_effect: dict[str, Any] = dataclasses.field(default_factory=dict)
     updated_at: str | None = None
@@ -105,6 +109,7 @@ class ChapterWorkspaceView(GuiContract):
     selected_task_id: str | None = None
     task_history: tuple[dict[str, Any], ...] = ()
     outline: dict[str, Any] = dataclasses.field(default_factory=dict)
+    canonical: dict[str, Any] = dataclasses.field(default_factory=dict)
     draft: dict[str, Any] = dataclasses.field(default_factory=dict)
     review: dict[str, Any] = dataclasses.field(default_factory=dict)
     revision: dict[str, Any] = dataclasses.field(default_factory=dict)
@@ -138,6 +143,9 @@ class ApprovalView(GuiContract):
     contract_name: ClassVar[str] = "ApprovalView"
     task_id: str = ""
     revised_draft_sha256: str | None = None
+    draft_artifact_id: str | None = None
+    draft_sha256: str | None = None
+    producer: str | None = None
     approval_id: str | None = None
     ready: bool = False
 
@@ -161,12 +169,35 @@ class DeveloperSnapshot(GuiContract):
     artifacts: tuple[dict[str, Any], ...] = ()
     last_error: dict[str, Any] | None = None
     safety: dict[str, Any] = dataclasses.field(default_factory=dict)
+    active_draft: dict[str, Any] | None = None
+    artifact_invalidations: tuple[dict[str, Any], ...] = ()
+
+
+@dataclasses.dataclass(frozen=True)
+class DeveloperOverviewView(GuiContract):
+    contract_name: ClassVar[str] = "DeveloperOverviewView"
+    developer_capability_enabled: bool = True
+    story_id: str = ""
+    timeline_id: str = ""
+    tasks: tuple[dict[str, Any], ...] = ()
+    modules: tuple[dict[str, Any], ...] = ()
+
+
+@dataclasses.dataclass(frozen=True)
+class DeveloperModuleView(GuiContract):
+    contract_name: ClassVar[str] = "DeveloperModuleView"
+    module_id: str = ""
+    task_id: str = ""
+    available: bool = False
+    reason_code: str | None = None
+    data: dict[str, Any] = dataclasses.field(default_factory=dict)
 
 
 CONTRACT_TYPES = (
     BookshelfView, BookHomeView, ChapterDirectoryView, ChapterWorkspaceView,
     TaskSnapshotView, ReviewView, RevisionView, ApprovalView, WritebackView,
     ActionCapability, PresentedError, ProductionEffectView, DeveloperSnapshot,
+    DeveloperOverviewView, DeveloperModuleView,
 )
 
 ENUMS = {
@@ -178,26 +209,15 @@ ENUMS = {
 
 
 def export_json_schemas() -> dict[str, Any]:
-    """Export a stable, conservative schema surface for frontend generation."""
+    """Export typed read-model schemas without duplicating their annotations."""
     result: dict[str, Any] = {}
     for contract in CONTRACT_TYPES:
-        properties: dict[str, Any] = {}
-        required: list[str] = []
+        schema = dataclass_json_schema(contract, require_all=True)
         for field in dataclasses.fields(contract):
             enum = ENUMS.get(f"{contract.contract_name}.{field.name}")
-            schema: dict[str, Any] = {"description": "GUI contract field"}
             if enum:
-                schema["enum"] = enum
-            properties[field.name] = schema
-            required.append(field.name)
-        result[contract.contract_name] = {
-            "$schema": "https://json-schema.org/draft/2020-12/schema",
-            "title": contract.contract_name,
-            "type": "object",
-            "properties": properties,
-            "required": required,
-            "additionalProperties": True,
-            "x-unknown-field-policy": UNKNOWN_FIELD_POLICY,
-            "x-unknown-dangerous-action": "disabled",
-        }
+                schema["properties"][field.name]["enum"] = enum
+        schema["additionalProperties"] = True
+        schema["x-contract-kind"] = "response"
+        result[contract.contract_name] = schema
     return result

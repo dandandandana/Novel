@@ -1,0 +1,15 @@
+schema_version: gui-pre-architecture-production-manifest-v0.1
+captured_at: '2026-07-30'
+hash_algorithm: sha256(stable-json([{path,bytes,sha256(raw-bytes)}]))
+comparison: MATCH_WITH_SHARED_BASELINE_CORRECTION
+scopes:
+  novel-rag/shared: {files: 76, aggregate_sha256: e7181d8ae726dbf76e09c670ca17dff45f0ea16a3e896cc56491ce7065286444, changed: false}
+  novel-rag/stories: {files: 632, aggregate_sha256: 36db6327810f24f3dddbec75fe83fa4e09dca1972a53b0ec0b05118e44e3e672, changed: false}
+  novel-rag/index: {files: 3, aggregate_sha256: 8115113cec9c5633b71f001621f5b9c1ba03d20a2222824c5f4581e4fea98ee0, changed: false}
+  novel-rag/registry: {files: 3, aggregate_sha256: da8aa7003cfc317b0cb1be2aae6fe477dfd053a92bc931b14ecf7c23c69190ed, changed: false}
+baseline_correction:
+  scope: novel-rag/shared
+  invalid_initial_aggregate_sha256: ed14caf2f44d12c330d5debc130c8f8bb37dadee51ffbdd1c24de72bf2329f44
+  evidence: production-manifest-after.yaml contains the pre-goal per-file hashes; all 76 current files match it byte-for-byte.
+  observed_file_mutations: []
+unexpected_mutations: []

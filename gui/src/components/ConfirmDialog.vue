@@ -1,43 +1,74 @@
-<script setup>
-import { nextTick, ref, watch } from 'vue'
+<script setup lang="ts">
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { AlertTriangle, X } from 'lucide-vue-next'
 
-const props = defineProps({
-  open: Boolean,
-  title: { type: String, default: '确认操作' },
-  message: { type: String, default: '' },
-  confirmLabel: { type: String, default: '确认' },
-  busy: Boolean,
-  danger: Boolean,
+const props = withDefaults(defineProps<{
+  open: boolean
+  title?: string
+  message?: string
+  confirmLabel?: string
+  busy?: boolean
+  danger?: boolean
+}>(), {
+  title: '确认操作', message: '', confirmLabel: '确认', busy: false, danger: false,
 })
-const emit = defineEmits(['confirm', 'close'])
-const confirmButton = ref(null)
+const emit = defineEmits<{ confirm: []; close: [] }>()
+const panel = ref<HTMLElement | null>(null)
+const confirmButton = ref<HTMLButtonElement | null>(null)
+const titleId = computed(() => `confirm-title-${props.title.length}`)
+let returnFocus: HTMLElement | null = null
 
 watch(() => props.open, async (open) => {
   if (open) {
+    returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
     await nextTick()
     confirmButton.value?.focus()
+  } else {
+    returnFocus?.focus()
+    returnFocus = null
   }
 })
 
-function keydown(event) {
-  if (event.key === 'Escape' && !props.busy) emit('close')
+function close() {
+  if (!props.busy) emit('close')
 }
+
+function keydown(event: KeyboardEvent) {
+  if (event.key === 'Escape') {
+    event.preventDefault()
+    close()
+    return
+  }
+  if (event.key !== 'Tab' || !panel.value) return
+  const focusable = [...panel.value.querySelectorAll<HTMLElement>('button:not(:disabled), [href], [tabindex]:not([tabindex="-1"])')]
+  if (!focusable.length) return
+  const first = focusable[0]
+  const last = focusable[focusable.length - 1]
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault()
+    last.focus()
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault()
+    first.focus()
+  }
+}
+
+onBeforeUnmount(() => returnFocus?.focus())
 </script>
 
 <template>
   <Teleport to="body">
     <Transition name="dialog">
-      <div v-if="open" class="dialog-backdrop" @mousedown.self="!busy && $emit('close')" @keydown="keydown">
-        <section class="confirm-panel" role="alertdialog" aria-modal="true" :aria-labelledby="`${title}-title`">
-          <button class="icon-button confirm-close" aria-label="关闭" :disabled="busy" @click="$emit('close')"><X :size="17" /></button>
-          <span class="confirm-symbol" :class="{ danger }"><AlertTriangle :size="22" /></span>
-          <p class="eyebrow">需要你的确认</p>
-          <h2 :id="`${title}-title`">{{ title }}</h2>
-          <p>{{ message }}</p>
+      <div v-if="open" class="dialog-backdrop" @mousedown.self="close" @keydown="keydown">
+        <section ref="panel" class="confirm-panel" role="alertdialog" aria-modal="true" :aria-labelledby="titleId" :aria-describedby="`${titleId}-message`">
+          <button class="confirm-close" type="button" aria-label="关闭确认窗口" :disabled="busy" @click="close"><X :size="17" aria-hidden="true" /></button>
+          <span class="confirm-symbol" :class="{ danger }"><AlertTriangle :size="22" aria-hidden="true" /></span>
+          <p class="confirm-kicker">需要你的明确确认</p>
+          <h2 :id="titleId">{{ title }}</h2>
+          <p :id="`${titleId}-message`">{{ message }}</p>
           <div class="confirm-actions">
-            <button class="button secondary" :disabled="busy" @click="$emit('close')">先等等</button>
-            <button ref="confirmButton" class="button primary" :class="{ danger }" :disabled="busy" @click="$emit('confirm')">
+            <button type="button" :disabled="busy" @click="close">先不执行</button>
+            <button ref="confirmButton" type="button" class="confirm-primary" :class="{ danger }" :disabled="busy" @click="$emit('confirm')">
               {{ busy ? '正在处理…' : confirmLabel }}
             </button>
           </div>
@@ -46,4 +77,3 @@ function keydown(event) {
     </Transition>
   </Teleport>
 </template>
-

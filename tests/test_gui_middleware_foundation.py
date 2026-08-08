@@ -37,9 +37,9 @@ def _library(tmp_path: Path, *story_ids: str) -> Path:
     return library
 
 
-def _task(library: Path, task_id: str, *, story_id: str = "story-a", state: str = "PLANNING", volume: int = 1, chapter: int = 1) -> dict:
+def _task(library: Path, task_id: str, *, story_id: str = "story-a", state: str = "PLANNING", volume: int = 1, chapter: int = 1, scene: int | None = None) -> dict:
     store = RuntimeStore(library)
-    value = new_runtime_task({"story_id": story_id, "timeline_id": "main", "volume": volume, "chapter": chapter, "task_id": task_id})
+    value = new_runtime_task({"story_id": story_id, "timeline_id": "main", "volume": volume, "chapter": chapter, "scene": scene, "task_id": task_id})
     value = store.create(value)
     task = value["runtime_task"]
     task["lifecycle"]["status"] = state
@@ -125,6 +125,84 @@ def test_runtime_service_exposes_thin_snapshot_and_active_task_queries(tmp_path)
     service = RuntimeService(library, lambda task_id, story_id: None)
     assert service.snapshot("task-a", story_id="story-a")["runtime_snapshot"]["task_id"] == "task-a"
     assert service.active_task(story_id="story-a", timeline_id="main", volume=1, chapter=1)["active_task"]["task_id"] == "task-a"
+
+
+def test_chapter_directory_and_workspace_preserve_scene_scope(tmp_path):
+    library = _library(tmp_path)
+    _task(library, "scene-1", scene=1)
+    _task(library, "scene-2", scene=2)
+    queries = GuiQueryService(library, FakeRuntimeService(library))
+
+    directory = queries.list_chapters("story-a", "main")
+    assert directory["chapters"][0]["scenes"] == (1, 2)
+
+    workspace = queries.get_chapter_workspace("story-a", "main", 1, 1, scene=2)
+    assert workspace["chapter"] == {"volume": 1, "chapter": 1, "scene": 2}
+    assert workspace["active_task_id"] == "scene-2"
+
+
+def test_committed_canonical_history_is_exposed_to_directory_workspace_and_content(tmp_path):
+    library = _library(tmp_path)
+    volume_dir = library / "stories" / "story-a" / "history" / "volume-01"
+    volume_dir.mkdir(parents=True)
+    (volume_dir / "chapter-001.yaml").write_text(yaml.safe_dump({
+        "metadata": {
+            "document_id": "history-story-a-main-v01-c001",
+            "story_id": "story-a",
+            "timeline_id": "main",
+            "document_type": "history",
+            "title": "Volume 1 Chapter 1",
+            "volume": 1,
+            "chapter": 1,
+            "scene": None,
+            "version": "1.0",
+            "status": "canon",
+            "canonical_content_sha256": "e" * 64,
+            "approval_id": "approval-test",
+        },
+        "content": "潮声越过旧码头。",
+    }, allow_unicode=True), encoding="utf-8")
+    queries = GuiQueryService(library, FakeRuntimeService(library))
+
+    directory = queries.list_chapters("story-a", "main")
+    chapter = next(row for row in directory["chapters"] if row["chapter"] == 1)
+    assert chapter["canonical_status"] == "committed"
+
+    workspace = queries.get_chapter_workspace("story-a", "main", 1, 1)
+    assert workspace["canonical_status"] == "committed"
+    assert workspace["canonical"]["content_ref"] == "history:story-a:history-story-a-main-v01-c001"
+    assert workspace["canonical"]["content_sha256"] == "e" * 64
+
+    content = queries.get_canonical_content("story-a", "main", 1, 1)
+    assert content["content"] == "潮声越过旧码头。"
+    assert content["document_id"] == "history-story-a-main-v01-c001"
+
+    with pytest.raises(GuiMiddlewareError) as excinfo:
+        queries.get_canonical_content("story-a", "main", 1, 99)
+    assert excinfo.value.code == "CANONICAL_CONTENT_MISSING"
+
+
+def test_outline_binding_stale_is_projected_as_author_recovery(tmp_path):
+    library = _library(tmp_path)
+    _task(library, "task-a", state="FAILED")
+    store = RuntimeStore(library)
+    value = store.load("task-a", story_id="story-a")
+    value["runtime_task"]["last_error"] = {
+        "runtime_error": {"details": {"pipeline_error_code": "OUTLINE_BINDING_STALE"}},
+    }
+    store.commit(value)
+
+    snapshot = GuiQueryService(library, FakeRuntimeService(library)).get_task_snapshot("story-a", "main", "task-a")
+    progress = snapshot["runtime_progress"]
+    assert progress["reason_code"] == "OUTLINE_BINDING_STALE"
+    assert progress["recovery"] == {
+        "kind": "outline_binding_stale",
+        "reason_code": "OUTLINE_BINDING_STALE",
+        "message": "当前任务绑定的 Formal Outline 已失效。",
+        "instruction": "请刷新 Formal Outline，确认最新内容后重新生成。",
+        "target": "formal_outline",
+        "can_retry": False,
+    }
 
 
 def test_snapshot_token_is_core_owned_and_changes_with_transaction_sequence(tmp_path):
