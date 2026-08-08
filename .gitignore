@@ -23,10 +23,9 @@ tests/runtime/runtime-pressure/
 novel-rag/index/*.db*
 # Story content, runtime receipts, search databases, and migration backups are
 # local production state. Keep the files on disk, but never add them to Git.
-/novel-rag/stories/**
-!/novel-rag/stories/**/
-!/novel-rag/stories/**/.gitkeep
-/novel-rag/runtime/**/*
+/novel-rag/stories/*
+!/novel-rag/stories/.gitkeep
+/novel-rag/runtime/*
 !/novel-rag/runtime/.gitkeep
 /novel-rag/index/**/*.db*
 /novel-rag/archive/legacy-index/*.db*
