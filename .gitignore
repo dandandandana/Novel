@@ -32,4 +32,15 @@ novel-rag/index/*.db*
 /backups/**/*
 /novel-rag/registry/stories.yaml
 /outputs/*
+/outlines-src/*
+/*-production-manifest-*.yaml
+/production-manifest-*.yaml
+/approved-legacy-canon-migration-acceptance.md
+/approved-legacy-migration-plan.yaml
+/canonical-writeback-foundation-acceptance.md
+/repository-cleanup-acceptance.md
+/repository-cleanup-inventory.yaml
+/repository-cleanup-dry-run.md
+/approved-legacy-state-deltas.yaml
+/runtime-orchestrator-foundation-report.md
 novel-rag/staging/

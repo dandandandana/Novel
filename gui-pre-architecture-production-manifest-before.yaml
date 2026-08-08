@@ -1,8 +1,0 @@
-schema_version: gui-pre-architecture-production-manifest-v0.1
-captured_at: '2026-07-30'
-hash_algorithm: sha256(stable-json([{path,bytes,sha256(raw-bytes)}]))
-scopes:
-  novel-rag/shared: {files: 76, aggregate_sha256: ed14caf2f44d12c330d5debc130c8f8bb37dadee51ffbdd1c24de72bf2329f44}
-  novel-rag/stories: {files: 632, aggregate_sha256: 36db6327810f24f3dddbec75fe83fa4e09dca1972a53b0ec0b05118e44e3e672}
-  novel-rag/index: {files: 3, aggregate_sha256: 8115113cec9c5633b71f001621f5b9c1ba03d20a2222824c5f4581e4fea98ee0}
-  novel-rag/registry: {files: 3, aggregate_sha256: da8aa7003cfc317b0cb1be2aae6fe477dfd053a92bc931b14ecf7c23c69190ed}
