@@ -1,0 +1,33 @@
+schema_version: project-lifecycle-gap-analysis-v0.1
+result: IMPLEMENT
+stop_conditions_triggered: []
+gaps:
+  - id: durable-initialization-receipt
+    status: addressed
+    owner: ProjectLifecycleService
+  - id: command-idempotency
+    status: addressed
+    owner: ProjectLifecycleService
+  - id: partial-scaffold-recovery
+    status: addressed
+    owner: ProjectLifecycleService
+    strategy: inspect registration evidence; remove only receipt-owned unregistered partial scope; preserve registered scope
+  - id: story-index-initialization
+    status: addressed
+    owner: existing isolated index primitive
+  - id: readiness-verification
+    status: addressed
+    owner: ProjectLifecycleService
+  - id: bookshelf-incomplete-visibility
+    status: addressed
+    policy: show explicit initialization status and ready_to_open=false
+  - id: gui-api-create-get-retry
+    status: addressed
+    owner: Project Middleware
+out_of_scope:
+  - story-id derivation
+  - upload intake
+  - outline import
+  - knowledge import
+  - writing runtime changes
+  - production writeback changes
