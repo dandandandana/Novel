@@ -6,6 +6,13 @@ __pycache__/
 .outline-mvp-temp/
 pytest-*/
 .pytest-*/
+.tmp-tests/
+.playwright-cli/
+gui/.playwright-cli/
+gui/output/
+server.gui.log
+server.gui.err.log
+api.txt
 gui/node_modules/
 gui/dist/
 tests/runtime/e2e-*/
@@ -14,4 +21,15 @@ tests/runtime/reviser-foundation/
 tests/runtime/runtime-pressure/
 .venv/
 novel-rag/index/*.db*
+# Story content, runtime receipts, search databases, and migration backups are
+# local production state. Keep the files on disk, but never add them to Git.
+/novel-rag/stories/**
+!/novel-rag/stories/**/
+!/novel-rag/stories/**/.gitkeep
+/novel-rag/runtime/**/*
+!/novel-rag/runtime/.gitkeep
+/novel-rag/index/**/*.db*
+/novel-rag/archive/legacy-index/*.db*
+/backups/**/*
+/novel-rag/registry/stories.yaml
 novel-rag/staging/
