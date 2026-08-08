@@ -1,13 +1,21 @@
 from __future__ import annotations
 
+import yaml
+
 from novel_rag.generator import _stage_output_schema
 from novel_rag.generator_coverage import (
+    BUDGET_ROUNDING_MODE,
     COVERAGE_CONTRACT_VERSION,
+    COMPRESSION_RATIO,
     NODE_REQUIRED_FIELDS,
     ROOT_REQUIRED_FIELDS,
     coverage_contract_facts,
     coverage_contract_payload,
     draft_coverage_schema,
+    effective_node_budget,
+    expected_budget,
+    flatten_plan_nodes,
+    render_coverage_prompt_contract,
     stable_json_hash,
 )
 
@@ -40,3 +48,27 @@ def test_rendering_contract_names_exact_skeleton_coverage_hash(tmp_path):
     )
     assert contract["expected_stage_root"]["inherited_from_skeleton"] == stable_json_hash(skeleton_coverage)
     assert "inherited_from_skeleton" in contract["schema"]["required"]
+
+
+def test_prompt_validator_and_schema_share_authoritative_compression_budget(tmp_path):
+    _, _, _, _, wrapper = build_generator_fixture_context(tmp_path)
+    generator_input = wrapper["generator_input"]
+    facts = coverage_contract_facts()
+    example = effective_node_budget(104, "compress")
+    assert example == {
+        "planned_chars": 104,
+        "compression_ratio": float(COMPRESSION_RATIO),
+        "effective_max_chars": 88,
+    }
+    assert facts["compression_rules"]["compression_ratio"] == example["compression_ratio"]
+    assert facts["compression_rules"]["rounding_mode"] == BUDGET_ROUNDING_MODE == "floor"
+    budget_schema = draft_coverage_schema()["properties"]["nodes"]["items"]["properties"]["budget"]
+    assert {"planned_chars", "compression_ratio", "effective_max_chars"}.issubset(budget_schema["required"])
+
+    prompt = render_coverage_prompt_contract("generator_skeleton", {"generator_input": generator_input})
+    prompt_contract = yaml.safe_load(prompt.split("\n", 1)[1])
+    prompt_rows = prompt_contract["draft_coverage_contract"]["plan_nodes"]
+    plan_nodes = flatten_plan_nodes(generator_input["generation_plan"])
+    assert len(prompt_rows) == len(plan_nodes)
+    for prompt_row, plan_node in zip(prompt_rows, plan_nodes):
+        assert prompt_row["budget"] == expected_budget(generator_input, plan_node)

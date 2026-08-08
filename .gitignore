@@ -1,7 +1,52 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+/.test-tmp/
+/.planning-pipeline-temp/
+/.outline-mvp-temp/
+/pytest-*/
+/.pytest-*/
+/.tmp-tests/
+.playwright-cli/
+gui/.playwright-cli/
+gui/output/
+server.gui.log
+server.gui.err.log
+api.txt
+gui/node_modules/
+gui/dist/
+tests/runtime/e2e-*/
+tests/runtime/pytest-*/
+tests/runtime/reviser-foundation/
+tests/runtime/runtime-pressure/
 .venv/
 novel-rag/index/*.db*
+# Story content, runtime receipts, search databases, and migration backups are
+# local production state. Keep the files on disk, but never add them to Git.
+/novel-rag/stories/*
+!/novel-rag/stories/.gitkeep
+/novel-rag/runtime/*
+!/novel-rag/runtime/.gitkeep
+/novel-rag/index/**/*.db*
+/novel-rag/archive/legacy-index/*.db*
+/backups/**/*
+/novel-rag/registry/stories.yaml
+/outputs/*
+/outlines-src/*
+/*-production-manifest-*.yaml
+/production-manifest-*.yaml
+/approved-legacy-canon-migration-acceptance.md
+/approved-legacy-migration-plan.yaml
+/canonical-writeback-foundation-acceptance.md
+/repository-cleanup-acceptance.md
+/repository-cleanup-inventory.yaml
+/repository-cleanup-dry-run.md
+/approved-legacy-state-deltas.yaml
+/runtime-orchestrator-foundation-report.md
 novel-rag/staging/
-
+# Local Codex/plugin material and generated architecture exports are not
+# repository source. Keep local copies available without tracking them.
+/.agents/
+/exports/
+/cleanup-plan.yaml
+/.brooks-lint-history.json

@@ -13,7 +13,7 @@ from novel_rag.outline import (
     OutlineStack,
     get_outline_stack,
     import_outline_documents,
-    normalize_sources,
+    normalize_sources as _normalize_sources,
     resolve_outline_contract,
 )
 from novel_rag.scaffold import create_story
@@ -22,6 +22,21 @@ from novel_rag.scaffold import create_story
 def write_yaml(path: Path, value: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(yaml.safe_dump(value, allow_unicode=True, sort_keys=False), encoding="utf-8")
+
+
+def normalize_sources(sources, **kwargs):
+    values = [Path(source) for source in sources]
+    workspace_root = kwargs.pop("workspace_root", None)
+    if workspace_root is None:
+        repo_root = Path(__file__).resolve().parents[1]
+        try:
+            for source in values:
+                source.resolve().relative_to(repo_root)
+        except ValueError:
+            workspace_root = values[0].resolve().parent
+        else:
+            workspace_root = repo_root
+    return _normalize_sources(values, workspace_root=workspace_root, **kwargs)
 
 
 def initialize_library(root: Path) -> None:

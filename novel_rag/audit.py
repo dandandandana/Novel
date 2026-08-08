@@ -61,6 +61,58 @@ AUDIT_SEVERITIES = ("critical", "major", "moderate", "minor", "cosmetic")
 SEVERITY_RANK = {value: index for index, value in enumerate(AUDIT_SEVERITIES)}
 AUDIT_FALLBACKS = ("ruler", "judgment", "generator_skeleton", "generator_rendering", "local_revision", "none")
 FALLBACK_RANK = {value: index for index, value in enumerate(AUDIT_FALLBACKS)}
+AUDIT_CHECK_MODES = ("static", "semantic", "hybrid")
+AUDIT_EVIDENCE_FIELDS = ("draft_spans", "source_ids", "plan_node_ids", "contract_items")
+AUDIT_ISSUE_NONEMPTY_FIELDS = ("code", "title", "description", "expected", "actual", "affected_scope", "fix_scope")
+AUDIT_ISSUE_REQUIRED_FIELDS = (
+    "issue_id",
+    "dimension",
+    "severity",
+    "check_mode",
+    "code",
+    "title",
+    "description",
+    "evidence",
+    "source_trace",
+    "expected",
+    "actual",
+    "affected_scope",
+    "fix_scope",
+    "auto_fix_allowed",
+    "fallback_stage",
+    "blocks_release",
+    "dependencies",
+)
+AUDIT_ISSUE_OPTIONAL_FIELDS = ("root_cause_id",)
+AUDIT_ISSUE_CONTRACT_VERSION = "audit-issue-v1.0"
+AUDIT_ISSUE_COMPATIBILITY_ALIASES = {"fallback": "fallback_stage"}
+AUDIT_REPORT_CONTRACT_VERSION = "audit-report-v1.0"
+AUDIT_REPORT_REQUIRED_FIELDS = ("metadata", "summary", "dimension_results", "issues", "completion")
+AUDIT_REPORT_METADATA_REQUIRED_FIELDS = (
+    "task_id", "audit_run_id", "status", "result", "highest_severity", "created_at"
+)
+AUDIT_REPORT_RESULTS = ("pass", "pass_with_warnings", "fail")
+AUDIT_DIMENSION_STATUSES = AUDIT_REPORT_RESULTS
+AUDIT_DIMENSION_RESULT_REQUIRED_FIELDS = (
+    "dimension", "status", "checks_total", "checks_passed", "issues"
+)
+AUDIT_SUMMARY_REQUIRED_FIELDS = (
+    "issue_count", "blocking_count", "rerun_required", "recommended_fallback_stage"
+)
+AUDIT_COMPLETION_REQUIRED_FIELDS = (
+    "mandatory_checks_complete", "unresolved_critical", "unresolved_major", "release_allowed"
+)
+AUDIT_OUTER_FIELD_ALIASES = {
+    "dimension_results[].result": "dimension_results[].status",
+    "dimension_results[].issue_ids": "dimension_results[].issues",
+    "summary.total_issues": "summary.issue_count",
+    "summary.blocking_issue_count": "summary.blocking_count",
+}
+AUDIT_RESULT_VALUE_ALIASES = {
+    "passed": "pass",
+    "passed_with_warnings": "pass_with_warnings",
+    "failed": "fail",
+}
 SCOPE_RANK = {"global": 0, "dimension": 0, "story": 1, "timeline": 2, "task": 3, "scene": 4}
 PRIORITY_RANK = {"lowest": 0, "low": 1, "normal": 2, "high": 3, "highest": 4, "registry": 0}
 FACTUAL_DIMENSIONS = {
@@ -390,6 +442,7 @@ def build_audit_input(
     generator_validations: Mapping[str, Any],
     *,
     audit_run_id: str | None = None,
+    draft_provenance: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     request = handoff.request
     run_id = audit_run_id or f"audit-{uuid.uuid4().hex}"
@@ -429,6 +482,12 @@ def build_audit_input(
                 "generator_input_sha256": _stable_hash(generator_input),
                 "skeleton_sha256": _stable_hash(skeleton_output.get("content", "")),
                 "rendered_sha256": _stable_hash(rendering_output.get("content", "")),
+                "active_draft": copy.deepcopy(dict(draft_provenance or {
+                    "producer": "generator",
+                    "artifact_id": None,
+                    "artifact_type": "rendered_draft",
+                    "sha256": hashlib.sha256(str(rendering_output.get("content", "")).encode("utf-8")).hexdigest(),
+                })),
                 "audit_module_versions": [{"document_id": document.document_id, "audit_id": document.metadata.get("audit_id"), "version": document.metadata.get("version")} for document in audit_modules.documents],
                 "style_module_ids": style_modules.document_ids,
                 "source_ids": list(dict.fromkeys(source_ids)),
@@ -510,6 +569,19 @@ def validate_audit_input(
             errors.append("Audit 不得注入原始 Outline 或整部 History")
         if provenance.get("rendered_sha256") != _stable_hash(rendered.get("content", "")):
             errors.append("rendered draft provenance hash 不一致")
+        active_draft = provenance.get("active_draft")
+        if not isinstance(active_draft, Mapping):
+            errors.append("active draft provenance is missing")
+        else:
+            expected_types = {"generator": "rendered_draft", "reviser": "revised_draft", "author": "author_edited_draft"}
+            producer = str(active_draft.get("producer") or "")
+            if producer not in expected_types or active_draft.get("artifact_type") != expected_types.get(producer):
+                errors.append("active draft producer/type is invalid")
+            if producer != "generator" and active_draft.get("artifact_id") in (None, ""):
+                errors.append("active draft artifact_id is missing")
+            actual_content_sha = hashlib.sha256(str(rendered.get("content", "")).encode("utf-8")).hexdigest()
+            if active_draft.get("sha256") != actual_content_sha:
+                errors.append("active draft artifact SHA does not match content")
         targets = provenance.get("write_targets")
         if not isinstance(targets, list) or any(not str(target).startswith("runtime/current-task/") for target in targets):
             raise AuditPipelineError("AUDIT_FORBIDDEN_PERSISTENT_WRITE", "audit_input", "Audit write_targets 只能指向 current-task runtime", task_id=str(metadata.get("task_id") or "") or None)
@@ -573,11 +645,374 @@ def validate_audit_input(
     }
 
 
+def audit_issue_schema() -> dict[str, Any]:
+    """Return the transport schema generated from the Audit validator vocabulary."""
+
+    nonempty_value = {"not": {"enum": [None, "", [], {}]}}
+    return {
+        "type": "object",
+        "required": list(AUDIT_ISSUE_REQUIRED_FIELDS),
+        "properties": {
+            "issue_id": {"type": "string", "minLength": 1},
+            "dimension": {"type": "string", "enum": list(AUDIT_DIMENSIONS)},
+            "severity": {"type": "string", "enum": list(AUDIT_SEVERITIES)},
+            "check_mode": {"type": "string", "enum": list(AUDIT_CHECK_MODES)},
+            **{key: copy.deepcopy(nonempty_value) for key in AUDIT_ISSUE_NONEMPTY_FIELDS},
+            "evidence": {
+                "type": "object",
+                "required": list(AUDIT_EVIDENCE_FIELDS),
+                "properties": {key: {"type": "array"} for key in AUDIT_EVIDENCE_FIELDS},
+                "additionalProperties": True,
+            },
+            "source_trace": {"type": "array", "minItems": 1},
+            "auto_fix_allowed": {"type": "boolean"},
+            "fallback_stage": {"type": "string", "enum": list(AUDIT_FALLBACKS)},
+            "blocks_release": {"type": "boolean"},
+            "dependencies": {"type": "array"},
+            "root_cause_id": {"type": "string"},
+        },
+        # The existing validator is authoritative and only rejects hidden-reasoning
+        # keys, so the transport schema must not silently narrow extension fields.
+        "additionalProperties": True,
+    }
+
+
+def audit_issue_contract_payload() -> dict[str, Any]:
+    """One serializable authority for Prompt, template, schema and consistency tests."""
+
+    return {
+        "contract_version": AUDIT_ISSUE_CONTRACT_VERSION,
+        "path": "audit_report.issues[]",
+        "required_fields": list(AUDIT_ISSUE_REQUIRED_FIELDS),
+        "optional_fields": list(AUDIT_ISSUE_OPTIONAL_FIELDS),
+        "enums": {
+            "dimension": list(AUDIT_DIMENSIONS),
+            "severity": list(AUDIT_SEVERITIES),
+            "check_mode": list(AUDIT_CHECK_MODES),
+            "fallback_stage": list(AUDIT_FALLBACKS),
+        },
+        "evidence": {
+            "required_fields": list(AUDIT_EVIDENCE_FIELDS),
+            "at_least_one_nonempty": True,
+            "draft_spans": {"item_shape": {"start": "integer >= 0", "end": "integer > start and <= rendered length"}},
+        },
+        "field_rules": {
+            "issue_id": "nonempty and unique within issues[]",
+            "source_trace": "nonempty list",
+            "dependencies": "list containing only issue_id values present in the same issues[]",
+            "blocks_release": "true exactly for critical or major; false otherwise",
+            "auto_fix_allowed": "must be false for critical or major",
+            "fallback_stage": "canonical output field; select a legal enum without changing issue semantics",
+            "root_cause_id": "optional; repeated root causes require dependency links",
+        },
+        "input_compatibility_aliases": {
+            "fallback": {
+                "canonical_field": AUDIT_ISSUE_COMPATIBILITY_ALIASES["fallback"],
+                "accepted_only_when": "fallback_stage is absent and fallback is a legal fallback_stage enum",
+                "conflict_policy": "fail when fallback and fallback_stage are both present with different values",
+                "output_policy": "do not emit fallback; emit fallback_stage",
+            }
+        },
+        "schema": audit_issue_schema(),
+    }
+
+
+def render_audit_issue_prompt_contract() -> str:
+    payload = {"authoritative_audit_issue_contract": audit_issue_contract_payload()}
+    return "AUTHORITATIVE AUDIT issues[] NESTED CONTRACT (generated from the validator vocabulary):\n" + yaml.safe_dump(
+        payload,
+        allow_unicode=True,
+        sort_keys=False,
+        width=140,
+    ).rstrip()
+
+
+def render_audit_issue_template_contract() -> str:
+    """Render the generated comment header embedded in the repository YAML template."""
+
+    contract = audit_issue_contract_payload()
+    # The template needs the complete field contract, while the machine schema is
+    # already exposed by the real executor protocol artifact and would only repeat
+    # the same field list in a human-facing comment block.
+    contract.pop("schema")
+    dumped = yaml.safe_dump(
+        {"authoritative_audit_issue_contract": contract},
+        allow_unicode=True,
+        sort_keys=False,
+        width=140,
+    ).rstrip()
+    lines = [
+        "# GENERATED AUDIT issues[] CONTRACT -- source: novel_rag.audit.audit_issue_contract_payload",
+        *(f"# {line}" if line else "#" for line in dumped.splitlines()),
+        "# END GENERATED AUDIT issues[] CONTRACT",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def audit_report_schema() -> dict[str, Any]:
+    """Return the complete outer report schema from the validator vocabulary."""
+
+    nonempty_value = {"not": {"enum": [None, ""]}}
+    dimension_row_schema = {
+        "type": "object",
+        "required": list(AUDIT_DIMENSION_RESULT_REQUIRED_FIELDS),
+        "properties": {
+            "dimension": {"type": "string", "enum": list(AUDIT_DIMENSIONS)},
+            "status": {"type": "string", "enum": list(AUDIT_DIMENSION_STATUSES)},
+            "checks_total": {"type": "integer"},
+            "checks_passed": {"type": "integer"},
+            "issues": {"type": "array"},
+        },
+        "additionalProperties": True,
+    }
+    severity_counts = {
+        "type": "object",
+        "required": list(AUDIT_SEVERITIES),
+        "properties": {severity: {"type": "integer"} for severity in AUDIT_SEVERITIES},
+        "additionalProperties": False,
+    }
+    return {
+        "type": "object",
+        "required": list(AUDIT_REPORT_REQUIRED_FIELDS),
+        "properties": {
+            "metadata": {
+                "type": "object",
+                "required": list(AUDIT_REPORT_METADATA_REQUIRED_FIELDS),
+                "properties": {
+                    "task_id": nonempty_value,
+                    "audit_run_id": nonempty_value,
+                    "status": {"const": "runtime"},
+                    "result": {"type": "string", "enum": list(AUDIT_REPORT_RESULTS)},
+                    "highest_severity": {"type": "string", "enum": [*AUDIT_SEVERITIES, "none"]},
+                    "created_at": nonempty_value,
+                },
+                "additionalProperties": True,
+            },
+            "summary": {
+                "type": "object",
+                "required": list(AUDIT_SUMMARY_REQUIRED_FIELDS),
+                "properties": {
+                    "issue_count": {"type": "integer"},
+                    "blocking_count": {"type": "integer"},
+                    "rerun_required": {"type": "boolean"},
+                    "recommended_fallback_stage": {"type": "string", "enum": list(AUDIT_FALLBACKS)},
+                    "severity_counts": severity_counts,
+                },
+                "additionalProperties": True,
+            },
+            "dimension_results": {
+                "type": "array",
+                "minItems": len(AUDIT_DIMENSIONS),
+                "maxItems": len(AUDIT_DIMENSIONS),
+                "prefixItems": [
+                    {
+                        **copy.deepcopy(dimension_row_schema),
+                        "properties": {
+                            **copy.deepcopy(dimension_row_schema["properties"]),
+                            "dimension": {"const": dimension},
+                        },
+                    }
+                    for dimension in AUDIT_DIMENSIONS
+                ],
+                "items": False,
+            },
+            "issues": {"type": "array", "items": audit_issue_schema()},
+            "completion": {
+                "type": "object",
+                "required": list(AUDIT_COMPLETION_REQUIRED_FIELDS),
+                "properties": {
+                    "mandatory_checks_complete": {"type": "boolean"},
+                    "unresolved_critical": {"type": "integer"},
+                    "unresolved_major": {"type": "integer"},
+                    "release_allowed": {"type": "boolean"},
+                },
+                "additionalProperties": True,
+            },
+        },
+        "additionalProperties": True,
+    }
+
+
+def audit_outer_contract_payload() -> dict[str, Any]:
+    """Single serializable authority for the Audit outer report contract."""
+
+    return {
+        "contract_version": AUDIT_REPORT_CONTRACT_VERSION,
+        "path": "audit_report",
+        "required_fields": list(AUDIT_REPORT_REQUIRED_FIELDS),
+        "metadata": {
+            "required_fields": list(AUDIT_REPORT_METADATA_REQUIRED_FIELDS),
+            "status": "runtime",
+            "result_enum": list(AUDIT_REPORT_RESULTS),
+            "highest_severity_enum": [*AUDIT_SEVERITIES, "none"],
+            "identity_binding": ["task_id", "audit_run_id"],
+            "created_at": "nonempty",
+        },
+        "dimension_results": {
+            "required_fields": list(AUDIT_DIMENSION_RESULT_REQUIRED_FIELDS),
+            "exact_order": list(AUDIT_DIMENSIONS),
+            "status_enum": list(AUDIT_DIMENSION_STATUSES),
+            "issues_rule": "exact ordered issue_id list from root issues[] for this dimension",
+            "checks_rule": "checks_total and checks_passed are integers and checks_total >= checks_passed",
+        },
+        "summary": {
+            "required_fields": list(AUDIT_SUMMARY_REQUIRED_FIELDS),
+            "optional_fields": ["severity_counts"],
+            "rules": {
+                "issue_count": "len(issues)",
+                "blocking_count": "critical count + major count",
+                "rerun_required": "recommended fallback is not none or local_revision",
+                "recommended_fallback_stage": "earliest legal fallback_stage across issues, else none",
+                "severity_counts": "if emitted, exact counts for every severity enum",
+            },
+        },
+        "completion": {
+            "required_fields": list(AUDIT_COMPLETION_REQUIRED_FIELDS),
+            "rules": {
+                "mandatory_checks_complete": "all eight dimension rows have a legal status",
+                "unresolved_critical": "critical issue count",
+                "unresolved_major": "major issue count",
+                "release_allowed": "formal release gate result; critical/major thresholds and mandatory dimensions apply",
+            },
+        },
+        "cross_field_rules": {
+            "metadata.result": "fail when release is blocked; pass_with_warnings when release is allowed with issues; otherwise pass",
+            "metadata.highest_severity": "highest issue severity, else none",
+            "dimension_results[].status": "fail for critical/major issues; pass_with_warnings for only nonblocking issues; otherwise pass",
+            "release_decision": "must remain mathematically consistent across issues, summary, metadata and completion",
+        },
+        "input_compatibility_aliases": {
+            **copy.deepcopy(AUDIT_OUTER_FIELD_ALIASES),
+            "result_value_aliases": copy.deepcopy(AUDIT_RESULT_VALUE_ALIASES),
+            "policy": "promote only recognized aliases when the canonical field is absent; conflicting alias/canonical values fail; never synthesize missing fields",
+        },
+        "issue_contract": {
+            "contract_version": AUDIT_ISSUE_CONTRACT_VERSION,
+            "path": "audit_report.issues[]",
+            "authority": "audit_issue_contract_payload",
+        },
+        "schema": audit_report_schema(),
+    }
+
+
+def render_audit_outer_prompt_contract() -> str:
+    payload = {"authoritative_audit_outer_contract": audit_outer_contract_payload()}
+    return "AUTHORITATIVE AUDIT OUTER audit_report CONTRACT (generated from the validator vocabulary):\n" + yaml.safe_dump(
+        payload,
+        allow_unicode=True,
+        sort_keys=False,
+        width=140,
+    ).rstrip()
+
+
+def render_audit_prompt_contract() -> str:
+    return render_audit_outer_prompt_contract() + "\n\n" + render_audit_issue_prompt_contract()
+
+
+def render_audit_outer_template_contract() -> str:
+    contract = audit_outer_contract_payload()
+    contract.pop("schema")
+    dumped = yaml.safe_dump(
+        {"authoritative_audit_outer_contract": contract},
+        allow_unicode=True,
+        sort_keys=False,
+        width=140,
+    ).rstrip()
+    lines = [
+        "# GENERATED AUDIT OUTER CONTRACT -- source: novel_rag.audit.audit_outer_contract_payload",
+        *(f"# {line}" if line else "#" for line in dumped.splitlines()),
+        "# END GENERATED AUDIT OUTER CONTRACT",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def canonicalize_audit_issue_aliases(report: Mapping[str, Any]) -> dict[str, Any]:
+    """Canonicalize the sole authorized legacy issue alias without semantic edits."""
+
+    canonical = copy.deepcopy(dict(report))
+    issues = canonical.get("issues")
+    if not isinstance(issues, list):
+        return canonical
+    for index, issue in enumerate(issues):
+        if not isinstance(issue, dict) or "fallback" not in issue:
+            continue
+        fallback = issue["fallback"]
+        if "fallback_stage" in issue:
+            if issue["fallback_stage"] != fallback:
+                raise AuditPipelineError(
+                    "AUDIT_ISSUE_ALIAS_CONFLICT",
+                    "audit_canonicalization",
+                    f"issues[{index}] fallback conflicts with fallback_stage",
+                    details={
+                        "issue_id": issue.get("issue_id"),
+                        "fallback": fallback,
+                        "fallback_stage": issue["fallback_stage"],
+                    },
+                )
+            continue
+        if fallback in AUDIT_FALLBACKS:
+            issue["fallback_stage"] = fallback
+            del issue["fallback"]
+    return canonical
+
+
+def _outer_alias_conflict(path: str, alias_value: Any, canonical_value: Any) -> AuditPipelineError:
+    return AuditPipelineError(
+        "AUDIT_OUTER_ALIAS_CONFLICT",
+        "audit_canonicalization",
+        f"{path} alias conflicts with canonical field",
+        details={"path": path, "alias_value": alias_value, "canonical_value": canonical_value},
+    )
+
+
+def canonicalize_audit_outer_aliases(report: Mapping[str, Any]) -> dict[str, Any]:
+    """Promote only explicit, semantics-preserving outer aliases; never fill omissions."""
+
+    canonical = copy.deepcopy(dict(report))
+    metadata = canonical.get("metadata")
+    if isinstance(metadata, dict) and metadata.get("result") in AUDIT_RESULT_VALUE_ALIASES:
+        metadata["result"] = AUDIT_RESULT_VALUE_ALIASES[str(metadata["result"])]
+
+    rows = canonical.get("dimension_results")
+    if isinstance(rows, list):
+        for index, row in enumerate(rows):
+            if not isinstance(row, dict):
+                continue
+            if "result" in row:
+                alias_value = row["result"]
+                promoted = AUDIT_RESULT_VALUE_ALIASES.get(str(alias_value), alias_value)
+                if promoted in AUDIT_DIMENSION_STATUSES:
+                    if "status" in row and row["status"] != promoted:
+                        raise _outer_alias_conflict(f"dimension_results[{index}].result", alias_value, row["status"])
+                    row.setdefault("status", promoted)
+                    del row["result"]
+            if "issue_ids" in row and isinstance(row["issue_ids"], list):
+                alias_value = row["issue_ids"]
+                if "issues" in row and row["issues"] != alias_value:
+                    raise _outer_alias_conflict(f"dimension_results[{index}].issue_ids", alias_value, row["issues"])
+                row.setdefault("issues", copy.deepcopy(alias_value))
+                del row["issue_ids"]
+
+    summary = canonical.get("summary")
+    if isinstance(summary, dict):
+        for alias, target in (("total_issues", "issue_count"), ("blocking_issue_count", "blocking_count")):
+            if alias not in summary or isinstance(summary[alias], bool) or not isinstance(summary[alias], int):
+                continue
+            alias_value = summary[alias]
+            if target in summary and summary[target] != alias_value:
+                raise _outer_alias_conflict(f"summary.{alias}", alias_value, summary[target])
+            summary.setdefault(target, alias_value)
+            del summary[alias]
+    return canonical
+
+
 def _audit_output_schema() -> dict[str, Any]:
     return {
         "type": "object",
         "required": ["audit_report"],
-        "properties": {"audit_report": {"type": "object"}},
+        "properties": {
+            "audit_report": audit_report_schema()
+        },
         "additionalProperties": False,
     }
 
@@ -590,7 +1025,8 @@ def _parse_audit_output(value: Mapping[str, object] | str) -> dict[str, Any]:
             raise AuditPipelineError("AUDIT_REPORT_INVALID", "audit", "Audit executor 返回不可解析 YAML") from exc
     if not isinstance(value, Mapping) or set(value) != {"audit_report"} or not isinstance(value.get("audit_report"), Mapping):
         raise AuditPipelineError("AUDIT_REPORT_INVALID", "audit", "Audit executor 必须只返回 audit_report 根节点")
-    return copy.deepcopy(dict(value["audit_report"]))
+    outer = canonicalize_audit_outer_aliases(value["audit_report"])
+    return canonicalize_audit_issue_aliases(outer)
 
 
 def run_audit(
@@ -639,7 +1075,7 @@ def evaluate_release_gate(report: Mapping[str, Any], specs: Sequence[RagDocument
     issue_rows = [issue for issue in issues if isinstance(issue, Mapping)] if isinstance(issues, list) else []
     counts = _issue_counts(issue_rows)
     dimension_rows = report.get("dimension_results", [])
-    completed = {str(row.get("dimension")) for row in dimension_rows if isinstance(row, Mapping) and row.get("status") in {"pass", "pass_with_warnings", "fail"}} if isinstance(dimension_rows, list) else set()
+    completed = {str(row.get("dimension")) for row in dimension_rows if isinstance(row, Mapping) and row.get("status") in AUDIT_DIMENSION_STATUSES} if isinstance(dimension_rows, list) else set()
     missing = [dimension for dimension in AUDIT_DIMENSIONS if dimension not in completed]
     thresholds = {"critical": 0, "major": 0, "moderate": 8, "minor": 20, "cosmetic": 40}
     documents: Sequence[RagDocument] = specs.documents if isinstance(specs, AuditModuleSelection) else specs or ()
@@ -675,12 +1111,12 @@ def validate_audit_report(
     input_meta = audit_input.get("metadata", {})
     if not isinstance(metadata, Mapping):
         raise AuditPipelineError("AUDIT_REPORT_INVALID", "audit_report", "audit_report.metadata 缺失")
-    for key in ("task_id", "audit_run_id"):
+    for key in AUDIT_REPORT_METADATA_REQUIRED_FIELDS[:2]:
         if metadata.get(key) != input_meta.get(key):
             errors.append(f"metadata.{key} 与 audit_input 不一致")
     if metadata.get("status") != "runtime":
         errors.append("metadata.status 必须为 runtime")
-    if metadata.get("result") not in {"pass", "pass_with_warnings", "fail"}:
+    if metadata.get("result") not in AUDIT_REPORT_RESULTS:
         errors.append("metadata.result 无效")
     if metadata.get("highest_severity") not in {*AUDIT_SEVERITIES, "none"}:
         errors.append("metadata.highest_severity 无效")
@@ -715,15 +1151,15 @@ def validate_audit_report(
             errors.append(f"{issue_id}: dimension 无效")
         if issue.get("severity") not in AUDIT_SEVERITIES:
             errors.append(f"{issue_id}: severity 无效")
-        if issue.get("check_mode") not in {"static", "semantic", "hybrid"}:
+        if issue.get("check_mode") not in AUDIT_CHECK_MODES:
             errors.append(f"{issue_id}: check_mode 无效")
-        for key in ("code", "title", "description", "expected", "actual", "affected_scope", "fix_scope"):
+        for key in AUDIT_ISSUE_NONEMPTY_FIELDS:
             if issue.get(key) in (None, "", [], {}):
                 errors.append(f"{issue_id}: {key} 缺失")
         evidence = issue.get("evidence")
         if not isinstance(evidence, Mapping):
             raise AuditPipelineError("AUDIT_EVIDENCE_MISSING", "audit_report", f"{issue_id}: evidence 缺失", task_id=str(input_meta.get("task_id") or "") or None)
-        locators = ("draft_spans", "source_ids", "plan_node_ids", "contract_items")
+        locators = AUDIT_EVIDENCE_FIELDS
         for locator in locators:
             if not isinstance(evidence.get(locator), list):
                 errors.append(f"{issue_id}: evidence.{locator} 必须是列表")
@@ -955,8 +1391,10 @@ def validate_revision_plan(plan: Mapping[str, Any], report: Mapping[str, Any], a
             errors.append(f"{action_id}: auto_executable 越权")
         if root_issue.get("severity") in {"critical", "major"} and action.get("auto_executable") is not False:
             errors.append(f"{action_id}: critical/major 不得自动执行")
-        if root_issue.get("severity") == "cosmetic" and strategy.get("rerun_judgment") is True:
-            raise AuditPipelineError("AUDIT_PREMATURE_STYLE_FIX", "revision_plan", "cosmetic 不得重跑 Judgment")
+        if root_issue.get("severity") == "cosmetic" and action.get("fallback_stage") in {
+            "ruler", "judgment", "generator_skeleton", "generator_rendering",
+        }:
+            raise AuditPipelineError("AUDIT_PREMATURE_STYLE_FIX", "revision_plan", "cosmetic 不得触发上游重跑")
         if not isinstance(action.get("dependencies"), list):
             errors.append(f"{action_id}: dependencies 必须是列表")
         else:

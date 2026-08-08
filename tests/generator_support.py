@@ -16,6 +16,7 @@ from novel_rag.generator import (
     load_generator_planning_handoff,
     select_generator_specs,
 )
+from novel_rag.generator_coverage import expected_budget
 from novel_rag.planning import build_planning_request, run_planning_pipeline, select_active_modules
 
 from .planning_support import (
@@ -296,12 +297,7 @@ def _build_output(
             "importance": importance,
             "treatment": treatment,
             "merge_with": node.get("merge_with"),
-            "budget": {
-                "planned_chars": planned[node_id],
-                "max_sentences": node.get("max_sentences"),
-                "max_paragraphs": node.get("max_paragraphs"),
-                "relative_weight": node.get("relative_weight"),
-            },
+            "budget": expected_budget(generator_input, node),
             "authorization": _node_authorization(node),
             "status": status,
             "output_spans": span_list,

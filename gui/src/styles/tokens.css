@@ -1,0 +1,86 @@
+:root {
+  font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --font-ui: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-editor: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+  --font-mono: "Cascadia Code", Consolas, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  --shell-topbar-height: 64px;
+  --shell-operation-height: 34px;
+  --shell-navigation-width: 216px;
+  --shell-content-max: 1680px;
+  --z-shell: 20;
+  --z-overlay: 100;
+
+  --editor-max-width: 760px;
+  --editor-font-size: 16px;
+  --editor-line-height: 1.9;
+  --editor-paragraph-spacing: 1.25em;
+
+  --frame-radius: 0px;
+  --control-radius: 4px;
+  --frame-border-width: 1px;
+  --shadow-strength: none;
+  --panel-shadow: none;
+
+  --color-app-background: #f2f0eb;
+  --color-panel-background: #faf9f6;
+  --color-surface-background: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-text-primary: #1d1d1b;
+  --color-text-secondary: #5e5c56;
+  --color-text-faint: #77746d;
+  --color-border: #c9c6bd;
+  --color-accent: #a43f32;
+  --color-on-accent: #ffffff;
+  --color-success: #2f6b4f;
+  --color-warning: #8a5b18;
+  --color-danger: #a33a32;
+  --color-focus-ring: #1e638f;
+  --color-scrim: rgba(16, 18, 20, 0.54);
+  --color-status-background: #e6eee9;
+
+  --editor-background: #ffffff;
+  --editor-text: #171717;
+  --editor-muted: #666a68;
+  --editor-border: #c7c9c8;
+  --editor-paper-shadow: 0 16px 44px rgba(29, 31, 30, 0.11);
+}
+
+html[data-editor-font-scale="small"] { --editor-font-size: 15px; }
+html[data-editor-font-scale="default"] { --editor-font-size: 16px; }
+html[data-editor-font-scale="large"] { --editor-font-size: 18px; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { min-width: 1180px; background: var(--color-app-background); }
+body { margin: 0; min-width: 1180px; min-height: 100vh; color: var(--color-text-primary); background: var(--color-app-background); }
+button, input, select, textarea { font: inherit; }
+button, a, select, input { -webkit-tap-highlight-color: transparent; }
+button, a, select { touch-action: manipulation; }
+button { color: inherit; }
+a { color: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+::selection { color: var(--color-text-primary); background: color-mix(in srgb, var(--color-accent) 22%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

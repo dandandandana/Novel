@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import hashlib
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -20,6 +22,22 @@ from novel_rag.scaffold import create_story
 
 
 FIXTURES = Path(__file__).parent / "fixtures" / "outline"
+
+
+def test_document_service_import_does_not_load_outline_workflow():
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "import sys; import novel_rag.service; "
+            "assert 'novel_rag.outline' not in sys.modules; "
+            "assert 'novel_rag.outline_validation' in sys.modules",
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    assert result.stderr == ""
 
 
 def write_yaml(path: Path, value: dict) -> None:
@@ -53,7 +71,15 @@ def chapter_documents(source=FIXTURES / "chapter-natural.txt", **overrides):
         volume=4, chapter=18,
     )
     options.update(overrides)
-    return normalize_sources([source], **options)
+    source_path = Path(source).resolve()
+    repo_root = Path(__file__).resolve().parents[1]
+    try:
+        source_path.relative_to(repo_root)
+    except ValueError:
+        workspace_root = source_path.parent
+    else:
+        workspace_root = repo_root
+    return normalize_sources([source_path], workspace_root=workspace_root, **options)
 
 
 def test_first_import_then_same_content_is_idempotent_without_mtime_change(tmp_path):
@@ -210,3 +236,24 @@ def test_resolved_contract_can_only_write_under_story_runtime(tmp_path):
             tmp_path, "fixture-story", tmp_path / "stories/fixture-story/outline/bad.yaml",
             {"resolved_outline_contract": {}},
         )
+
+
+def test_default_temp_workspace_is_contained_and_external_sources_require_injection(tmp_path):
+    source = tmp_path / "chapter.yaml"
+    write_yaml(source, {
+        "metadata": {
+            "story_id": "fixture-story",
+            "timeline_id": "main",
+            "document_type": "outline",
+            "outline_level": "chapter",
+            "volume": 4,
+            "chapter": 18,
+        },
+        "outline": {"summary": "temporary workspace"},
+    })
+    with pytest.raises(OutlineError):
+        normalize_sources([source])
+    [document] = normalize_sources([source], workspace_root=tmp_path)
+    assert document["metadata"]["source_file"].endswith("chapter.yaml")
+    with pytest.raises(OutlineError):
+        normalize_sources([Path("C:/Windows/win.ini")])

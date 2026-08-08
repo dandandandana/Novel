@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import copy
+import os
+import uuid
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 import yaml
 
@@ -18,10 +20,15 @@ def _load(path: Path) -> dict[str, Any]:
 
 def _write(path: Path, value: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
-        yaml.safe_dump(value, allow_unicode=True, sort_keys=False, width=120),
-        encoding="utf-8",
-    )
+    temporary = path.with_name(f".{path.name}.{uuid.uuid4().hex}.tmp")
+    try:
+        temporary.write_text(
+            yaml.safe_dump(value, allow_unicode=True, sort_keys=False, width=120),
+            encoding="utf-8",
+        )
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def create_story(
@@ -33,6 +40,7 @@ def create_story(
     timeline_name: str = "主世界线",
     language: str = "zh-CN",
     inherit_shared: bool = True,
+    step_hook: Callable[[str], None] | None = None,
 ) -> Path:
     validate_story_id(story_id)
     if not timeline_id.strip():
@@ -59,6 +67,8 @@ def create_story(
         directory = root / "system-overrides" / dirname
         directory.mkdir(parents=True, exist_ok=True)
         (directory / ".gitkeep").write_text("\n", encoding="utf-8")
+    if step_hook:
+        step_hook("story_layout_created")
 
     registry = root / "registry"
     registry.mkdir(parents=True)
@@ -91,6 +101,8 @@ def create_story(
             modules.append(item)
     _write(registry / "module-map.yaml", {"modules": modules})
     _write(root / "retrieval-tests.yaml", {"tests": []})
+    if step_hook:
+        step_hook("timeline_initialized")
 
     rows.append(
         {
@@ -104,5 +116,9 @@ def create_story(
             "storage_path": f"stories/{story_id}",
         }
     )
+    if step_hook:
+        step_hook("story_registry_updating")
     _write(catalog_path, catalog)
+    if step_hook:
+        step_hook("story_registered")
     return root

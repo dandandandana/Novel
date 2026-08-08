@@ -89,3 +89,53 @@ def test_canonicalization_is_idempotent():
     once, _ = canonicalize_generation_plan({"outline_coverage": rows()}, IDS)
     twice, second_report = canonicalize_generation_plan(copy.deepcopy(once), IDS)
     assert twice == once and second_report["changed"] is False
+
+
+def test_matching_nested_provenance_is_removed_atomically_and_logged():
+    trace_1 = [{"node_id": "n1", "source": "fixture"}]
+    trace_2 = [{"node_id": "n2", "source": "fixture"}]
+    value = {
+        "outline_coverage": {
+            "expected_node_count": 2,
+            "covered_node_count": 2,
+            "nodes": [
+                {"outline_node_id": "n1", "source_trace": trace_1},
+                {"outline_node_id": "n2", "source_trace": trace_2},
+            ],
+        },
+        "scenes": [{"nodes": [
+            {"source_event_id": "n1", "source_trace": copy.deepcopy(trace_1)},
+            {"source_event_id": "n2", "source_trace": copy.deepcopy(trace_2)},
+        ]}],
+    }
+    result, report = canonicalize_generation_plan(value, ["n1", "n2"])
+    assert all("source_trace" not in node for node in result["scenes"][0]["nodes"])
+    removals = [change for change in report["changes"] if change["operation"] == "remove_redundant_provenance"]
+    assert [change["path"] for change in removals] == [
+        "scenes[0].nodes[0].source_trace",
+        "scenes[0].nodes[1].source_trace",
+    ]
+    assert all(change["semantic_change"] is False for change in removals)
+    assert report["semantic_change"] is False
+
+
+@pytest.mark.parametrize("failure", ["mismatch", "missing", "extra"])
+def test_unsafe_nested_provenance_returns_unknown_field_without_deletion(failure):
+    canonical_trace = [{"node_id": "n1", "source": "fixture"}]
+    node_trace = copy.deepcopy(canonical_trace)
+    row = {"outline_node_id": "n1", "source_trace": canonical_trace}
+    if failure == "mismatch":
+        node_trace[0]["source"] = "different"
+    elif failure == "missing":
+        del row["source_trace"]
+    else:
+        node_trace.append({"node_id": "n1", "source": "extra"})
+    value = {
+        "outline_coverage": {"expected_node_count": 1, "covered_node_count": 1, "nodes": [row]},
+        "scenes": [{"nodes": [{"source_event_id": "n1", "source_trace": node_trace}]}],
+    }
+    with pytest.raises(JudgmentCanonicalizationError) as error:
+        canonicalize_generation_plan(value, ["n1"])
+    assert error.value.issue.code == "JUDGMENT_OUTPUT_UNKNOWN_FIELD"
+    assert error.value.issue.path == "scenes[0].nodes[0].source_trace"
+    assert value["scenes"][0]["nodes"][0]["source_trace"] == node_trace

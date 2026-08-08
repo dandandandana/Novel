@@ -1,3 +1,0 @@
-索引分区: shared -> 43 个文档, 112 个分块 -> D:\Novel\tests\runtime\e2e-20260727-structural-02\fixture-library\index\shared.db
-索引分区: codex-e2e-fixture -> 3 个文档, 38 个分块 -> D:\Novel\tests\runtime\e2e-20260727-structural-02\fixture-library\index\stories\codex-e2e-fixture.db
-索引完成: 2 个隔离分区, 46 个文档, 150 个分块

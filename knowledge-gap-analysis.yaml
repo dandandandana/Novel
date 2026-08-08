@@ -1,0 +1,69 @@
+schema_version: knowledge-gap-analysis-v0.1
+areas:
+  upload_quarantine:
+    current_support: PARTIAL
+    adapter_required: true
+    new_core_contract_required: true
+    semantic_change_required: false
+  reference_type:
+    current_support: MISSING
+    adapter_required: false
+    new_core_contract_required: true
+    semantic_change_required: true
+  document_contract:
+    current_support: PARTIAL
+    adapter_required: true
+    new_core_contract_required: true
+    semantic_change_required: false
+  version_planning:
+    current_support: PARTIAL
+    adapter_required: true
+    new_core_contract_required: true
+    semantic_change_required: false
+  duplicate_detection:
+    current_support: PARTIAL
+    adapter_required: true
+    new_core_contract_required: true
+    semantic_change_required: false
+  import_validation:
+    current_support: PARTIAL
+    adapter_required: true
+    new_core_contract_required: true
+    semantic_change_required: false
+  approval:
+    current_support: PARTIAL
+    adapter_required: true
+    new_core_contract_required: true
+    semantic_change_required: false
+  transaction:
+    current_support: PARTIAL
+    adapter_required: true
+    new_core_contract_required: true
+    semantic_change_required: false
+  index_mutation:
+    current_support: PARTIAL
+    adapter_required: true
+    new_core_contract_required: true
+    semantic_change_required: false
+  index_verification:
+    current_support: PARTIAL
+    adapter_required: true
+    new_core_contract_required: true
+    semantic_change_required: false
+  middleware:
+    current_support: MISSING
+    adapter_required: true
+    new_core_contract_required: true
+    semantic_change_required: false
+  events:
+    current_support: MISSING
+    adapter_required: true
+    new_core_contract_required: true
+    semantic_change_required: false
+gate:
+  decision: PROCEED
+  writing_runtime_change_required: false
+  canonical_writeback_change_required: false
+  retrieval_precedence_change_required: false
+  all_story_database_access_required: false
+

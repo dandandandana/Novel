@@ -214,9 +214,16 @@ def _stable_hash(value: Any) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-def _ensure_child(path: Path, parent: Path, label: str) -> Path:
-    target = ensure_within_workspace(path)
-    root = ensure_within_workspace(parent)
+def _ensure_child(
+    path: Path,
+    parent: Path,
+    label: str,
+    *,
+    workspace_root: Path | None = None,
+) -> Path:
+    authority = (workspace_root or parent.resolve()).resolve()
+    target = ensure_within_workspace(path, workspace_root=authority)
+    root = ensure_within_workspace(parent, workspace_root=authority)
     try:
         target.relative_to(root)
     except ValueError as exc:
@@ -304,9 +311,12 @@ def prepare_outline_for_planning(
     library_root: Path,
     index_root: Path,
     planning_request: Mapping[str, Any],
+    *,
+    workspace_root: Path | None = None,
 ) -> PlanningOutlinePreparation:
-    library_root = _ensure_child(library_root.resolve(), ensure_within_workspace(Path(__file__).resolve().parents[1]), "知识库")
-    index_root = _ensure_child(index_root.resolve(), ensure_within_workspace(Path(__file__).resolve().parents[1]), "索引")
+    authority = (workspace_root or library_root.resolve().parent).resolve()
+    library_root = _ensure_child(library_root.resolve(), authority, "知识库", workspace_root=authority)
+    index_root = _ensure_child(index_root.resolve(), authority, "索引", workspace_root=authority)
     request = dict(planning_request)
     _validate_registered_identity(library_root, request)
     try:
@@ -318,6 +328,7 @@ def prepare_outline_for_planning(
             volume=int(request["volume"]),
             chapter=int(request["chapter"]),
             scene=request.get("scene"),
+            workspace_root=authority,
         )
     except OutlineConflictError as exc:
         raise PlanningPipelineError(
@@ -1378,15 +1389,27 @@ def validate_generation_plan(
 
 
 def snapshot_persistent_state(library_root: Path, index_root: Path, story_id: str) -> PersistentStateSnapshot:
-    root = story_root(library_root, story_id)
+    # The caller-supplied library root is the production authorization boundary.
+    # Test/isolated production-like libraries may intentionally live outside this
+    # checkout, so the global outline workspace guard must not replace that local
+    # boundary here.
+    root = story_root(library_root.resolve(), story_id).resolve()
     files: dict[str, dict[str, Any]] = {}
     for dirname in PROTECTED_STORY_DIRS:
-        directory = _ensure_child(root / dirname, root, "正式资料目录")
+        directory = (root / dirname).resolve()
+        try:
+            directory.relative_to(root)
+        except ValueError as exc:
+            raise PlanningPipelineError("WORKSPACE_VIOLATION", "workspace", f"正式资料目录越界: {directory}") from exc
         if not directory.exists():
             continue
         for path in sorted(directory.rglob("*")):
             if path.is_file():
-                actual = _ensure_child(path, directory, "正式资料文件")
+                actual = path.resolve()
+                try:
+                    actual.relative_to(directory)
+                except ValueError as exc:
+                    raise PlanningPipelineError("WORKSPACE_VIOLATION", "workspace", f"正式资料文件越界: {actual}") from exc
                 files[actual.relative_to(root).as_posix()] = {
                     "bytes": actual.stat().st_size,
                     "sha256": hashlib.sha256(actual.read_bytes()).hexdigest(),
@@ -1396,7 +1419,11 @@ def snapshot_persistent_state(library_root: Path, index_root: Path, story_id: st
         index_root / "shared.db",
         story_index_path(index_root, story_id),
     ):
-        actual = ensure_within_workspace(path)
+        actual = path.resolve()
+        try:
+            actual.relative_to(index_root.resolve())
+        except ValueError as exc:
+            raise PlanningPipelineError("WORKSPACE_VIOLATION", "workspace", f"索引文件越界: {actual}") from exc
         if actual.is_file():
             databases[str(actual)] = {
                 "bytes": actual.stat().st_size,
@@ -1506,12 +1533,25 @@ def run_planning_pipeline(
     executor: PlanningStageExecutor | None,
     write_runtime: bool = False,
     dry_run: bool = False,
+    workspace_root: Path | None = None,
 ) -> dict[str, Any]:
     if dry_run:
-        return {"planning_dry_run": inspect_planning_pipeline(library_root, index_root, planning_request)["planning_inspection"]}
+        return {
+            "planning_dry_run": inspect_planning_pipeline(
+                library_root,
+                index_root,
+                planning_request,
+                workspace_root=workspace_root,
+            )["planning_inspection"]
+        }
     request = dict(planning_request)
     before = snapshot_persistent_state(library_root, index_root, str(request["story_id"]))
-    preparation = prepare_outline_for_planning(library_root, index_root, request)
+    preparation = prepare_outline_for_planning(
+        library_root,
+        index_root,
+        request,
+        workspace_root=workspace_root,
+    )
     ruler_modules = select_active_modules(
         library_root, story_id=str(request["story_id"]), timeline_id=str(request["timeline_id"]), module_type="rule"
     )
@@ -1613,8 +1653,15 @@ def inspect_planning_pipeline(
     library_root: Path,
     index_root: Path,
     planning_request: Mapping[str, Any],
+    *,
+    workspace_root: Path | None = None,
 ) -> dict[str, Any]:
-    preparation = prepare_outline_for_planning(library_root, index_root, planning_request)
+    preparation = prepare_outline_for_planning(
+        library_root,
+        index_root,
+        planning_request,
+        workspace_root=workspace_root,
+    )
     request = preparation.request
     ruler = select_active_modules(
         library_root, story_id=str(request["story_id"]), timeline_id=str(request["timeline_id"]), module_type="rule"

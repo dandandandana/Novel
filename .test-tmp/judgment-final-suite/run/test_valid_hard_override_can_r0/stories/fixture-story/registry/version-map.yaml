@@ -1,9 +1,0 @@
-versions:
-- document_family: outline:fixture-story|main|series||||main
-  current: outline-series-564d4f10b2ea-v1.0
-  supersedes: []
-  reason: Outline MVP 导入或显式版本更新
-- document_family: outline:fixture-story|main|chapter|4|18||volume-04-chapter-018
-  current: outline-chapter-dfba324a5fa0-v1.0
-  supersedes: []
-  reason: Outline MVP 导入或显式版本更新

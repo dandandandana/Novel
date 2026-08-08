@@ -29,6 +29,7 @@ from .layout import (
     story_registry_root,
     story_root,
 )
+from .outline_validation import validate_outline_storage_path, validate_outline_version_relations
 
 
 @dataclass(frozen=True)
@@ -118,8 +119,6 @@ def load_valid_documents(
                 active_current[key] = path
 
         if document_type == "outline":
-            from .outline import validate_outline_storage_path
-
             errors.extend(validate_outline_storage_path(library_root, path, metadata))
             if metadata.get("status") == "active":
                 key = (
@@ -139,8 +138,6 @@ def load_valid_documents(
             issues.extend(ValidationIssue(path, message) for message in errors)
         else:
             documents.append(document)
-
-    from .outline import validate_outline_version_relations
 
     issues.extend(ValidationIssue(path, message) for path, message in validate_outline_version_relations(documents))
     issues.extend(ValidationIssue(path, message) for path, message in validate_generator_version_relations(documents))

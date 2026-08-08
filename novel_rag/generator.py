@@ -19,10 +19,13 @@ from .generator_coverage import (
     CanonicalizationResult,
     build_coverage_repair_input,
     canonicalize_draft_coverage,
+    compute_planned_node_budget,
+    compute_rendering_node_budget,
     coverage_contract_payload,
     coverage_repair_invariants,
     coverage_repair_output_schema,
     expected_authorization,
+    expected_budget,
     generator_stage_output_schema,
     merge_targets,
     planned_chars,
@@ -749,11 +752,6 @@ def validate_generator_input(
 # guardrails, not a mechanical prose-length formula.
 GENERATOR_THRESHOLDS: dict[str, float] = {
     "total_overflow_tolerance": 0.35,
-    "skeleton_b_max_ratio": 1.10,
-    "skeleton_compress_max_ratio": 0.85,
-    "rendering_b_growth_ratio": 1.10,
-    "rendering_merge_growth_ratio": 1.10,
-    "rendering_unauthorized_a_growth_ratio": 1.12,
     "average_size_spread": 0.15,
     "s_min_visible_chars": 12.0,
 }
@@ -1217,6 +1215,7 @@ def _budget_validation(
     coverage: Mapping[str, Any],
     *,
     stage: Literal["skeleton", "rendering"],
+    skeleton_coverage: Mapping[str, Any] | None = None,
 ) -> tuple[dict[str, Any], list[str], dict[str, str]]:
     plan_nodes, plan_by_id = _plan_node_map(generator_input)
     planned = _node_planned_chars(generator_input)
@@ -1227,6 +1226,11 @@ def _budget_validation(
     total_actual = 0
     visible_sizes: list[int] = []
     visible_weights: list[float] = []
+    skeleton_rows = {
+        str(row.get("plan_node_id")): row
+        for row in (skeleton_coverage or {}).get("nodes", [])
+        if isinstance(row, Mapping)
+    }
     for row in rows if isinstance(rows, list) else []:
         if not isinstance(row, dict):
             continue
@@ -1234,18 +1238,71 @@ def _budget_validation(
         plan = plan_by_id.get(node_id, {})
         actual = int(row.get("actual_size", 0) or 0)
         target = int(planned.get(node_id, 0))
+        node_budget = expected_budget(generator_input, plan)
+        compression_ratio = float(node_budget["compression_ratio"])
+        effective_max_chars = int(node_budget["effective_max_chars"])
         importance = str(plan.get("importance"))
         treatment = str(plan.get("treatment"))
+        authorization = _node_authorization(plan)
+        if stage == "rendering":
+            skeleton_row = skeleton_rows.get(node_id)
+            authoritative_budget = compute_rendering_node_budget(
+                importance=importance,
+                treatment=treatment,
+                planned_chars=target,
+                effective_max_chars=effective_max_chars,
+                skeleton_actual_size=(
+                    int(skeleton_row.get("actual_size", 0) or 0)
+                    if skeleton_row is not None
+                    else None
+                ),
+                authorization=authorization,
+            )
+            stage_max_chars = authoritative_budget["rendering_effective_max_chars"]
+        else:
+            authoritative_budget = compute_planned_node_budget(
+                importance=importance,
+                treatment=treatment,
+                planned_chars=target,
+                effective_max_chars=effective_max_chars,
+            )
+            stage_max_chars = authoritative_budget["planned_effective_max_chars"]
         ratio = round(actual / target, 4) if target else 0.0
         status = "within_budget"
-        if importance == "B" and actual > target * GENERATOR_THRESHOLDS["skeleton_b_max_ratio"]:
-            status = "b_expanded"
-            errors.append(f"{node_id}: B node exceeds its budget")
-            codes[node_id] = "GENERATOR_B_NODE_EXPANDED"
-        if treatment in {"compress", "merge"} and actual > target * GENERATOR_THRESHOLDS["skeleton_compress_max_ratio"]:
-            status = "compressed_node_expanded"
-            errors.append(f"{node_id}: merge/compress node exceeds its budget")
-            codes.setdefault(node_id, "GENERATOR_BUDGET_VIOLATION")
+        if stage_max_chars is not None and actual > int(stage_max_chars):
+            violation_count = 0
+            b_planned_max = authoritative_budget.get("b_planned_growth_max_chars")
+            if b_planned_max is not None and actual > int(b_planned_max):
+                status = "b_expanded"
+                errors.append(f"{node_id}: B node exceeds its budget")
+                codes[node_id] = "GENERATOR_B_NODE_EXPANDED"
+                violation_count += 1
+            if authoritative_budget.get("compression_budget_applies") and actual > effective_max_chars:
+                status = "compressed_node_expanded"
+                errors.append(f"{node_id}: merge/compress node exceeds its budget")
+                codes.setdefault(node_id, "GENERATOR_BUDGET_VIOLATION")
+                violation_count += 1
+            if stage == "rendering":
+                for constraint in authoritative_budget.get("rendering_growth_constraints", []):
+                    constraint_max = constraint.get("max_chars")
+                    if constraint_max is None or actual <= int(constraint_max):
+                        continue
+                    status = "rendering_growth_exceeded"
+                    policy = str(constraint.get("policy"))
+                    if policy == "b_importance":
+                        errors.append(f"{node_id}: B node expanded during rendering")
+                        codes[node_id] = "GENERATOR_B_NODE_EXPANDED"
+                    elif policy == "merge_compress":
+                        errors.append(f"{node_id}: merge/compress node expanded during rendering")
+                        codes.setdefault(node_id, "GENERATOR_BUDGET_VIOLATION")
+                    elif policy == "a_preserve_only":
+                        errors.append(f"{node_id}: unauthorized A enhancement")
+                        codes[node_id] = "GENERATOR_UNAUTHORIZED_A_ENHANCEMENT"
+                    violation_count += 1
+            if not violation_count:
+                status = "rendering_growth_exceeded" if stage == "rendering" else "planned_budget_exceeded"
+                errors.append(f"{node_id}: node exceeds authoritative stage budget")
+                codes.setdefault(node_id, "GENERATOR_BUDGET_VIOLATION")
         if importance == "S" and actual < GENERATOR_THRESHOLDS["s_min_visible_chars"]:
             status = "core_not_visible"
             errors.append(f"{node_id}: S core is not visible")
@@ -1258,6 +1315,9 @@ def _budget_validation(
             "node_id": node_id,
             "importance": importance,
             "planned": target,
+            "compression_ratio": compression_ratio,
+            "effective_max_chars": effective_max_chars,
+            "authoritative_budget": authoritative_budget,
             "actual": actual,
             "ratio": ratio,
             "status": status,
@@ -1387,7 +1447,12 @@ def validate_rendering(
         based_on_skeleton=_stable_hash(skeleton_output.get("content", "")),
     )
     errors.extend(_validate_draft_metadata(rendering_output.get("draft_metadata"), expected_metadata))
-    budget, budget_errors, budget_codes = _budget_validation(generator_input, coverage, stage="rendering")
+    budget, budget_errors, budget_codes = _budget_validation(
+        generator_input,
+        coverage,
+        stage="rendering",
+        skeleton_coverage=skeleton_coverage,
+    )
     errors.extend(budget_errors)
     codes.update(budget_codes)
     skeleton_rows = {
@@ -1409,20 +1474,6 @@ def validate_rendering(
         if any(before.get(key) != after.get(key) for key in invariant_fields):
             errors.append(f"{node_id}: rendering coverage does not inherit skeleton disposition")
             codes.setdefault(node_id, "GENERATOR_NODE_COVERAGE_INCOMPLETE")
-        before_size = int(before.get("actual_size", 0) or 0)
-        after_size = int(after.get("actual_size", 0) or 0)
-        importance = str(node.get("importance"))
-        treatment = str(node.get("treatment"))
-        authorization = _node_authorization(node)
-        if importance == "B" and after_size > max(1, before_size) * GENERATOR_THRESHOLDS["rendering_b_growth_ratio"]:
-            errors.append(f"{node_id}: B node expanded during rendering")
-            codes[node_id] = "GENERATOR_B_NODE_EXPANDED"
-        if treatment in {"merge", "compress"} and after_size > max(1, before_size) * GENERATOR_THRESHOLDS["rendering_merge_growth_ratio"]:
-            errors.append(f"{node_id}: merge/compress node expanded during rendering")
-            codes.setdefault(node_id, "GENERATOR_BUDGET_VIOLATION")
-        if importance == "A" and authorization == "preserve_only" and after_size > max(1, before_size) * GENERATOR_THRESHOLDS["rendering_unauthorized_a_growth_ratio"]:
-            errors.append(f"{node_id}: unauthorized A enhancement")
-            codes[node_id] = "GENERATOR_UNAUTHORIZED_A_ENHANCEMENT"
     for node_id, plan in plan_by_id.items():
         if plan.get("treatment") != "merge":
             continue

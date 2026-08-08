@@ -1,9 +1,0 @@
-{
-  "stage": "ruler",
-  "model": "gpt-5.6-sol",
-  "reasoning_effort": "high",
-  "prompt_sha256": "8de941c512071b87eeea72dc505696a8cb41bbc6ea67b2088008ba8f1cfd017f",
-  "system_spec_sha256": "8350c40f5949e2eaa812be0ea8dad3a66c8f8efdb734bf5c728c8603d0f26a64",
-  "payload_sha256": "2f7ceab10db972b7b03627be395dafb8270c2187d7bf9582071818aee6b90382",
-  "schema_sha256": "951b7d63e4f3c3cf858821b31fa3053526824b17a7683e2bfd038fc9f240a3eb"
-}

@@ -7,11 +7,26 @@ from pathlib import Path
 
 import yaml
 
-from novel_rag.outline import import_outline_documents, normalize_sources
+from novel_rag.outline import import_outline_documents, normalize_sources as _normalize_sources
 from novel_rag.scaffold import create_story
 
 
 FIXTURES = Path(__file__).parent / "fixtures" / "outline"
+
+
+def normalize_sources(sources, **kwargs):
+    values = [Path(source) for source in sources]
+    workspace_root = kwargs.pop("workspace_root", None)
+    if workspace_root is None:
+        repo_root = Path(__file__).resolve().parents[1]
+        try:
+            for source in values:
+                source.resolve().relative_to(repo_root)
+        except ValueError:
+            workspace_root = values[0].resolve().parent
+        else:
+            workspace_root = repo_root
+    return _normalize_sources(values, workspace_root=workspace_root, **kwargs)
 
 
 def write_yaml(path: Path, value: dict) -> None:

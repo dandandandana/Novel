@@ -1,0 +1,24 @@
+schema_version: shared-upload-intake-gap-analysis-v0.1
+result: IMPLEMENT
+stop_conditions_triggered: []
+areas:
+  upload_identity: {current_support: existing, extractable_from_knowledge: true, adapter_required: false, new_shared_primitive_required: true, core_change_required: false}
+  streaming_or_bounded_read: {current_support: missing, extractable_from_knowledge: false, adapter_required: true, new_shared_primitive_required: true, core_change_required: false}
+  filename_safety: {current_support: partial, extractable_from_knowledge: true, adapter_required: false, new_shared_primitive_required: true, core_change_required: false}
+  media_validation: {current_support: existing, extractable_from_knowledge: true, adapter_required: false, new_shared_primitive_required: true, core_change_required: false}
+  size_limit: {current_support: existing, extractable_from_knowledge: true, adapter_required: false, new_shared_primitive_required: true, core_change_required: false}
+  hashing: {current_support: existing_raw_bytes, extractable_from_knowledge: true, adapter_required: false, new_shared_primitive_required: true, core_change_required: false}
+  quarantine: {current_support: partial, extractable_from_knowledge: true, adapter_required: true, new_shared_primitive_required: true, core_change_required: false}
+  scope_binding: {current_support: existing_knowledge_only, extractable_from_knowledge: true, adapter_required: true, new_shared_primitive_required: true, core_change_required: false}
+  idempotency: {current_support: partial, extractable_from_knowledge: true, adapter_required: false, new_shared_primitive_required: true, core_change_required: false}
+  receipt: {current_support: partial_knowledge_contract, extractable_from_knowledge: true, adapter_required: true, new_shared_primitive_required: true, core_change_required: false}
+  resolution: {current_support: missing, extractable_from_knowledge: false, adapter_required: true, new_shared_primitive_required: true, core_change_required: false}
+  cleanup: {current_support: missing, extractable_from_knowledge: false, adapter_required: false, new_shared_primitive_required: false, core_change_required: false}
+  knowledge_compatibility: {current_support: existing, extractable_from_knowledge: true, adapter_required: true, new_shared_primitive_required: false, core_change_required: false}
+  api_transport: {current_support: missing, extractable_from_knowledge: false, adapter_required: true, new_shared_primitive_required: false, core_change_required: false}
+  index_exclusion: {current_support: existing, extractable_from_knowledge: true, adapter_required: false, new_shared_primitive_required: false, core_change_required: false}
+deferred:
+  - generic discard command
+  - retention scheduler
+  - background cleanup daemon
+  - Outline-specific parsing or import lifecycle

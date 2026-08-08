@@ -1,0 +1,15 @@
+html[data-frame="editorial-lines"] {
+  --frame-radius: 0px;
+  --control-radius: 3px;
+  --frame-border-width: 1px;
+  --shadow-strength: none;
+  --panel-shadow: none;
+}
+
+html[data-frame="soft-cards"] {
+  --frame-radius: 14px;
+  --control-radius: 9px;
+  --frame-border-width: 1px;
+  --shadow-strength: 0 18px 48px rgba(34, 48, 61, 0.1);
+  --panel-shadow: 0 5px 18px rgba(34, 48, 61, 0.07);
+}

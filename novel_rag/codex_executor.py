@@ -10,15 +10,17 @@ import uuid
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
+from types import MappingProxyType
 from typing import Any, Mapping
 
 import yaml
 
-from .audit import AuditExecutorFailure
+from .audit import AuditExecutorFailure, render_audit_prompt_contract
 from .generator import GeneratorExecutorFailure
 from .generator_coverage import COVERAGE_CONTRACT_VERSION, render_coverage_prompt_contract
 from .judgment_contract import JUDGMENT_CONTRACT_VERSION, render_prompt_contract
 from .planning import PlanningExecutorFailure
+from .revision import RevisionPipelineError, render_revision_prompt_contract
 
 
 REAL_CODEX_STAGES = (
@@ -30,7 +32,75 @@ REAL_CODEX_STAGES = (
     "generator_rendering",
     "generator_rendering_coverage_repair",
     "audit",
+    "reviser",
+    "reaudit",
+    "state_delta_extraction",
 )
+
+
+@dataclass(frozen=True, slots=True)
+class CodexStageProfile:
+    """One centrally-bound logical profile for a semantic stage."""
+
+    logical_profile: str
+    model: str | None
+    reasoning_effort: str
+
+    def as_dict(self) -> dict[str, str | None]:
+        return {
+            "logical_profile": self.logical_profile,
+            "model": self.model,
+            "reasoning_effort": self.reasoning_effort,
+        }
+
+
+# Keep SKU selection in one place.  Callers use logical profiles; only this
+# binding knows which Codex model and effort each profile uses.
+CODEX_PROFILE_CONFIG = MappingProxyType({
+    "deep": CodexStageProfile("deep", "gpt-5.6-sol", "high"),
+    "balanced": CodexStageProfile("balanced", "gpt-5.6-sol", "medium"),
+    "fast": CodexStageProfile("fast", "gpt-5.6-sol", "low"),
+    "none": CodexStageProfile("none", None, "none"),
+})
+
+WRITING_STAGE_PROFILES = MappingProxyType({
+    "ruler": "deep",
+    "judgment": "deep",
+    "judgment_output_repair": "deep",
+    "generator_skeleton": "balanced",
+    "generator_skeleton_coverage_repair": "balanced",
+    "generator_rendering": "deep",
+    "generator_rendering_coverage_repair": "deep",
+    "audit": "deep",
+    # The current executor stage may contain character changes; keep the
+    # undifferentiated path deep until Runtime supplies a narrower reviser ID.
+    "reviser": "deep",
+    "cosmetic_reviser": "fast",
+    "character_reviser": "deep",
+    "reaudit": "deep",
+    "state_delta": "deep",
+    "state_delta_extraction": "deep",
+    # Runtime-owned stages never need a model invocation.
+    "revision_plan": "none",
+    "revision_preparation": "none",
+    "approval_gate": "none",
+    "audit_approval_gate": "none",
+    "author_edit_submission": "none",
+    "writeback_preparation": "none",
+    "writeback_validation": "none",
+    "writeback_commit": "none",
+    "writeback_rollback": "none",
+})
+
+
+def resolve_writing_stage_profile(stage_id: str) -> CodexStageProfile:
+    """Resolve a stage ID to its centrally configured logical profile."""
+
+    try:
+        logical_profile = WRITING_STAGE_PROFILES[str(stage_id)]
+        return CODEX_PROFILE_CONFIG[logical_profile]
+    except KeyError as exc:
+        raise ValueError(f"unknown writing stage profile: {stage_id}") from exc
 
 
 @dataclass(frozen=True)
@@ -43,6 +113,9 @@ class CodexCallRecord:
     exit_code: int
     response_sha256: str | None
     artifact_root: str
+    logical_profile: str | None = None
+    model: str | None = None
+    reasoning_effort: str | None = None
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -54,6 +127,9 @@ class CodexCallRecord:
             "exit_code": self.exit_code,
             "response_sha256": self.response_sha256,
             "artifact_root": self.artifact_root,
+            "logical_profile": self.logical_profile,
+            "model": self.model,
+            "reasoning_effort": self.reasoning_effort,
         }
 
 
@@ -76,6 +152,9 @@ def _resolve_codex_executable(explicit: str | None = None) -> str:
 
 
 def _json_schema(output_schema: Mapping[str, object]) -> dict[str, Any]:
+    transport_schema = output_schema.get("transport_schema")
+    if isinstance(transport_schema, Mapping):
+        return copy_json(transport_schema)
     if output_schema.get("type") == "object" and isinstance(output_schema.get("properties"), Mapping):
         schema = {
             key: value for key, value in dict(output_schema).items()
@@ -134,7 +213,9 @@ decisions and prose must be produced from this payload rather than copied from a
 
 Build an execution_contract that is a lossless adjudication of ruler_input.outline_contract.
 Identity/task fields must exactly match task_scope. Bind resolved_contract_id, all stack sources, all inherited
-constraint IDs, every chapter node ID and full chapter node. Give every chapter node exactly one coverage row
+constraint IDs, every chapter node ID and full chapter node. inherited_constraint_ids must contain
+exactly the constraint_id values declared by the resolved contract, and nothing else: never include
+node_id values, document hashes, or source_trace markers. Give every chapter node exactly one coverage row
 with outline_node_id, ruler_disposition, and nonempty source_trace. Copy all execution list fields from the
 resolved contract, especially must_not_happen and forbidden_reveals. Keep blocking_unknowns empty unless the
 payload truly cannot be adjudicated. Set continuity_limits and downstream_requirements so generation stops before
@@ -156,6 +237,8 @@ Inspect validate_execution_contract before finalizing the JSON.
 Build a generation_plan with complete one-to-one outline_coverage for every chapter node in execution_contract.
 Every coverage row must include outline_node_id, source_order, source_text, disposition, plan_scene_id,
 plan_node_ids, merge_target, importance, treatment, required_effect, judgment_basis, and nonempty source_trace.
+For this stage, the common provenance instruction applies only at schema-authorized paths. Keep source_trace only in
+outline_coverage.nodes[] coverage rows. Never add source_trace to scenes[].nodes[] plan nodes.
 Every plan node must include all validator-required fields and preserve source_event_id. Use at least two importance
 levels and two treatments. Node 8 is the relationship core and must be S or the uniquely highest-priority A.
 Node 7 must have controlled information_release without revealing the final plan. Merge or compress at least one
@@ -183,6 +266,16 @@ hesitation, dialogue, response, and immediate consequence. Limit node 7 to curre
 Declarations and factual_events must truthfully describe the draft. Use local computation if needed to verify spans.
 Do not return a naked coverage list. `draft_coverage` must be the exact authoritative mapping supplied below,
 including contract/version/identity/hash fields and the ordered `nodes` list.
+"""
+    if stage == "state_delta_extraction":
+        return common + """
+
+Extract only changes explicitly evidenced by the approved final prose. Return a proposal, never a production
+mutation. Evidence spans and hashes must be copied exactly from the payload's approved evidence candidates.
+Do not treat plans, audit findings, character thoughts, hints, or uncertainty as objective events. Do not infer
+death, knowledge, relationship, faction, inventory, or world-state changes. Use no_change or an empty group when
+the prose does not explicitly support a mutation. Every proposed operation must retain the provided exact target,
+expected-before hash/value, after image schema, required/review flags, and story/timeline identity.
 """
     if stage == "generator_skeleton_coverage_repair":
         return common + """
@@ -216,11 +309,15 @@ If a required effect is absent, report status=missing_in_draft; do not run a sec
 Perform all eight mandatory dimensions in this exact order: ruler_compliance, outline_canon, continuity,
 character, judgment_execution, structure, style, wording. Semantically compare contract, plan, Skeleton,
 Rendering, coverage, relevant state and active specs. Each issue needs a unique ID, legal severity/check_mode,
-code/title/description, all four evidence arrays (at least one nonempty), valid draft spans, nonempty source_trace,
-expected/actual/affected_scope/fix_scope, auto-fix permission, fallback, release blocking and dependencies.
+and must follow the exact generated `issues[]` nested contract below. Use `fallback_stage`, never the legacy
+`fallback` alias. Do not change an issue's semantic finding merely to satisfy its structural contract.
 Keep summary, dimension_results, metadata result/highest severity, and completion counts mathematically consistent.
 Critical/major block release. Return a valid report even when content issues are found; do not revise the draft.
 """
+    if stage == "reviser":
+        return common + "\n\n" + render_revision_prompt_contract("reviser")
+    if stage == "reaudit":
+        return common + "\n\n" + render_revision_prompt_contract("reaudit")
     raise ValueError(f"Unsupported Codex executor stage: {stage}")
 
 
@@ -234,6 +331,8 @@ def _provider_failure(stage: str, message: str, *, retryable: bool = False) -> E
         "generator_rendering_coverage_repair",
     }:
         return GeneratorExecutorFailure("provider", message, retryable=retryable)
+    if stage in {"reviser", "reaudit"}:
+        return RevisionPipelineError("REVISION_EXECUTOR_FAILURE", stage, message, retryable=retryable)
     return AuditExecutorFailure("provider", message, retryable=retryable)
 
 
@@ -255,15 +354,21 @@ class CodexStageExecutor:
         *,
         workspace_root: Path,
         artifacts_root: Path,
-        model: str = "gpt-5.6-sol",
-        reasoning_effort: str = "high",
+        model: str | None = None,
+        reasoning_effort: str | None = None,
         timeout_seconds: int = 900,
         executable: str | None = None,
     ):
         self.workspace_root = workspace_root.resolve()
         self.artifacts_root = artifacts_root.resolve()
-        self.model = model
-        self.reasoning_effort = reasoning_effort
+        self._model_override = model
+        self._reasoning_effort_override = reasoning_effort
+        default_profile = CODEX_PROFILE_CONFIG["deep"]
+        # Preserve the old public attributes for callers that inspect the
+        # executor before its first call; run() replaces them with the stage's
+        # effective values.
+        self.model = model if model is not None else default_profile.model
+        self.reasoning_effort = reasoning_effort if reasoning_effort is not None else default_profile.reasoning_effort
         self.timeout_seconds = timeout_seconds
         self.executable = _resolve_codex_executable(executable)
         self.records: list[CodexCallRecord] = []
@@ -271,6 +376,16 @@ class CodexStageExecutor:
         if not self.workspace_root.is_dir():
             raise FileNotFoundError(f"workspace root does not exist: {self.workspace_root}")
         self.artifacts_root.mkdir(parents=True, exist_ok=True)
+
+    def profile_for_stage(self, stage_id: str) -> CodexStageProfile:
+        """Return the effective profile, applying explicit legacy overrides."""
+
+        profile = resolve_writing_stage_profile(stage_id)
+        if profile.logical_profile == "none":
+            return profile
+        model = self._model_override if self._model_override is not None else profile.model
+        effort = self._reasoning_effort_override if self._reasoning_effort_override is not None else profile.reasoning_effort
+        return CodexStageProfile(profile.logical_profile, model, effort)
 
     @classmethod
     def status(cls, *, executable: str | None = None) -> dict[str, Any]:
@@ -298,6 +413,11 @@ class CodexStageExecutor:
     ) -> Mapping[str, object] | str:
         if stage not in REAL_CODEX_STAGES:
             raise _provider_failure(stage, f"unsupported stage: {stage}")
+        profile = self.profile_for_stage(stage)
+        if profile.logical_profile == "none" or not profile.model:
+            raise _provider_failure(stage, "deterministic stage cannot invoke Codex")
+        self.model = profile.model
+        self.reasoning_effort = profile.reasoning_effort
         call_id = f"{len(self.records) + 1:02d}-{stage}-{uuid.uuid4().hex[:8]}"
         call_root = self.artifacts_root / call_id
         call_root.mkdir(parents=True, exist_ok=False)
@@ -314,16 +434,17 @@ class CodexStageExecutor:
         response_path = call_root / "last-message.json"
         events_path = call_root / "events.jsonl"
         stderr_path = call_root / "stderr.log"
-        contract_extension = (
-            render_coverage_prompt_contract(stage, payload)
-            if stage in {
+        if stage in {
                 "generator_skeleton",
                 "generator_rendering",
                 "generator_skeleton_coverage_repair",
                 "generator_rendering_coverage_repair",
-            }
-            else ""
-        )
+        }:
+            contract_extension = render_coverage_prompt_contract(stage, payload)
+        elif stage == "audit":
+            contract_extension = render_audit_prompt_contract()
+        else:
+            contract_extension = ""
         prompt = "\n\n".join(value for value in (
             "You are the real semantic stage executor for an isolated fiction E2E test.",
             _stage_contract(stage, output_schema),
@@ -333,8 +454,9 @@ class CodexStageExecutor:
         ) if value)
         prompt_meta = {
             "stage": stage,
-            "model": self.model,
-            "reasoning_effort": self.reasoning_effort,
+            "logical_profile": profile.logical_profile,
+            "model": profile.model,
+            "reasoning_effort": profile.reasoning_effort,
             "prompt_sha256": _sha256_text(prompt),
             "system_spec_sha256": _sha256_text(system_spec),
             "payload_sha256": _sha256_text(json.dumps(copy_json(payload), ensure_ascii=False, sort_keys=True, separators=(",", ":"))),
@@ -349,8 +471,8 @@ class CodexStageExecutor:
             "--skip-git-repo-check",
             "--sandbox", "read-only",
             "--cd", str(self.workspace_root),
-            "--model", self.model,
-            "--config", f'model_reasoning_effort="{self.reasoning_effort}"',
+            "--model", profile.model,
+            "--config", f'model_reasoning_effort="{profile.reasoning_effort}"',
             "--color", "never",
             "--json",
             "--output-last-message", str(response_path),
@@ -386,6 +508,9 @@ class CodexStageExecutor:
             exit_code=completed.returncode,
             response_sha256=_sha256_text(response) if response else None,
             artifact_root=str(call_root),
+            logical_profile=profile.logical_profile,
+            model=profile.model,
+            reasoning_effort=profile.reasoning_effort,
         )
         self.records.append(record)
         if completed.returncode != 0:
@@ -393,13 +518,16 @@ class CodexStageExecutor:
             raise _provider_failure(stage, f"Codex CLI failed ({completed.returncode}): {message}", retryable=True)
         if not response.strip():
             raise _provider_failure(stage, "Codex CLI returned an empty final response", retryable=True)
-        try:
-            parsed = json.loads(response)
-        except json.JSONDecodeError:
+        parsed = _extract_json_object(response)
+        if parsed is None:
             return response
         if not isinstance(parsed, dict):
             raise _provider_failure(stage, "Codex final response was not a JSON object")
-        return parsed
+        normalized = _normalize_stage_output(parsed, str(output_schema.get("root") or ""))
+        return normalized if normalized is not None else parsed
+
+
+
 
     def manifest(self) -> dict[str, Any]:
         return {
@@ -409,6 +537,10 @@ class CodexStageExecutor:
                 "backend": self.backend_name,
                 "model": self.model,
                 "reasoning_effort": self.reasoning_effort,
+                "stage_profiles": {
+                    stage: self.profile_for_stage(stage).as_dict()
+                    for stage in WRITING_STAGE_PROFILES
+                },
                 "judgment_contract_version": JUDGMENT_CONTRACT_VERSION,
                 "generator_coverage_contract_version": COVERAGE_CONTRACT_VERSION,
                 "workspace_sandbox": "read-only",
@@ -417,3 +549,59 @@ class CodexStageExecutor:
                 "calls": [record.as_dict() for record in self.records],
             }
         }
+
+
+def _extract_json_object(value: str) -> Any:
+    """Parse the first top-level JSON object in a provider response.
+
+    Providers sometimes prefix the required JSON with a short prose line (for
+    example "All sections validated as standalone JSON.") or append stray
+    trailing characters (for example one extra closing brace).  The stage
+    parsers require a pure object, so locate the first plausible JSON object
+    and tolerate trailing junk.  A non-JSON response is returned as None and
+    handled by callers.
+    """
+
+    text = value.strip()
+    try:
+        return json.loads(text)
+    except (json.JSONDecodeError, TypeError, ValueError):
+        pass
+    decoder = json.JSONDecoder()
+    pos = 0
+    while True:
+        start = text.find("{", pos)
+        if start < 0:
+            return None
+        try:
+            obj, _end = decoder.raw_decode(text[start:])
+            return obj
+        except (json.JSONDecodeError, TypeError, ValueError):
+            pos = start + 1
+
+
+def _normalize_stage_output(parsed: Mapping[str, Any], root: str) -> Mapping[str, Any] | None:
+    """Fold contract sections the model misplaced at top level back into the root.
+
+    Every stage contract demands exactly one top-level key (``root``) with all
+    sections inside it.  Weaker providers occasionally emit the same sections
+    as sibling top-level keys instead (for example ``outline_binding`` beside
+    ``execution_contract``).  This mechanical repair reconstructs the mandated
+    single-root shape; the pipeline validators still enforce the full contract
+    on the merged object, so no validation is relaxed.  Returns None when the
+    output already conforms or cannot be safely repaired.
+    """
+
+    if not root or root not in parsed:
+        return None
+    if set(parsed) == {root}:
+        return None
+    root_value = parsed[root]
+    if not isinstance(root_value, dict):
+        return None
+    merged = dict(root_value)
+    for key, value in parsed.items():
+        if key == root or key in merged:
+            continue
+        merged[key] = value
+    return {root: merged}
