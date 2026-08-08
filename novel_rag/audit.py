@@ -442,6 +442,7 @@ def build_audit_input(
     generator_validations: Mapping[str, Any],
     *,
     audit_run_id: str | None = None,
+    draft_provenance: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     request = handoff.request
     run_id = audit_run_id or f"audit-{uuid.uuid4().hex}"
@@ -481,6 +482,12 @@ def build_audit_input(
                 "generator_input_sha256": _stable_hash(generator_input),
                 "skeleton_sha256": _stable_hash(skeleton_output.get("content", "")),
                 "rendered_sha256": _stable_hash(rendering_output.get("content", "")),
+                "active_draft": copy.deepcopy(dict(draft_provenance or {
+                    "producer": "generator",
+                    "artifact_id": None,
+                    "artifact_type": "rendered_draft",
+                    "sha256": hashlib.sha256(str(rendering_output.get("content", "")).encode("utf-8")).hexdigest(),
+                })),
                 "audit_module_versions": [{"document_id": document.document_id, "audit_id": document.metadata.get("audit_id"), "version": document.metadata.get("version")} for document in audit_modules.documents],
                 "style_module_ids": style_modules.document_ids,
                 "source_ids": list(dict.fromkeys(source_ids)),
@@ -562,6 +569,19 @@ def validate_audit_input(
             errors.append("Audit 不得注入原始 Outline 或整部 History")
         if provenance.get("rendered_sha256") != _stable_hash(rendered.get("content", "")):
             errors.append("rendered draft provenance hash 不一致")
+        active_draft = provenance.get("active_draft")
+        if not isinstance(active_draft, Mapping):
+            errors.append("active draft provenance is missing")
+        else:
+            expected_types = {"generator": "rendered_draft", "reviser": "revised_draft", "author": "author_edited_draft"}
+            producer = str(active_draft.get("producer") or "")
+            if producer not in expected_types or active_draft.get("artifact_type") != expected_types.get(producer):
+                errors.append("active draft producer/type is invalid")
+            if producer != "generator" and active_draft.get("artifact_id") in (None, ""):
+                errors.append("active draft artifact_id is missing")
+            actual_content_sha = hashlib.sha256(str(rendered.get("content", "")).encode("utf-8")).hexdigest()
+            if active_draft.get("sha256") != actual_content_sha:
+                errors.append("active draft artifact SHA does not match content")
         targets = provenance.get("write_targets")
         if not isinstance(targets, list) or any(not str(target).startswith("runtime/current-task/") for target in targets):
             raise AuditPipelineError("AUDIT_FORBIDDEN_PERSISTENT_WRITE", "audit_input", "Audit write_targets 只能指向 current-task runtime", task_id=str(metadata.get("task_id") or "") or None)
