@@ -49,8 +49,8 @@ actions:
     action: update_ignore_rules
     paths: [.test-tmp/, .planning-pipeline-temp/, .outline-mvp-temp/, pytest-*/]
   - order: 6
-    action: regenerate_current_project_file_tree
-    destination: outputs/current-project-file-tree.txt
+    action: regenerate_local_project_file_tree
+    destination: outputs/ (local-only, ignored, and never committed)
   - order: 7
     action: deterministic_regression
     suites: [focused_layout, runtime, generator, audit, reviser, writeback, retrieval, multi_story_isolation, full_repository]

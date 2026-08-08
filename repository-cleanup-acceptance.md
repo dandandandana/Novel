@@ -106,7 +106,7 @@ The before manifest intentionally treats the pre-existing dirty production workt
 - directories: 512 live directories outside `.git`
 - size: 202,493,009 live bytes outside `.git`
 - `tests/runtime/`: only `judgment-contract-facts.yaml` remains in the live tree
-- current tree: `outputs/current-project-file-tree.txt` updated after cleanup
+- current project tree and other generated outputs are local-only, ignored, and not part of the Git deliverable
 - generated test/cache roots after final cleanup: none
 
 The after size includes pre-existing untracked production/runtime implementation and reports, all protected outputs and backups, and the two new compressed history archives; it is therefore intentionally larger than a tracked-only projection.
@@ -123,7 +123,7 @@ The after size includes pre-existing untracked production/runtime implementation
 - `111.py`: unknown root script; retained
 - `add/`: user input boundary; retained
 - legacy/one-shot/unknown scripts listed in `repository-cleanup-inventory.yaml`: retained for possible data maintenance
-- `backups/pre-multi-story-isolation-20260718-204215/`: classified KEEP under the non-aggressive backup policy
+- `backups/pre-multi-story-isolation-20260718-204215/`: retained locally but removed from Git tracking under the production-data policy
 - existing non-cleanup source/production/test changes: require the user's normal Git review and commit decision
 
 ## Deliverables
@@ -135,4 +135,4 @@ The after size includes pre-existing untracked production/runtime implementation
 - `production-manifest-after.yaml`
 - `production-manifest-diff.yaml`
 - `repository-cleanup-acceptance.md`
-- `outputs/current-project-file-tree.txt`
+- local generated outputs (ignored; not a repository deliverable)

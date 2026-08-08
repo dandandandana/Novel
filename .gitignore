@@ -31,4 +31,5 @@ novel-rag/index/*.db*
 /novel-rag/archive/legacy-index/*.db*
 /backups/**/*
 /novel-rag/registry/stories.yaml
+/outputs/*
 novel-rag/staging/
