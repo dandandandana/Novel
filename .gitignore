@@ -44,3 +44,9 @@ novel-rag/index/*.db*
 /approved-legacy-state-deltas.yaml
 /runtime-orchestrator-foundation-report.md
 novel-rag/staging/
+# Local Codex/plugin material and generated architecture exports are not
+# repository source. Keep local copies available without tracking them.
+/.agents/
+/exports/
+/cleanup-plan.yaml
+/.brooks-lint-history.json
