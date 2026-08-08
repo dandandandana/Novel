@@ -7,7 +7,7 @@ from typing import Mapping
 
 from novel_rag.planning import build_planning_request
 from novel_rag.planning import snapshot_persistent_state
-from novel_rag.runtime import RuntimeOrchestrator
+from novel_rag.runtime import RuntimeOrchestrator, _artifact_map, runtime_snapshot
 from novel_rag.runtime_pipeline import ExistingPipelineRuntimeDriver
 from tests.audit_support import DeterministicAuditExecutor, initialize_audit_library
 from tests.generator_support import DeterministicGeneratorExecutor
@@ -65,13 +65,34 @@ def test_existing_pipeline_driver_reuses_formal_validators_end_to_end():
         production_after = snapshot_persistent_state(library, index, "outline-pipeline-fixture")
 
         task = result["runtime_result"]["task"]
-        assert task["lifecycle"]["status"] == "STOP_BEFORE_REVISION"
+        assert task["lifecycle"]["status"] == "AWAITING_USER_APPROVAL"
+        assert not [row for row in task["artifacts"] if row["artifact_type"] == "revision_plan"]
+        assert [row for row in task["artifacts"] if row["artifact_type"] == "approval_request"]
         assert executor.planning.calls == ["ruler", "judgment"]
         assert executor.generator.calls == ["generator_skeleton", "generator_rendering"]
         assert executor.audit.calls == ["audit"]
         assert production_after.digest == production_before.digest
         assert next(row for row in task["artifacts"] if row["artifact_type"] == "execution_contract_validation")["validator"] == "validate_execution_contract"
         assert next(row for row in task["artifacts"] if row["artifact_type"] == "audit_report_validation")["validator"] == "validate_audit_report"
+
+        active = task["active_draft"]
+        rendered = runtime.store.resolve_active_draft({"runtime_task": task})["content"]
+        token = runtime_snapshot({"runtime_task": task})["runtime_snapshot"]["snapshot_token"]
+        edited = runtime.submit_author_edit(
+            "runtime-pipeline-001",
+            command_id="runtime-pipeline-author-edit-001",
+            expected_snapshot_token=token,
+            base_artifact_id=active["artifact_id"],
+            base_draft_sha256=active["sha256"],
+            edited_content=str(rendered).rstrip() + "\n\n作者手工调整。\n",
+            story_id="outline-pipeline-fixture",
+            timeline_id="main",
+        )["runtime_result"]["task"]
+        assert edited["active_draft"]["producer"] == "author"
+        assert edited["lifecycle"]["status"] == "AWAITING_USER_APPROVAL"
+        assert executor.audit.calls == ["audit", "audit"]
+        audit_input = runtime.store.read_artifact({"runtime_task": edited}, _artifact_map(edited)["audit_input"])
+        assert audit_input["provenance"]["active_draft"]["producer"] == "author"
     finally:
         if sandbox.resolve().is_relative_to((Path.cwd() / ".test-tmp").resolve()):
             shutil.rmtree(sandbox, ignore_errors=True)

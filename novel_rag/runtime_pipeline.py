@@ -11,7 +11,8 @@ from . import audit as audit_module
 from . import generator as generator_module
 from . import planning as planning_module
 from . import revision as revision_module
-from .runtime import ArtifactPayload, RuntimeErrorCode, RuntimeOrchestratorError, RuntimeStageDriver, StageOutcome
+from .drafts import build_approval_request, validate_approval_request
+from .runtime import ArtifactPayload, RuntimeErrorCode, RuntimeOrchestratorError, RuntimeStageDriver, StageOutcome, resolve_active_draft_record
 
 
 class ExistingPipelineRuntimeDriver(RuntimeStageDriver):
@@ -46,6 +47,7 @@ class ExistingPipelineRuntimeDriver(RuntimeStageDriver):
                 "revision_execution": self._revision_execution,
                 "reaudit": self._reaudit,
                 "approval_gate": self._approval_gate,
+                "audit_approval_gate": self._audit_approval_gate,
             }[stage_id](task, artifacts, attempt_root)
         except Exception as exc:
             raw = str(getattr(self.executor, "last_response_text", ""))
@@ -106,6 +108,17 @@ class ExistingPipelineRuntimeDriver(RuntimeStageDriver):
     def _value(self, artifacts: Mapping[str, Mapping[str, Any]], name: str, attempt_root: Path) -> Any:
         return self._load(attempt_root, artifacts[name])
 
+    def _record_by_id(self, task: Mapping[str, Any], artifact_id: str) -> Mapping[str, Any]:
+        for row in task.get("artifacts", []):
+            if isinstance(row, Mapping) and str(row.get("artifact_id")) == artifact_id:
+                return row
+        raise RuntimeOrchestratorError(RuntimeErrorCode.ARTIFACT_MISSING, "draft lineage artifact is missing", task_id=str(task.get("task_id") or ""), source_ids=[artifact_id])
+
+    def _active(self, task: Mapping[str, Any], attempt_root: Path) -> tuple[Mapping[str, Any], Mapping[str, Any], str]:
+        record = resolve_active_draft_record({"runtime_task": task})
+        reference = task["active_draft"]
+        return reference, record, str(self._load(attempt_root, record))
+
     def _handoff(self, task: Mapping[str, Any], artifacts: Mapping[str, Mapping[str, Any]], attempt_root: Path) -> generator_module.GeneratorPlanningHandoff:
         return generator_module.GeneratorPlanningHandoff(
             root=attempt_root.parents[2],
@@ -133,6 +146,54 @@ class ExistingPipelineRuntimeDriver(RuntimeStageDriver):
         story_id = str(request["story_id"])
         before = planning_module.snapshot_persistent_state(self.library_root, self.index_root, story_id)
         preparation = planning_module.prepare_outline_for_planning(self.library_root, self.index_root, request)
+        if "outline_binding" in request:
+            binding = request.get("outline_binding")
+            stale_details: dict[str, Any] = {}
+            if not isinstance(binding, Mapping):
+                stale_details["binding"] = "outline_binding must be a mapping"
+            else:
+                expected_target = {"volume": request.get("volume"), "chapter": request.get("chapter"), "scene": request.get("scene")}
+                target = binding.get("target")
+                if (
+                    not isinstance(target, Mapping)
+                    or set(target) != set(expected_target)
+                    or any(target.get(key) != value for key, value in expected_target.items())
+                ):
+                    stale_details["target"] = {"expected": expected_target, "bound": copy.deepcopy(target)}
+                current_sources = list(preparation.stack.sources)
+                bound_sources = binding.get("documents")
+                if preparation.stack.missing_levels:
+                    stale_details["missing_levels"] = list(preparation.stack.missing_levels)
+                if not isinstance(bound_sources, list) or len(bound_sources) != len(current_sources):
+                    stale_details["sources"] = {
+                        "expected_count": len(current_sources),
+                        "bound_count": len(bound_sources) if isinstance(bound_sources, list) else None,
+                    }
+                elif not stale_details.get("missing_levels"):
+                    mismatches: list[dict[str, Any]] = []
+                    for index, (current, bound) in enumerate(zip(current_sources, bound_sources)):
+                        expected_source = {
+                            "level": current.get("outline_level"),
+                            "document_id": current.get("document_id"),
+                            "document_key": current.get("document_key"),
+                            "version": str(current.get("version", "")),
+                            "document_sha256": current.get("document_sha256"),
+                        }
+                        actual_source = {
+                            key: (str(bound.get(key, "")) if key == "version" else bound.get(key))
+                            for key in expected_source
+                        } if isinstance(bound, Mapping) else None
+                        if actual_source != expected_source:
+                            mismatches.append({"index": index, "expected": expected_source, "bound": copy.deepcopy(bound)})
+                    if mismatches:
+                        stale_details["source_mismatches"] = mismatches
+            if stale_details:
+                raise planning_module.PlanningPipelineError(
+                    "OUTLINE_BINDING_STALE",
+                    "outline_binding",
+                    "persisted Outline binding does not match the current authoritative Outline",
+                    details=stale_details,
+                )
         ruler_modules = planning_module.select_active_modules(
             self.library_root, story_id=story_id, timeline_id=str(request["timeline_id"]), module_type="rule"
         )
@@ -290,7 +351,9 @@ class ExistingPipelineRuntimeDriver(RuntimeStageDriver):
         audit_specs, styles = audit_module._select_audit_context(self.library_root, self.index_root, handoff)
         generator_input = self._value(artifacts, "generator_input", attempt_root)
         skeleton = self._value(artifacts, "skeleton_output", attempt_root)
-        rendering = self._value(artifacts, "rendering_output", attempt_root)
+        rendering = copy.deepcopy(self._value(artifacts, "rendering_output", attempt_root))
+        active_reference, active_record, active_content = self._active(task, attempt_root)
+        rendering["content"] = active_content
         generator_validations = {
             "skeleton": self._value(artifacts, "skeleton_validation", attempt_root),
             "rendering": self._value(artifacts, "rendering_validation", attempt_root),
@@ -304,7 +367,13 @@ class ExistingPipelineRuntimeDriver(RuntimeStageDriver):
         }
         wrapper = audit_module.build_audit_input(
             handoff, audit_specs, styles, generator_input, skeleton, rendering, generator_validations,
-            audit_run_id=f"audit-{task['run_id']}",
+            audit_run_id=f"audit-{task['run_id']}-{int(task.get('attempts', {}).get('audit', 0)):02d}",
+            draft_provenance={
+                "producer": active_reference["producer"],
+                "artifact_id": active_record["artifact_id"],
+                "artifact_type": active_record["artifact_type"],
+                "sha256": active_record["sha256"],
+            },
         )
         audit_input = wrapper["audit_input"]
         input_validation = audit_module.validate_audit_input(audit_input, handoff=handoff, audit_modules=audit_specs, style_modules=styles)
@@ -334,7 +403,7 @@ class ExistingPipelineRuntimeDriver(RuntimeStageDriver):
     def _revision_preparation(self, task: Mapping[str, Any], artifacts: Mapping[str, Mapping[str, Any]], attempt_root: Path) -> StageOutcome:
         story_id = str(task["identity"]["story_id"])
         before = planning_module.snapshot_persistent_state(self.library_root, self.index_root, story_id)
-        rendered_draft = str(self._value(artifacts, "rendered_draft", attempt_root))
+        _, active_record, rendered_draft = self._active(task, attempt_root)
         audit_report = self._value(artifacts, "audit_report", attempt_root)
         revision_plan = self._value(artifacts, "revision_plan", attempt_root)
         authorization = self._value(artifacts, "revision_authorization", attempt_root)
@@ -345,7 +414,7 @@ class ExistingPipelineRuntimeDriver(RuntimeStageDriver):
             task_id=str(task["task_id"]),
             identity=task["identity"],
             rendered_draft=rendered_draft,
-            rendered_draft_sha256=str(artifacts["rendered_draft"]["sha256"]),
+            rendered_draft_sha256=str(active_record["sha256"]),
             audit_report=audit_report,
             revision_plan=revision_plan,
             revision_plan_sha256=str(artifacts["revision_plan"]["sha256"]),
@@ -366,7 +435,7 @@ class ExistingPipelineRuntimeDriver(RuntimeStageDriver):
     def _revision_execution(self, task: Mapping[str, Any], artifacts: Mapping[str, Mapping[str, Any]], attempt_root: Path) -> StageOutcome:
         story_id = str(task["identity"]["story_id"])
         before = planning_module.snapshot_persistent_state(self.library_root, self.index_root, story_id)
-        rendered_draft = str(self._value(artifacts, "rendered_draft", attempt_root))
+        _, _, rendered_draft = self._active(task, attempt_root)
         contract = self._value(artifacts, "revision_execution_contract", attempt_root)
         authorization = self._value(artifacts, "revision_authorization", attempt_root)
         revision_plan = self._value(artifacts, "revision_plan", attempt_root)
@@ -404,10 +473,13 @@ class ExistingPipelineRuntimeDriver(RuntimeStageDriver):
         story_id = str(task["identity"]["story_id"])
         before = planning_module.snapshot_persistent_state(self.library_root, self.index_root, story_id)
         audit_input = self._value(artifacts, "audit_input", attempt_root)
+        active_reference, _, revised_content = self._active(task, attempt_root)
+        base_id = str(active_reference.get("base_artifact_id") or "")
+        base_record = self._record_by_id(task, base_id)
         reaudit_input = revision_module.build_reaudit_input(
             task_id=str(task["task_id"]),
-            original_rendered_draft=str(self._value(artifacts, "rendered_draft", attempt_root)),
-            revised_draft=str(self._value(artifacts, "revised_draft", attempt_root)),
+            original_rendered_draft=str(self._load(attempt_root, base_record)),
+            revised_draft=revised_content,
             revision_diff=self._value(artifacts, "revision_diff", attempt_root),
             original_audit_report=self._value(artifacts, "audit_report", attempt_root),
             revision_plan=self._value(artifacts, "revision_plan", attempt_root),
@@ -434,20 +506,34 @@ class ExistingPipelineRuntimeDriver(RuntimeStageDriver):
         )
 
     def _approval_gate(self, task: Mapping[str, Any], artifacts: Mapping[str, Mapping[str, Any]], attempt_root: Path) -> StageOutcome:
-        request = revision_module.build_approval_request(
-            task_id=str(task["task_id"]),
-            original_draft=str(self._value(artifacts, "rendered_draft", attempt_root)),
-            revised_draft=str(self._value(artifacts, "revised_draft", attempt_root)),
-            revision_plan=self._value(artifacts, "revision_plan", attempt_root),
-            revision_diff=self._value(artifacts, "revision_diff", attempt_root),
-            reaudit_report=self._value(artifacts, "reaudit_report", attempt_root),
-            reaudit_validation=self._value(artifacts, "reaudit_validation", attempt_root),
-            revision_execution_report=self._value(artifacts, "revision_execution_report", attempt_root),
+        active_reference, _, _ = self._active(task, attempt_root)
+        release_validation = self._value(artifacts, "reaudit_validation", attempt_root)
+        request = build_approval_request(
+            task_id=str(task["task_id"]), active_draft=active_reference,
+            release_evidence={
+                "kind": "reaudit", "artifact_id": artifacts["reaudit_report"]["artifact_id"],
+                "sha256": artifacts["reaudit_report"]["sha256"], "release_allowed": release_validation.get("release_allowed") is True,
+            },
+            supporting_artifact_ids=[artifacts[name]["artifact_id"] for name in ("revision_plan", "revision_diff", "revision_execution_report", "reaudit_validation")],
         )
-        validation = {"status": "passed", "release_allowed": True, "production_write_performed": False, "index_write_performed": False}
+        validation = validate_approval_request(request, task_id=str(task["task_id"]), active_draft=active_reference)
         return StageOutcome(
             {"approval_request": request},
             validation,
             parsed_response=request,
             canonicalized_response=request,
         )
+
+    def _audit_approval_gate(self, task: Mapping[str, Any], artifacts: Mapping[str, Mapping[str, Any]], attempt_root: Path) -> StageOutcome:
+        active_reference, _, _ = self._active(task, attempt_root)
+        release_validation = self._value(artifacts, "audit_report_validation", attempt_root)
+        request = build_approval_request(
+            task_id=str(task["task_id"]), active_draft=active_reference,
+            release_evidence={
+                "kind": "full_audit", "artifact_id": artifacts["audit_report"]["artifact_id"],
+                "sha256": artifacts["audit_report"]["sha256"], "release_allowed": release_validation.get("release_allowed") is True,
+            },
+            supporting_artifact_ids=[artifacts["audit_report_validation"]["artifact_id"]],
+        )
+        validation = validate_approval_request(request, task_id=str(task["task_id"]), active_draft=active_reference)
+        return StageOutcome({"approval_request": request}, validation, parsed_response=request, canonicalized_response=request)

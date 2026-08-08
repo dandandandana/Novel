@@ -107,6 +107,8 @@ def test_local_revision_runtime_reaches_awaiting_user_approval(tmp_path):
     assert task["attempts"]["revision_execution"] == 1
     assert task["attempts"]["reaudit"] == 1
     assert task["attempts"]["approval_gate"] == 1
+    assert task["active_draft"]["artifact_type"] == "revised_draft"
+    assert task["active_draft"]["producer"] == "reviser"
     latest = {row["artifact_type"]: row for row in task["artifacts"] if row["status"] == "validated"}
     for name in (
         "revision_authorization", "revision_execution_contract", "revised_draft", "revision_execution_report",

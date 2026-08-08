@@ -15,6 +15,7 @@ from .runtime import (
     RuntimeStore,
     RuntimeTaskLock,
     _artifact_map,
+    resolve_active_draft_record,
     _safe_child,
     _task,
     transition_task,
@@ -22,18 +23,18 @@ from .runtime import (
 from .writeback import (
     SimulatedWritebackCrash,
     WritebackPipelineError,
-    build_approval,
+    build_approved_draft_approval,
     build_writeback_preview,
     commit_staged_transaction,
     empty_state_delta_proposal,
-    prepare_writeback,
+    prepare_approved_draft_writeback,
     production_manifest,
     rollback_transaction,
     stage_transaction,
     transaction_effectively_complete,
-    validate_approval,
+    validate_approved_draft_approval,
     validate_state_delta_proposal,
-    validate_writeback_plan,
+    validate_approved_draft_writeback_plan,
     verify_committed_writeback,
     _operation_target_path,
     sha256_bytes,
@@ -83,12 +84,30 @@ class CanonicalWritebackManager:
 
     def _dependencies(self, task: Mapping[str, Any]) -> dict[str, Any]:
         artifacts = _artifact_map(task)
-        names = (
-            "revised_draft", "revision_plan", "revision_diff", "reaudit_report",
-            "reaudit_validation", "revision_authorization",
+        approved_draft = resolve_active_draft_record({"runtime_task": task})
+        approval_request = self._record(artifacts, "approval_request")
+        approval_request_value = self._read_artifact(task, approval_request)
+        evidence_ref = approval_request_value.get("release_evidence", {}) if isinstance(approval_request_value, Mapping) else {}
+        evidence_id = str(evidence_ref.get("artifact_id") or "")
+        release_evidence = next(
+            (row for row in task.get("artifacts", []) if isinstance(row, Mapping) and str(row.get("artifact_id")) == evidence_id),
+            None,
         )
-        records = {name: self._record(artifacts, name) for name in names}
+        if not isinstance(release_evidence, Mapping):
+            raise WritebackPipelineError("WRITEBACK_PLAN_INVALID", "approval release evidence is missing")
+        supporting_diff = artifacts.get("author-edit-diff") or artifacts.get("revision_diff")
+        records = {
+            "approved_draft": approved_draft,
+            "approval_request": approval_request,
+            "release_evidence": release_evidence,
+        }
+        if isinstance(supporting_diff, Mapping):
+            records["supporting_diff"] = supporting_diff
+        authorization = artifacts.get("revision_authorization")
+        if isinstance(authorization, Mapping):
+            records["revision_authorization"] = authorization
         values = {name: self._read_artifact(task, record) for name, record in records.items()}
+        values["approval_request"] = approval_request_value
         return {"records": records, "values": values}
 
     def _append_artifact(
@@ -196,38 +215,44 @@ class CanonicalWritebackManager:
                 dependencies = self._dependencies(task)
                 records = dependencies["records"]
                 values = dependencies["values"]
-                revised_record = records["revised_draft"]
-                if draft_sha256 != revised_record["sha256"]:
+                draft_record = records["approved_draft"]
+                approval_request = values["approval_request"]
+                target = approval_request.get("approval_target_artifact", {}) if isinstance(approval_request, Mapping) else {}
+                evidence = approval_request.get("release_evidence", {}) if isinstance(approval_request, Mapping) else {}
+                if draft_sha256 != draft_record["sha256"]:
                     raise WritebackPipelineError(
                         "APPROVAL_DRAFT_HASH_MISMATCH", "requested approval hash does not match AWAITING_USER_APPROVAL",
-                        details={"requested": draft_sha256, "bound": revised_record["sha256"]},
+                        details={"requested": draft_sha256, "bound": draft_record["sha256"]},
                     )
-                reaudit_validation = values["reaudit_validation"]
-                reaudit_report = values["reaudit_report"]
-                if not isinstance(reaudit_validation, Mapping) or reaudit_validation.get("status") != "passed" or reaudit_validation.get("release_allowed") is not True:
-                    raise WritebackPipelineError("WRITEBACK_PLAN_INVALID", "Re-Audit release gate is closed")
-                if not isinstance(reaudit_report, Mapping) or (reaudit_report.get("release_decision") or {}).get("release_allowed") is not True:
-                    raise WritebackPipelineError("WRITEBACK_PLAN_INVALID", "Re-Audit report does not release this draft")
-                authorization = values["revision_authorization"] if isinstance(values["revision_authorization"], Mapping) else {}
-                approval = build_approval(
-                    task_id=task_id,
-                    identity=task["identity"],
-                    approved_draft_sha256=str(revised_record["sha256"]),
-                    approved_revision_plan_sha256=str(records["revision_plan"]["sha256"]),
-                    approved_reaudit_report_sha256=str(records["reaudit_report"]["sha256"]),
+                if (
+                    not isinstance(target, Mapping)
+                    or target.get("artifact_id") != draft_record.get("artifact_id")
+                    or target.get("sha256") != draft_record.get("sha256")
+                    or not isinstance(evidence, Mapping)
+                    or evidence.get("artifact_id") != records["release_evidence"].get("artifact_id")
+                    or evidence.get("sha256") != records["release_evidence"].get("sha256")
+                    or evidence.get("release_allowed") is not True
+                ):
+                    raise WritebackPipelineError("APPROVAL_STALE", "approval request no longer binds the active audited draft")
+                authorization = values.get("revision_authorization") if isinstance(values.get("revision_authorization"), Mapping) else {}
+                approval = build_approved_draft_approval(
+                    task_id=task_id, identity=task["identity"], approved_draft=target,
+                    approved_content=str(values["approved_draft"]),
+                    approval_request_sha256=str(records["approval_request"]["sha256"]),
+                    release_evidence_sha256=str(records["release_evidence"]["sha256"]),
                     approved_action_ids=list(authorization.get("authorized_action_ids", [])),
-                    revised_draft=str(values["revised_draft"]),
                 )
-                validation = validate_approval(
+                approval["release_evidence"] = copy.deepcopy(dict(evidence))
+                validation = validate_approved_draft_approval(
                     approval, task_id=task_id, identity=task["identity"],
-                    revised_draft=str(values["revised_draft"]), revised_draft_sha256=str(revised_record["sha256"]),
-                    revision_plan_sha256=str(records["revision_plan"]["sha256"]),
-                    reaudit_report_sha256=str(records["reaudit_report"]["sha256"]),
+                    approved_draft=target, approved_content=str(values["approved_draft"]),
+                    approval_request_sha256=str(records["approval_request"]["sha256"]),
+                    release_evidence_sha256=str(records["release_evidence"]["sha256"]),
                 )
                 record = self._append_artifact(
                     task, stage="user_approval", artifact_type="approval", value=approval,
                     validation=validation,
-                    source_artifacts=[str(records[name]["artifact_id"]) for name in ("revised_draft", "revision_plan", "reaudit_report")],
+                    source_artifacts=[str(records[name]["artifact_id"]) for name in ("approved_draft", "approval_request", "release_evidence")],
                 )
                 value = self._checkpoint_and_transition(task, RuntimeState.USER_APPROVED, stage="user_approval", validation=validation)
                 task = _task(value)
@@ -267,28 +292,28 @@ class CanonicalWritebackManager:
                 approval = self._read_artifact(task, approval_record)
                 records = dependencies["records"]
                 values = dependencies["values"]
-                validate_approval(
+                validate_approved_draft_approval(
                     approval, task_id=task_id, identity=task["identity"],
-                    revised_draft=str(values["revised_draft"]), revised_draft_sha256=str(records["revised_draft"]["sha256"]),
-                    revision_plan_sha256=str(records["revision_plan"]["sha256"]),
-                    reaudit_report_sha256=str(records["reaudit_report"]["sha256"]),
+                    approved_draft=task["active_draft"], approved_content=str(values["approved_draft"]),
+                    approval_request_sha256=str(records["approval_request"]["sha256"]),
+                    release_evidence_sha256=str(records["release_evidence"]["sha256"]),
                 )
                 proposal = copy.deepcopy(dict(state_delta_proposal)) if isinstance(state_delta_proposal, Mapping) else empty_state_delta_proposal(
-                    task_id=task_id, identity=task["identity"], approved_draft_sha256=str(records["revised_draft"]["sha256"])
+                    task_id=task_id, identity=task["identity"], approved_draft_sha256=str(records["approved_draft"]["sha256"])
                 )
                 delta_validation = validate_state_delta_proposal(
                     proposal,
-                    approved_draft=str(values["revised_draft"]), approved_draft_sha256=str(records["revised_draft"]["sha256"]),
+                    approved_draft=str(values["approved_draft"]), approved_draft_sha256=str(records["approved_draft"]["sha256"]),
                     library_root=self.library_root, story_id=str(task["identity"]["story_id"]), timeline_id=str(task["identity"]["timeline_id"]),
                 )
                 if delta_validation["status"] != "passed":
                     raise WritebackPipelineError(str(delta_validation.get("code") or "WRITEBACK_STATE_DELTA_INVALID"), "state delta proposal failed validation", details=delta_validation)
                 before = production_manifest(self.library_root, self.index_root, str(task["identity"]["story_id"]))
-                plan = prepare_writeback(
+                plan = prepare_approved_draft_writeback(
                     approval=approval,
-                    revised_draft=str(values["revised_draft"]),
-                    revision_diff=values["revision_diff"],
-                    reaudit_report=values["reaudit_report"],
+                    approved_content=str(values["approved_draft"]),
+                    supporting_diff=values.get("supporting_diff", {}),
+                    release_evidence=values["approval_request"].get("release_evidence", {}),
                     current_production_manifest=before,
                     identity=task["identity"],
                     state_delta_proposal=proposal,
@@ -297,7 +322,9 @@ class CanonicalWritebackManager:
                     index_root=self.index_root,
                     task_id=task_id,
                 )
-                source_ids = [str(approval_record["artifact_id"]), *[str(records[name]["artifact_id"]) for name in ("revised_draft", "revision_plan", "revision_diff", "reaudit_report")]]
+                source_ids = [str(approval_record["artifact_id"]), *[str(records[name]["artifact_id"]) for name in ("approved_draft", "approval_request", "release_evidence")]]
+                if "supporting_diff" in records:
+                    source_ids.append(str(records["supporting_diff"]["artifact_id"]))
                 self._append_artifact(task, stage="writeback_preparation", artifact_type="state_delta_proposal", value=proposal, validation={"status": "passed"}, source_artifacts=source_ids)
                 self._append_artifact(task, stage="writeback_preparation", artifact_type="state_delta_validation", value=delta_validation, validation=delta_validation, source_artifacts=source_ids)
                 plan_record = self._append_artifact(task, stage="writeback_preparation", artifact_type="writeback_plan", value=plan, validation={"status": "passed"}, source_artifacts=source_ids)
@@ -351,12 +378,12 @@ class CanonicalWritebackManager:
                 plan_record = self._record(artifacts, "writeback_plan")
                 plan = self._read_artifact(task, plan_record)
                 current = production_manifest(self.library_root, self.index_root, str(task["identity"]["story_id"]))
-                validation = validate_writeback_plan(
+                validation = validate_approved_draft_writeback_plan(
                     plan,
                     approval=approval,
-                    revised_draft=str(values["revised_draft"]), revised_draft_sha256=str(records["revised_draft"]["sha256"]),
-                    revision_plan_sha256=str(records["revision_plan"]["sha256"]), reaudit_report_sha256=str(records["reaudit_report"]["sha256"]),
-                    reaudit_release_allowed=bool(values["reaudit_validation"].get("release_allowed")) if isinstance(values["reaudit_validation"], Mapping) else False,
+                    approved_draft=task["active_draft"], approved_content=str(values["approved_draft"]),
+                    approval_request_sha256=str(records["approval_request"]["sha256"]), release_evidence_sha256=str(records["release_evidence"]["sha256"]),
+                    release_allowed=True,
                     state_delta_validation=proposal_validation,
                     current_production_manifest=current,
                     library_root=self.library_root,
@@ -407,14 +434,14 @@ class CanonicalWritebackManager:
                 approval = self._read_artifact(task, self._record(artifacts, "approval"))
                 records = dependencies["records"]
                 values = dependencies["values"]
-                validate_approval(
+                validate_approved_draft_approval(
                     approval,
                     task_id=task_id,
                     identity=task["identity"],
-                    revised_draft=str(values["revised_draft"]),
-                    revised_draft_sha256=str(records["revised_draft"]["sha256"]),
-                    revision_plan_sha256=str(records["revision_plan"]["sha256"]),
-                    reaudit_report_sha256=str(records["reaudit_report"]["sha256"]),
+                    approved_draft=task["active_draft"],
+                    approved_content=str(values["approved_draft"]),
+                    approval_request_sha256=str(records["approval_request"]["sha256"]),
+                    release_evidence_sha256=str(records["release_evidence"]["sha256"]),
                 )
                 plan = self._read_artifact(task, self._record(artifacts, "writeback_plan"))
                 validation = self._read_artifact(task, self._record(artifacts, "writeback_validation"))
@@ -521,7 +548,7 @@ class CanonicalWritebackManager:
             "idempotency_key": {
                 "approval_id": plan["approval_id"],
                 "transaction_id": plan["transaction_id"],
-                "approved_draft_sha256": plan["source_artifacts"]["revised_draft_sha256"],
+                "approved_draft_sha256": plan["source_artifacts"].get("approved_draft_sha256", plan["source_artifacts"].get("revised_draft_sha256")),
             },
             "model_calls": 0,
             "completed_at": journal.get("completed_at"),

@@ -640,6 +640,8 @@ def prepare_writeback(
         "story_id": story_id,
         "timeline_id": identity["timeline_id"],
         "source_artifacts": {
+            "approved_draft_sha256": approval["approved_draft_sha256"],
+            "release_evidence_sha256": approval["approved_reaudit_report_sha256"],
             "revised_draft_sha256": approval["approved_draft_sha256"],
             "revision_plan_sha256": approval["approved_revision_plan_sha256"],
             "reaudit_sha256": approval["approved_reaudit_report_sha256"],
@@ -747,6 +749,80 @@ def validate_writeback_plan(
         "runtime_artifact_targets": sum("/runtime/" in f"/{target}/" for target in observed_targets),
         "errors": errors,
     }
+
+
+def build_approved_draft_approval(
+    *, task_id: str, identity: Mapping[str, Any], approved_draft: Mapping[str, Any],
+    approved_content: str, approval_request_sha256: str, release_evidence_sha256: str,
+    approved_action_ids: Sequence[str] = (),
+) -> dict[str, Any]:
+    """Producer-independent adapter over the unchanged exact-artifact approval core."""
+    approval = build_approval(
+        task_id=task_id, identity=identity,
+        approved_draft_sha256=str(approved_draft["sha256"]),
+        approved_revision_plan_sha256=approval_request_sha256,
+        approved_reaudit_report_sha256=release_evidence_sha256,
+        approved_action_ids=approved_action_ids,
+        revised_draft=approved_content,
+    )
+    approval["approved_draft_artifact"] = {
+        key: approved_draft.get(key) for key in ("artifact_id", "artifact_type", "sha256", "producer")
+    }
+    approval["approval_request_sha256"] = approval_request_sha256
+    approval["release_evidence_sha256"] = release_evidence_sha256
+    return approval
+
+
+def validate_approved_draft_approval(
+    approval: Mapping[str, Any] | None, *, task_id: str, identity: Mapping[str, Any],
+    approved_draft: Mapping[str, Any], approved_content: str,
+    approval_request_sha256: str, release_evidence_sha256: str,
+) -> dict[str, Any]:
+    expected_target = {key: approved_draft.get(key) for key in ("artifact_id", "artifact_type", "sha256", "producer")}
+    if not isinstance(approval, Mapping) or approval.get("approved_draft_artifact") != expected_target:
+        raise WritebackPipelineError("APPROVAL_STALE", "approval target artifact no longer matches the approved draft")
+    return validate_approval(
+        approval, task_id=task_id, identity=identity,
+        revised_draft=approved_content, revised_draft_sha256=str(approved_draft["sha256"]),
+        revision_plan_sha256=approval_request_sha256,
+        reaudit_report_sha256=release_evidence_sha256,
+    )
+
+
+def prepare_approved_draft_writeback(
+    *, approval: Mapping[str, Any], approved_content: str,
+    supporting_diff: Mapping[str, Any] | Sequence[Any], release_evidence: Mapping[str, Any],
+    current_production_manifest: Mapping[str, Any], identity: Mapping[str, Any],
+    state_delta_proposal: Mapping[str, Any], state_delta_validation: Mapping[str, Any],
+    library_root: Path, index_root: Path, task_id: str,
+) -> dict[str, Any]:
+    return prepare_writeback(
+        approval=approval, revised_draft=approved_content, revision_diff=supporting_diff,
+        reaudit_report={"release_decision": {"release_allowed": release_evidence.get("release_allowed") is True}, "release_evidence": copy.deepcopy(dict(release_evidence))},
+        current_production_manifest=current_production_manifest, identity=identity,
+        state_delta_proposal=state_delta_proposal, state_delta_validation=state_delta_validation,
+        library_root=library_root, index_root=index_root, task_id=task_id,
+    )
+
+
+def validate_approved_draft_writeback_plan(
+    plan: Mapping[str, Any], *, approval: Mapping[str, Any] | None,
+    approved_draft: Mapping[str, Any], approved_content: str,
+    approval_request_sha256: str, release_evidence_sha256: str, release_allowed: bool,
+    state_delta_validation: Mapping[str, Any], current_production_manifest: Mapping[str, Any],
+    library_root: Path, index_root: Path, committed_transaction_ids: Sequence[str] = (),
+) -> dict[str, Any]:
+    return validate_writeback_plan(
+        plan, approval=approval, revised_draft=approved_content,
+        revised_draft_sha256=str(approved_draft["sha256"]),
+        revision_plan_sha256=approval_request_sha256,
+        reaudit_report_sha256=release_evidence_sha256,
+        reaudit_release_allowed=release_allowed,
+        state_delta_validation=state_delta_validation,
+        current_production_manifest=current_production_manifest,
+        library_root=library_root, index_root=index_root,
+        committed_transaction_ids=committed_transaction_ids,
+    )
 
 
 def build_writeback_preview(plan: Mapping[str, Any]) -> dict[str, Any]:

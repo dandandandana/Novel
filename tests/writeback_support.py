@@ -14,6 +14,7 @@ from novel_rag.runtime_pipeline import ExistingPipelineRuntimeDriver
 from novel_rag.scaffold import create_story
 from novel_rag.service import load_valid_documents
 from novel_rag.documents import registered_story_ids
+from novel_rag.writeback_runtime import CanonicalWritebackManager
 from tests.revision_support import (
     DeterministicRevisionExecutor,
     LocalRevisionPlanningDriver,
@@ -115,10 +116,12 @@ def awaiting_approval_task(tmp_path: Path, *, with_state: bool = False) -> tuple
     initial = RuntimeOrchestrator(library, LocalRevisionPlanningDriver(), index_root=index)
     initial.start(request)
     executor = DeterministicRevisionExecutor()
+    writeback_manager = CanonicalWritebackManager(library, index)
     runtime = RuntimeOrchestrator(
         library,
         ExistingPipelineRuntimeDriver(library, index, executor),
         index_root=index,
+        writeback_recoverer=lambda task_id, story_id: writeback_manager.recover(task_id, story_id=story_id),
     )
     runtime.authorize_revision(TASK_ID, story_id=STORY_ID, authorized_action_ids=["revision-001"])
     return library, index, runtime, paths

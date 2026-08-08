@@ -19,6 +19,14 @@ from typing import Any, Callable, Iterable, Iterator, Mapping, Protocol, Sequenc
 import yaml
 
 from .layout import runtime_task_root, runtime_tasks_root, stories_root, story_runtime_root, validate_story_id
+from .drafts import (
+    DRAFT_PRODUCERS,
+    build_artifact_invalidation,
+    build_author_edit_diff,
+    draft_reference,
+    normalize_draft_content,
+    sha256_value,
+)
 
 
 RUNTIME_SCHEMA_VERSION = "runtime-task-v1.0"
@@ -76,15 +84,15 @@ SUCCESS_TRANSITIONS: dict[RuntimeState, tuple[RuntimeState, ...]] = {
     RuntimeState.RENDERING_COVERAGE_VALIDATING: (RuntimeState.RENDERING_VALIDATED,),
     RuntimeState.RENDERING_VALIDATED: (RuntimeState.AUDIT_RUNNING,),
     RuntimeState.AUDIT_RUNNING: (RuntimeState.AUDIT_REPORT_VALIDATED,),
-    RuntimeState.AUDIT_REPORT_VALIDATED: (RuntimeState.REVISION_PLAN_VALIDATED,),
+    RuntimeState.AUDIT_REPORT_VALIDATED: (RuntimeState.REVISION_PLAN_VALIDATED, RuntimeState.AWAITING_USER_APPROVAL),
     RuntimeState.REVISION_PLAN_VALIDATED: (RuntimeState.STOP_BEFORE_REVISION,),
-    RuntimeState.STOP_BEFORE_REVISION: (RuntimeState.REVISION_AUTHORIZED,),
+    RuntimeState.STOP_BEFORE_REVISION: (RuntimeState.REVISION_AUTHORIZED, RuntimeState.AUDIT_RUNNING),
     RuntimeState.REVISION_AUTHORIZED: (RuntimeState.REVISING,),
     RuntimeState.REVISING: (RuntimeState.REVISED_DRAFT_VALIDATED,),
     RuntimeState.REVISED_DRAFT_VALIDATED: (RuntimeState.REAUDIT_RUNNING,),
     RuntimeState.REAUDIT_RUNNING: (RuntimeState.REAUDIT_REPORT_VALIDATED,),
     RuntimeState.REAUDIT_REPORT_VALIDATED: (RuntimeState.AWAITING_USER_APPROVAL,),
-    RuntimeState.AWAITING_USER_APPROVAL: (RuntimeState.USER_APPROVED,),
+    RuntimeState.AWAITING_USER_APPROVAL: (RuntimeState.USER_APPROVED, RuntimeState.AUDIT_RUNNING),
     RuntimeState.USER_APPROVED: (RuntimeState.WRITEBACK_PREPARING,),
     RuntimeState.WRITEBACK_PREPARING: (RuntimeState.WRITEBACK_PREPARED,),
     RuntimeState.WRITEBACK_PREPARED: (RuntimeState.WRITEBACK_VALIDATING,),
@@ -178,7 +186,13 @@ def runtime_command_capabilities(task_value: Mapping[str, Any]) -> list[dict[str
             "approve_draft",
             state == RuntimeState.AWAITING_USER_APPROVAL,
             True,
-            ("snapshot_token", "revised_draft_sha256"),
+            ("snapshot_token", "draft_sha256"),
+        ),
+        (
+            "submit_author_edit",
+            state in {RuntimeState.STOP_BEFORE_REVISION, RuntimeState.AWAITING_USER_APPROVAL},
+            True,
+            ("command_id", "expected_snapshot_token", "base_artifact_id", "base_draft_sha256", "edited_content"),
         ),
     )
     return [
@@ -201,7 +215,8 @@ def runtime_snapshot(task_value: Mapping[str, Any]) -> dict[str, Any]:
     checkpoint_rows = [row for row in task.get("checkpoints", []) if isinstance(row, Mapping)]
     checkpoint = checkpoint_rows[-1] if checkpoint_rows else None
     critical_types = (
-        "rendered_draft", "revision_plan", "revision_authorization", "revised_draft",
+        "rendered_draft", "revision_plan", "revision_authorization", "revised_draft", "author_edited_draft",
+        "author-edit-diff", "artifact_invalidation", "approval_request",
         "reaudit_report", "approval", "writeback_plan", "writeback_validation",
         "writeback_preview", "state_delta_proposal", "transaction_journal",
         "writeback_verification", "writeback_report",
@@ -248,6 +263,8 @@ def runtime_snapshot(task_value: Mapping[str, Any]) -> dict[str, Any]:
         "state": state.value,
         "checkpoint_id": checkpoint.get("checkpoint_id") if checkpoint else None,
         "artifacts": identities,
+        "active_draft": copy.deepcopy(task.get("active_draft")),
+        "artifact_invalidations": copy.deepcopy(task.get("artifact_invalidations", [])),
     }
     return {
         "runtime_snapshot": {
@@ -261,6 +278,7 @@ def runtime_snapshot(task_value: Mapping[str, Any]) -> dict[str, Any]:
             "current_stage": task["lifecycle"].get("current_stage"),
             "checkpoint": copy.deepcopy(checkpoint),
             "artifact_identities": identities,
+            "active_draft": copy.deepcopy(task.get("active_draft")),
             "capabilities": runtime_command_capabilities({"runtime_task": task}),
             "production_effect": effect,
             "snapshot_token": _sha256_bytes(_stable_json(token_material).encode("utf-8")),
@@ -310,7 +328,7 @@ STAGE_REGISTRY: dict[str, StageDefinition] = {
     ),
     "audit": StageDefinition(
         "audit", RuntimeState.AUDIT_RUNNING, RuntimeState.AUDIT_REPORT_VALIDATED,
-        ("rendered_draft", "rendering_output", "rendering_validation"),
+        ("rendering_output", "rendering_validation"),
         ("audit_input", "audit_report", "audit_report_validation"), "audit", "validate_audit_report",
     ),
     "revision_plan": StageDefinition(
@@ -320,25 +338,31 @@ STAGE_REGISTRY: dict[str, StageDefinition] = {
     ),
     "revision_preparation": StageDefinition(
         "revision_preparation", RuntimeState.REVISION_AUTHORIZED, RuntimeState.REVISING,
-        ("rendered_draft", "audit_report", "revision_plan", "revision_authorization", "execution_contract", "generation_plan", "writing_context"),
+        ("audit_report", "revision_plan", "revision_authorization", "execution_contract", "generation_plan", "writing_context"),
         ("revision_execution_contract",), "deterministic", "validate_revision_execution_contract",
         retry_policy="deterministic_rebuild",
     ),
     "revision_execution": StageDefinition(
         "revision_execution", RuntimeState.REVISING, RuntimeState.REVISED_DRAFT_VALIDATED,
-        ("rendered_draft", "audit_report", "revision_plan", "revision_authorization", "revision_execution_contract", "execution_contract", "generation_plan"),
+        ("audit_report", "revision_plan", "revision_authorization", "revision_execution_contract", "execution_contract", "generation_plan"),
         ("revised_draft", "revision_execution_report", "revision_diff", "revision_validation"),
         "reviser", "validate_revision_execution", retry_policy="explicit_retry", max_attempts=2,
     ),
     "reaudit": StageDefinition(
         "reaudit", RuntimeState.REAUDIT_RUNNING, RuntimeState.REAUDIT_REPORT_VALIDATED,
-        ("rendered_draft", "revised_draft", "revision_diff", "audit_input", "audit_report", "revision_plan", "revision_execution_report", "execution_contract", "generation_plan"),
+        ("revised_draft", "revision_diff", "audit_input", "audit_report", "revision_plan", "revision_execution_report", "execution_contract", "generation_plan"),
         ("reaudit_input", "reaudit_report", "reaudit_validation"),
         "reaudit", "validate_reaudit_report", retry_policy="explicit_retry", max_attempts=2,
     ),
     "approval_gate": StageDefinition(
         "approval_gate", RuntimeState.REAUDIT_REPORT_VALIDATED, RuntimeState.AWAITING_USER_APPROVAL,
-        ("rendered_draft", "revised_draft", "revision_plan", "revision_diff", "revision_execution_report", "reaudit_report", "reaudit_validation"),
+        ("revised_draft", "revision_plan", "revision_diff", "revision_execution_report", "reaudit_report", "reaudit_validation"),
+        ("approval_request",), "deterministic", "validate_approval_request",
+        retry_policy="deterministic_rebuild",
+    ),
+    "audit_approval_gate": StageDefinition(
+        "audit_approval_gate", RuntimeState.AUDIT_REPORT_VALIDATED, RuntimeState.AWAITING_USER_APPROVAL,
+        ("audit_report", "audit_report_validation"),
         ("approval_request",), "deterministic", "validate_approval_request",
         retry_policy="deterministic_rebuild",
     ),
@@ -347,7 +371,8 @@ STAGE_REGISTRY: dict[str, StageDefinition] = {
 ATTEMPT_COUNTERS = (
     "planning", "ruler", "judgment", "generator_skeleton", "skeleton_coverage_repair",
     "generator_rendering", "rendering_coverage_repair", "audit", "revision_plan",
-    "revision_authorization", "revision_preparation", "revision_execution", "reaudit", "approval_gate",
+    "revision_authorization", "revision_preparation", "revision_execution", "reaudit", "approval_gate", "audit_approval_gate",
+    "author_edit_submission",
     "user_approval", "writeback_preparation", "writeback_validation", "writeback_commit", "writeback_rollback",
 )
 
@@ -367,6 +392,9 @@ class RuntimeErrorCode(str, enum.Enum):
     TRANSACTION_FAILED = "RUNTIME_TRANSACTION_FAILED"
     STAGE_FAILED = "RUNTIME_STAGE_FAILED"
     WORKSPACE_VIOLATION = "RUNTIME_WORKSPACE_VIOLATION"
+    AUTHOR_EDIT_BASE_STALE = "AUTHOR_EDIT_BASE_STALE"
+    COMMAND_ID_REUSE_CONFLICT = "COMMAND_ID_REUSE_CONFLICT"
+    AUTHOR_EDIT_NO_CHANGES = "AUTHOR_EDIT_NO_CHANGES"
 
 
 class RuntimeOrchestratorError(RuntimeError):
@@ -481,6 +509,10 @@ def new_runtime_task(
             "executor": copy.deepcopy(dict(executor or {})),
             "attempts": {key: 0 for key in ATTEMPT_COUNTERS},
             "artifacts": [],
+            "active_draft": None,
+            "artifact_invalidations": [],
+            "command_receipts": {},
+            "pending_stage": None,
             "checkpoints": [],
             "stop": {"reason": None, "stage": None, "code": None},
             "last_error": None,
@@ -705,19 +737,22 @@ class RuntimeStore:
         task_value: Mapping[str, Any], *, stage: str, attempt: int, artifact_type: str,
         content: bytes, suffix: str = ".yaml", validator: str | None = None,
         validator_result: Mapping[str, Any] | None = None, source_artifacts: Sequence[str] = (),
+        reuse_existing: bool = False, record_metadata: Mapping[str, Any] | None = None,
     ) -> dict[str, Any]:
         task = _task(task_value)
         root = self.task_root(str(task["identity"]["story_id"]), str(task["task_id"]))
         target = _safe_child(root / "artifacts" / stage / f"attempt-{attempt:02d}" / f"{artifact_type}{suffix}", root)
         if target.exists():
-            raise RuntimeOrchestratorError(RuntimeErrorCode.TRANSACTION_FAILED, "attempt artifact already exists", task_id=str(task["task_id"]), stage=stage, attempt=attempt)
-        _atomic_write(target, content)
+            if not reuse_existing or target.read_bytes() != content:
+                raise RuntimeOrchestratorError(RuntimeErrorCode.TRANSACTION_FAILED, "attempt artifact already exists", task_id=str(task["task_id"]), stage=stage, attempt=attempt)
+        else:
+            _atomic_write(target, content)
         digest = _sha256_bytes(content)
         relative = target.relative_to(root).as_posix()
         identity_material = {"path": relative, "sha256": digest, "stage": stage, "identity": task["identity"]}
         artifact_id = _sha256_bytes(_stable_json(identity_material).encode("utf-8"))
         now = _utc_now()
-        return {
+        record = {
             "artifact_id": artifact_id,
             "artifact_type": artifact_type,
             "stage": stage,
@@ -732,6 +767,9 @@ class RuntimeStore:
             "source_artifacts": list(source_artifacts),
             "runtime_only": True,
         }
+        if record_metadata:
+            record["metadata"] = copy.deepcopy(dict(record_metadata))
+        return record
 
     def verify_artifact(self, task_value: Mapping[str, Any], artifact: Mapping[str, Any]) -> None:
         task = _task(task_value)
@@ -758,6 +796,27 @@ class RuntimeStore:
                 source_ids=[str(artifact.get("artifact_id") or "")],
                 details={"expected_artifact_id": expected_id},
             )
+
+    def read_artifact(self, task_value: Mapping[str, Any], artifact: Mapping[str, Any]) -> Any:
+        task = _task(task_value)
+        self.verify_artifact({"runtime_task": task}, artifact)
+        root = self.task_root(str(task["identity"]["story_id"]), str(task["task_id"]))
+        path = _safe_child(root / str(artifact["path"]), root)
+        if path.suffix.lower() in {".yaml", ".yml"}:
+            loaded = yaml.safe_load(path.read_text(encoding="utf-8"))
+            return loaded if loaded is not None else {}
+        if path.suffix.lower() == ".json":
+            return json.loads(path.read_text(encoding="utf-8"))
+        return path.read_text(encoding="utf-8")
+
+    def resolve_active_draft(self, task_value: Mapping[str, Any]) -> dict[str, Any]:
+        task = _task(task_value)
+        record = resolve_active_draft_record({"runtime_task": task})
+        return {
+            "reference": copy.deepcopy(dict(task["active_draft"])),
+            "record": copy.deepcopy(record),
+            "content": self.read_artifact({"runtime_task": task}, record),
+        }
 
     def checkpoint(self, task_value: Mapping[str, Any], state: RuntimeState, artifact_ids: Sequence[str]) -> dict[str, Any]:
         task = _task(task_value)
@@ -985,6 +1044,9 @@ class RuntimeStageDriver(Protocol):
         ...
 
 
+WritebackRecoverer = Callable[[str, str], Mapping[str, Any]]
+
+
 STAGE_SEQUENCE = (
     "ruler", "judgment", "generator_skeleton", "generator_rendering", "audit", "revision_plan",
     "revision_preparation", "revision_execution", "reaudit", "approval_gate",
@@ -1009,14 +1071,120 @@ CHECKPOINT_ORDER = {
 }
 
 
+def _invalidated_artifact_ids(task: Mapping[str, Any]) -> set[str]:
+    invalidated: set[str] = set()
+    for row in task.get("artifact_invalidations", []):
+        if isinstance(row, Mapping):
+            invalidated.update(str(value) for value in row.get("invalidated_artifact_ids", []) if value)
+    return invalidated
+
+
+def _artifact_records_by_id(task: Mapping[str, Any]) -> dict[str, Mapping[str, Any]]:
+    return {
+        str(row.get("artifact_id")): row
+        for row in task.get("artifacts", [])
+        if isinstance(row, Mapping) and row.get("artifact_id")
+    }
+
+
 def _artifact_map(task: Mapping[str, Any]) -> dict[str, Mapping[str, Any]]:
     latest: dict[str, Mapping[str, Any]] = {}
+    invalidated = _invalidated_artifact_ids(task)
     for row in task.get("artifacts", []):
-        if isinstance(row, Mapping) and row.get("status") == "validated":
+        if (
+            isinstance(row, Mapping)
+            and row.get("status") == "validated"
+            and str(row.get("artifact_id")) not in invalidated
+        ):
             current = latest.get(str(row.get("artifact_type")))
             if current is None or int(row.get("attempt", 0)) >= int(current.get("attempt", 0)):
                 latest[str(row.get("artifact_type"))] = row
     return latest
+
+
+def resolve_active_draft_record(task_value: Mapping[str, Any]) -> dict[str, Any]:
+    """Resolve the exact task-owned active draft reference without heuristics."""
+
+    task = _task(task_value)
+    reference = task.get("active_draft")
+    if not isinstance(reference, Mapping):
+        raise RuntimeOrchestratorError(
+            "ACTIVE_DRAFT_MISSING",
+            "Runtime task has no authoritative active draft",
+            task_id=str(task["task_id"]),
+        )
+    artifact_id = str(reference.get("artifact_id") or "")
+    record = _artifact_records_by_id(task).get(artifact_id)
+    if not isinstance(record, Mapping) or artifact_id in _invalidated_artifact_ids(task):
+        raise RuntimeOrchestratorError(
+            "ACTIVE_DRAFT_INVALID",
+            "active draft artifact is missing or invalidated",
+            task_id=str(task["task_id"]),
+            source_ids=[artifact_id],
+        )
+    artifact_type = str(record.get("artifact_type") or "")
+    expected_producer = DRAFT_PRODUCERS.get(artifact_type)
+    mismatched = (
+        record.get("status") != "validated"
+        or reference.get("artifact_type") != artifact_type
+        or reference.get("sha256") != record.get("sha256")
+        or reference.get("producer") != expected_producer
+    )
+    if mismatched:
+        raise RuntimeOrchestratorError(
+            "ACTIVE_DRAFT_INVALID",
+            "active draft reference does not match its registered artifact",
+            task_id=str(task["task_id"]),
+            source_ids=[artifact_id],
+        )
+    return copy.deepcopy(dict(record))
+
+
+def _active_validated_artifact_ids(task: Mapping[str, Any]) -> list[str]:
+    return [str(row["artifact_id"]) for row in _artifact_map(task).values()]
+
+
+_AUTHOR_EDIT_DOWNSTREAM_TYPES = {
+    "audit_input", "audit_input_validation", "audit_report", "audit_report_validation",
+    "revision_plan", "revision_plan_validation", "revision_authorization",
+    "revision_execution_contract", "revised_draft", "revision_execution_report",
+    "revision_diff", "revision_validation", "reaudit_input", "reaudit_report",
+    "reaudit_validation", "approval_request", "approval",
+}
+
+
+def _downstream_artifact_ids(task: Mapping[str, Any], base_artifact_id: str) -> list[str]:
+    descendants: set[str] = set()
+    changed = True
+    rows = [row for row in task.get("artifacts", []) if isinstance(row, Mapping)]
+    while changed:
+        changed = False
+        parents = {base_artifact_id, *descendants}
+        for row in rows:
+            artifact_id = str(row.get("artifact_id") or "")
+            if (
+                artifact_id
+                and artifact_id not in descendants
+                and str(row.get("artifact_type") or "") in _AUTHOR_EDIT_DOWNSTREAM_TYPES
+                and any(str(source) in parents for source in row.get("source_artifacts", []))
+            ):
+                descendants.add(artifact_id)
+                changed = True
+    # The active lifecycle decisions (audit/plan/authorization/re-audit/approval)
+    # are also draft-dependent even when they are ancestors of a revised draft.
+    # Draft artifacts themselves remain intact as lineage nodes.
+    for artifact_type, row in _artifact_map(task).items():
+        if artifact_type in _AUTHOR_EDIT_DOWNSTREAM_TYPES and artifact_type not in {"revised_draft"}:
+            artifact_id = str(row.get("artifact_id") or "")
+            if artifact_id and artifact_id != base_artifact_id:
+                descendants.add(artifact_id)
+    already_invalidated = _invalidated_artifact_ids(task)
+    return [
+        str(row["artifact_id"])
+        for row in rows
+        if str(row.get("artifact_id") or "") in descendants
+        and str(row.get("artifact_id") or "") not in already_invalidated
+    ]
 
 
 def _attempt_payload(value: Any) -> bytes:
@@ -1035,11 +1203,13 @@ class RuntimeOrchestrator:
         *,
         index_root: Path | None = None,
         stale_lock_seconds: int = 3600,
+        writeback_recoverer: WritebackRecoverer | None = None,
     ) -> None:
         self.store = RuntimeStore(library_root)
         self.index_root = (index_root or (library_root / "index")).resolve()
         self.driver = driver
         self.stale_lock_seconds = stale_lock_seconds
+        self.writeback_recoverer = writeback_recoverer
 
     def start(
         self, request: Mapping[str, Any], *, run_id: str | None = None,
@@ -1061,7 +1231,7 @@ class RuntimeOrchestrator:
         value = self.store.load(task_id, story_id=story_id, recover=False)
         task = _task(value)
         state = RuntimeState(task["lifecycle"]["status"])
-        if state == RuntimeState.STOP_BEFORE_REVISION:
+        if state == RuntimeState.STOP_BEFORE_REVISION and not task.get("pending_stage"):
             return {
                 "runtime_result": {
                     "task_id": task_id,
@@ -1071,7 +1241,7 @@ class RuntimeOrchestrator:
                     "files_modified": False,
                 }
             }
-        if state == RuntimeState.AWAITING_USER_APPROVAL:
+        if state == RuntimeState.AWAITING_USER_APPROVAL and not task.get("pending_stage"):
             return {
                 "runtime_result": {
                     "task_id": task_id,
@@ -1081,16 +1251,15 @@ class RuntimeOrchestrator:
                     "files_modified": False,
                 }
             }
-        if state == RuntimeState.WRITEBACK_COMMITTED:
-            from .writeback_runtime import CanonicalWritebackManager
-            return CanonicalWritebackManager(self.store.library_root, self.index_root).recover(
-                task_id, story_id=str(task["identity"]["story_id"])
-            )
-        if state == RuntimeState.WRITEBACK_COMMITTING:
-            from .writeback_runtime import CanonicalWritebackManager
-            return CanonicalWritebackManager(self.store.library_root, self.index_root).recover(
-                task_id, story_id=str(task["identity"]["story_id"])
-            )
+        if state in {RuntimeState.WRITEBACK_COMMITTED, RuntimeState.WRITEBACK_COMMITTING}:
+            if self.writeback_recoverer is None:
+                raise RuntimeOrchestratorError(
+                    "WRITEBACK_RECOVERY_UNAVAILABLE",
+                    "writeback recoverer is not configured",
+                    task_id=task_id,
+                    stage="writeback_recovery",
+                )
+            return self.writeback_recoverer(task_id, str(task["identity"]["story_id"]))
         if state in {RuntimeState.USER_APPROVED, RuntimeState.WRITEBACK_PREPARED, RuntimeState.WRITEBACK_VALIDATED}:
             return {
                 "runtime_result": {
@@ -1140,7 +1309,7 @@ class RuntimeOrchestrator:
             if checkpoint is None or checkpoint.get("state") != RuntimeState.REVISION_PLAN_VALIDATED.value:
                 raise RuntimeOrchestratorError(RuntimeErrorCode.CHECKPOINT_INVALID, "revision authorization requires REVISION_PLAN_VALIDATED checkpoint", task_id=task_id, stage="revision_authorization")
             artifacts = _artifact_map(task)
-            required = ("rendered_draft", "revision_plan", "revision_plan_validation")
+            required = ("revision_plan", "revision_plan_validation")
             self._verify_stage_dependencies(
                 value,
                 StageDefinition(
@@ -1153,6 +1322,10 @@ class RuntimeOrchestrator:
             checkpoint_ids = {str(row.get("artifact_id")) for row in checkpoint.get("artifacts", []) if isinstance(row, Mapping)}
             if any(str(artifacts[name].get("artifact_id")) not in checkpoint_ids for name in required):
                 raise RuntimeOrchestratorError(RuntimeErrorCode.CHECKPOINT_INVALID, "revision authorization dependency is not checkpoint-bound", task_id=task_id, stage="revision_authorization")
+            active_record = resolve_active_draft_record({"runtime_task": task})
+            self.store.verify_artifact({"runtime_task": task}, active_record)
+            if str(active_record.get("artifact_id")) not in checkpoint_ids:
+                raise RuntimeOrchestratorError(RuntimeErrorCode.CHECKPOINT_INVALID, "active draft is not checkpoint-bound", task_id=task_id, stage="revision_authorization")
             def artifact_value(name: str) -> Any:
                 path = _safe_child(root / str(artifacts[name]["path"]), root)
                 data = path.read_bytes()
@@ -1168,7 +1341,7 @@ class RuntimeOrchestrator:
                     identity=task["identity"],
                     revision_plan=revision_plan,
                     revision_plan_sha256=str(artifacts["revision_plan"]["sha256"]),
-                    source_rendered_draft_sha256=str(artifacts["rendered_draft"]["sha256"]),
+                    source_rendered_draft_sha256=str(active_record["sha256"]),
                     authorized_action_ids=authorized_action_ids,
                 )
                 validation = revision_module.validate_revision_authorization(
@@ -1177,7 +1350,7 @@ class RuntimeOrchestrator:
                     identity=task["identity"],
                     revision_plan=revision_plan,
                     revision_plan_sha256=str(artifacts["revision_plan"]["sha256"]),
-                    source_rendered_draft_sha256=str(artifacts["rendered_draft"]["sha256"]),
+                    source_rendered_draft_sha256=str(active_record["sha256"]),
                 )
             except revision_module.RevisionPipelineError as exc:
                 raise RuntimeOrchestratorError(
@@ -1190,8 +1363,11 @@ class RuntimeOrchestrator:
                     details=exc.details,
                 ) from exc
             attempt = int(task["attempts"].get("revision_authorization", 0)) + 1
-            if attempt != 1:
-                raise RuntimeOrchestratorError(RuntimeErrorCode.RETRY_BLOCKED, "revision authorization may be created only once", task_id=task_id, stage="revision_authorization")
+            existing_authorization = artifacts.get("revision_authorization")
+            if isinstance(existing_authorization, Mapping) and str(artifacts["revision_plan"]["artifact_id"]) in {
+                str(value) for value in existing_authorization.get("source_artifacts", [])
+            }:
+                raise RuntimeOrchestratorError(RuntimeErrorCode.RETRY_BLOCKED, "current revision plan is already authorized", task_id=task_id, stage="revision_authorization")
             task["attempts"]["revision_authorization"] = attempt
             value = self.store.commit({"runtime_task": task})
             task = _task(value)
@@ -1214,13 +1390,13 @@ class RuntimeOrchestrator:
                 suffix=".yaml",
                 validator="validate_revision_authorization",
                 validator_result=validation,
-                source_artifacts=[str(artifacts[name]["artifact_id"]) for name in required],
+                source_artifacts=[str(active_record["artifact_id"]), *[str(artifacts[name]["artifact_id"]) for name in required]],
             )
             task["artifacts"].append(record)
             checkpoint = self.store.checkpoint(
                 {"runtime_task": task},
                 RuntimeState.REVISION_AUTHORIZED,
-                [str(row["artifact_id"]) for row in task["artifacts"] if row.get("status") == "validated"],
+                _active_validated_artifact_ids(task),
             )
             task["checkpoints"].append(checkpoint)
             value = transition_task({"runtime_task": task}, RuntimeState.REVISION_AUTHORIZED, stage="revision_authorization", validator_result=validation)
@@ -1230,6 +1406,144 @@ class RuntimeOrchestrator:
             value = self.store.commit({"runtime_task": task})
             self._write_attempt_completion(attempt_root, "revision_authorization", attempt, started, outcome, result="passed")
             return self._advance(value)
+
+    def submit_author_edit(
+        self,
+        task_id: str,
+        *,
+        command_id: str,
+        expected_snapshot_token: str,
+        base_artifact_id: str,
+        base_draft_sha256: str,
+        edited_content: str,
+        story_id: str | None = None,
+        timeline_id: str | None = None,
+    ) -> dict[str, Any]:
+        if not command_id or not isinstance(command_id, str):
+            raise RuntimeOrchestratorError(RuntimeErrorCode.COMMAND_ID_REUSE_CONFLICT, "command_id is required", task_id=task_id, stage="author_edit_submission")
+        try:
+            normalized = normalize_draft_content(edited_content)
+        except (TypeError, ValueError) as exc:
+            raise RuntimeOrchestratorError(RuntimeErrorCode.STAGE_FAILED, str(exc), task_id=task_id, stage="author_edit_submission") from exc
+        request_material = {
+            "command_id": command_id,
+            "task_id": task_id,
+            "story_id": story_id,
+            "timeline_id": timeline_id,
+            "expected_snapshot_token": expected_snapshot_token,
+            "base_artifact_id": base_artifact_id,
+            "base_draft_sha256": base_draft_sha256,
+            "edited_content": normalized,
+        }
+        request_sha256 = sha256_value(request_material)
+        value = self.store.load(task_id, story_id=story_id, recover=False)
+        task = _task(value)
+        root = self.store.task_root(str(task["identity"]["story_id"]), task_id)
+        with RuntimeTaskLock(root, stale_after_seconds=self.stale_lock_seconds):
+            value = self.store.load(task_id, story_id=str(task["identity"]["story_id"]), recover=True)
+            task = _task(value)
+            receipts = task.setdefault("command_receipts", {})
+            existing = receipts.get(command_id)
+            if isinstance(existing, Mapping):
+                if existing.get("request_sha256") != request_sha256:
+                    raise RuntimeOrchestratorError(RuntimeErrorCode.COMMAND_ID_REUSE_CONFLICT, "command_id was already used for a different request", task_id=task_id, stage="author_edit_submission")
+                if existing.get("status") == "completed":
+                    if task.get("pending_stage") and RuntimeState(str(task["lifecycle"]["status"])) in {
+                        RuntimeState.STOP_BEFORE_REVISION, RuntimeState.AWAITING_USER_APPROVAL,
+                    }:
+                        advanced = self._advance({"runtime_task": task})
+                        return {"author_edit_submission": copy.deepcopy(existing.get("result")), **advanced, "idempotent_replay": True}
+                    return {
+                        "author_edit_submission": copy.deepcopy(existing.get("result")),
+                        "runtime_snapshot": runtime_snapshot({"runtime_task": task})["runtime_snapshot"],
+                        "idempotent_replay": True,
+                    }
+            state = RuntimeState(str(task["lifecycle"]["status"]))
+            if state not in {RuntimeState.STOP_BEFORE_REVISION, RuntimeState.AWAITING_USER_APPROVAL}:
+                raise RuntimeOrchestratorError(RuntimeErrorCode.INVALID_STATE_TRANSITION, "submit_author_edit is not available in the current Runtime state", task_id=task_id, stage="author_edit_submission", details={"state": state.value})
+            identity = task["identity"]
+            if (story_id is not None and identity.get("story_id") != story_id) or (timeline_id is not None and identity.get("timeline_id") != timeline_id):
+                raise RuntimeOrchestratorError(RuntimeErrorCode.AUTHOR_EDIT_BASE_STALE, "author edit scope does not match Runtime task", task_id=task_id, stage="author_edit_submission")
+            actual_snapshot = runtime_snapshot({"runtime_task": task})["runtime_snapshot"]["snapshot_token"]
+            active = self.store.resolve_active_draft({"runtime_task": task})
+            reference = active["reference"]
+            record = active["record"]
+            if (
+                expected_snapshot_token != actual_snapshot
+                or reference.get("artifact_id") != base_artifact_id
+                or reference.get("sha256") != base_draft_sha256
+            ):
+                raise RuntimeOrchestratorError(
+                    RuntimeErrorCode.AUTHOR_EDIT_BASE_STALE,
+                    "author edit base or Runtime snapshot is stale",
+                    task_id=task_id,
+                    stage="author_edit_submission",
+                    source_ids=[base_artifact_id],
+                    details={"active_artifact_id": reference.get("artifact_id"), "active_sha256": reference.get("sha256")},
+                )
+            base_content = str(active["content"])
+            if normalize_draft_content(base_content) == normalized:
+                raise RuntimeOrchestratorError(RuntimeErrorCode.AUTHOR_EDIT_NO_CHANGES, "author edit does not change the active draft", task_id=task_id, stage="author_edit_submission")
+
+            attempt = int(task["attempts"].get("author_edit_submission", 0)) + 1
+            evidence_created_at = str(task["lifecycle"].get("updated_at") or task["lifecycle"].get("created_at"))
+            author_edit_id = f"author-edit-{attempt:02d}-{sha256_value({'command_id': command_id, 'request_sha256': request_sha256})[:16]}"
+            validation = {"status": "passed", "server_sha256": _sha256_bytes(normalized.encode("utf-8")), "production_write_performed": False, "index_write_performed": False}
+            author_record = self.store.write_artifact(
+                {"runtime_task": task}, stage="author_edit_submission", attempt=attempt,
+                artifact_type="author_edited_draft", content=normalized.encode("utf-8"), suffix=".md",
+                validator="validate_author_edit_submission", validator_result=validation,
+                source_artifacts=[str(record["artifact_id"])], reuse_existing=True,
+                record_metadata={"producer": "author", "base_artifact_id": str(record["artifact_id"]), "base_draft_sha256": str(record["sha256"]), "author_edit_id": author_edit_id, "command_id": command_id},
+            )
+            diff = build_author_edit_diff(
+                task_id=task_id, author_edit_id=author_edit_id, base_artifact=record,
+                edited_artifact=author_record, base_content=base_content, edited_content=normalized,
+                created_at=evidence_created_at,
+            )
+            diff_record = self.store.write_artifact(
+                {"runtime_task": task}, stage="author_edit_submission", attempt=attempt,
+                artifact_type="author-edit-diff", content=ArtifactPayload(diff).bytes(), suffix=".yaml",
+                validator="validate_author_edit_diff", validator_result=validation,
+                source_artifacts=[str(record["artifact_id"]), str(author_record["artifact_id"])], reuse_existing=True,
+            )
+            invalidated_ids = _downstream_artifact_ids(task, str(record["artifact_id"]))
+            invalidation = build_artifact_invalidation(
+                task_id=task_id, caused_by=author_record, invalidated_artifact_ids=invalidated_ids,
+                created_at=evidence_created_at,
+            )
+            invalidation_record = self.store.write_artifact(
+                {"runtime_task": task}, stage="author_edit_submission", attempt=attempt,
+                artifact_type="artifact_invalidation", content=ArtifactPayload(invalidation).bytes(), suffix=".yaml",
+                validator="validate_artifact_invalidation", validator_result=validation,
+                source_artifacts=[str(author_record["artifact_id"]), *invalidated_ids], reuse_existing=True,
+            )
+            task["attempts"]["author_edit_submission"] = attempt
+            task["artifacts"].extend([author_record, diff_record, invalidation_record])
+            task["artifact_invalidations"].append({
+                "evidence_artifact_id": str(invalidation_record["artifact_id"]),
+                "caused_by_artifact_id": str(author_record["artifact_id"]),
+                "invalidated_artifact_ids": invalidated_ids,
+            })
+            task["active_draft"] = draft_reference(author_record, producer="author", base_artifact_id=str(record["artifact_id"]))
+            task["pending_stage"] = "audit"
+            result = {
+                "command_id": command_id, "author_edit_id": author_edit_id,
+                "artifact_id": str(author_record["artifact_id"]), "artifact_type": "author_edited_draft",
+                "edited_draft_sha256": str(author_record["sha256"]),
+                "base_artifact_id": str(record["artifact_id"]), "base_draft_sha256": str(record["sha256"]),
+                "diff_artifact_id": str(diff_record["artifact_id"]),
+                "invalidation_artifact_id": str(invalidation_record["artifact_id"]),
+                "invalidated_artifact_ids": invalidated_ids,
+            }
+            receipts[command_id] = {"status": "completed", "request_sha256": request_sha256, "result": copy.deepcopy(result)}
+            checkpoint = self.store.checkpoint({"runtime_task": task}, state, _active_validated_artifact_ids(task))
+            task["checkpoints"].append(checkpoint)
+            task["stop"] = {"reason": None, "stage": None, "code": None}
+            task["lifecycle"]["completed_at"] = None
+            value = self.store.commit({"runtime_task": task})
+            advanced = self._advance(value)
+            return {"author_edit_submission": result, **advanced}
 
     def retry(self, task_id: str, *, stage: str, story_id: str | None = None) -> dict[str, Any]:
         definition = STAGE_REGISTRY.get(stage)
@@ -1278,6 +1592,11 @@ class RuntimeOrchestrator:
                     ) from exc
                 raise
             expected_predecessor = self._predecessor_state(stage)
+            if stage == "audit" and checkpoint is not None and checkpoint.get("state") in {
+                RuntimeState.STOP_BEFORE_REVISION.value,
+                RuntimeState.AWAITING_USER_APPROVAL.value,
+            }:
+                expected_predecessor = RuntimeState(str(checkpoint["state"]))
             if checkpoint is None:
                 if expected_predecessor != RuntimeState.PLANNING:
                     raise RuntimeOrchestratorError(RuntimeErrorCode.RETRY_DEPENDENCY_CHANGED, "retry has no required upstream checkpoint", task_id=task_id, stage=stage)
@@ -1417,6 +1736,8 @@ class RuntimeOrchestrator:
                     {key: row.get(key) for key in ("artifact_id", "artifact_type", "stage", "path", "sha256", "status", "attempt")}
                     for row in task.get("artifacts", []) if isinstance(row, Mapping)
                 ],
+                "active_draft": copy.deepcopy(task.get("active_draft")),
+                "artifact_invalidations": copy.deepcopy(task.get("artifact_invalidations", [])),
                 "last_error": copy.deepcopy(task.get("last_error")),
                 "stop": copy.deepcopy(task.get("stop")),
                 "production_write_allowed": bool(task.get("safety", {}).get("production_write_allowed", False)),
@@ -1472,9 +1793,10 @@ class RuntimeOrchestrator:
         while True:
             task = _task(value)
             state = RuntimeState(task["lifecycle"]["status"])
-            if state == RuntimeState.STOP_BEFORE_REVISION:
+            pending_stage = str(task.get("pending_stage") or "")
+            if state == RuntimeState.STOP_BEFORE_REVISION and not pending_stage:
                 return {"runtime_result": {"task": task, "already_at_terminal_boundary": False}}
-            if state == RuntimeState.AWAITING_USER_APPROVAL:
+            if state == RuntimeState.AWAITING_USER_APPROVAL and not pending_stage:
                 return {"runtime_result": {"task": task, "already_awaiting_user_approval": False}}
             if state == RuntimeState.CANCELLED:
                 return {"runtime_result": {"task": task, "cancelled": True}}
@@ -1482,7 +1804,7 @@ class RuntimeOrchestrator:
                 value = transition_task(value, RuntimeState.CANCELLED, stage=str(task["lifecycle"].get("current_stage") or "runtime"))
                 value = self.store.commit(value)
                 continue
-            stage = self._next_stage(state)
+            stage = pending_stage or self._next_stage(task)
             if stage is None:
                 raise RuntimeOrchestratorError(RuntimeErrorCode.RESUME_BLOCKED, f"no deterministic next stage from {state.value}", task_id=str(task["task_id"]))
             value = self._execute_stage(value, stage)
@@ -1537,7 +1859,18 @@ class RuntimeOrchestrator:
             if missing:
                 raise RuntimeOrchestratorError(RuntimeErrorCode.ARTIFACT_MISSING, "stage output artifact missing", task_id=str(task["task_id"]), stage=stage_id, attempt=attempt, details={"missing": sorted(missing)})
             task["artifacts"].extend(records)
-            checkpoint = self.store.checkpoint({"runtime_task": task}, definition.validated_state, [str(row["artifact_id"]) for row in task["artifacts"] if row.get("status") == "validated"])
+            draft_records = {str(row.get("artifact_type")): row for row in records}
+            if stage_id == "generator_rendering" and "rendered_draft" in draft_records:
+                task["active_draft"] = draft_reference(draft_records["rendered_draft"], producer="generator")
+            elif stage_id == "revision_execution" and "revised_draft" in draft_records:
+                previous = task.get("active_draft") or {}
+                task["active_draft"] = draft_reference(
+                    draft_records["revised_draft"], producer="reviser",
+                    base_artifact_id=str(previous.get("artifact_id") or "") or None,
+                )
+            if task.get("pending_stage") == stage_id:
+                task["pending_stage"] = None
+            checkpoint = self.store.checkpoint({"runtime_task": task}, definition.validated_state, _active_validated_artifact_ids(task))
             task["checkpoints"].append(checkpoint)
             value = transition_task({"runtime_task": task}, definition.validated_state, stage=stage_id, validator_result=outcome.validation)
             value = self.store.commit(value)
@@ -1598,7 +1931,7 @@ class RuntimeOrchestrator:
         rows = [row for row in task.get("checkpoints", []) if isinstance(row, Mapping)]
         if not rows:
             return None
-        return max(rows, key=lambda row: CHECKPOINT_ORDER.get(RuntimeState(str(row.get("state"))), 0))
+        return rows[-1]
 
     def _validate_latest_checkpoint(self, task_value: Mapping[str, Any]) -> Mapping[str, Any] | None:
         task = _task(task_value)
@@ -1624,14 +1957,17 @@ class RuntimeOrchestrator:
         return self.store.commit({"runtime_task": task})
 
     @staticmethod
-    def _next_stage(state: RuntimeState) -> str | None:
+    def _next_stage(task: Mapping[str, Any]) -> str | None:
+        state = RuntimeState(str(task["lifecycle"]["status"]))
+        if state == RuntimeState.AUDIT_REPORT_VALIDATED:
+            validation = _artifact_map(task).get("audit_report_validation", {}).get("validator_result", {})
+            return "audit_approval_gate" if isinstance(validation, Mapping) and validation.get("release_allowed") is True else "revision_plan"
         return {
             RuntimeState.PLANNING: "ruler",
             RuntimeState.RULER_VALIDATED: "judgment",
             RuntimeState.PLAN_VALIDATED: "generator_skeleton",
             RuntimeState.SKELETON_VALIDATED: "generator_rendering",
             RuntimeState.RENDERING_VALIDATED: "audit",
-            RuntimeState.AUDIT_REPORT_VALIDATED: "revision_plan",
             RuntimeState.REVISION_AUTHORIZED: "revision_preparation",
             RuntimeState.REVISING: "revision_execution",
             RuntimeState.REVISED_DRAFT_VALIDATED: "reaudit",
@@ -1651,6 +1987,7 @@ class RuntimeOrchestrator:
             "revision_execution": RuntimeState.REVISING,
             "reaudit": RuntimeState.REVISED_DRAFT_VALIDATED,
             "approval_gate": RuntimeState.REAUDIT_REPORT_VALIDATED,
+            "audit_approval_gate": RuntimeState.AUDIT_REPORT_VALIDATED,
         }[stage]
 
     @staticmethod
