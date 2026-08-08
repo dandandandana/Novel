@@ -6,7 +6,7 @@ from datetime import date
 from pathlib import Path, PurePosixPath
 from typing import Any, Iterable, Mapping
 
-from ..config import SYSTEM_DOCUMENT_TYPES
+from ..config import MODULE_METADATA_DEFAULTS, SYSTEM_DOCUMENT_TYPES
 from ..documents import (
     RagDocument,
     iter_shared_documents,
@@ -19,6 +19,7 @@ from ..layout import shared_registry_root, shared_root, story_registry_root, sto
 from .contracts import (
     KNOWLEDGE_KIND_TO_DOCUMENT_TYPE,
     KNOWLEDGE_SCHEMA_VERSION,
+    PUBLISHABLE_TYPES,
     KnowledgeScope,
     sha256_bytes,
     sha256_value,
@@ -27,10 +28,6 @@ from .errors import KnowledgeError
 
 
 DOCUMENT_KEY_PATTERN = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
-PUBLISHABLE_TYPES = {
-    "reference", "canon", "rule", "judgment_spec", "generator_spec",
-    "audit_spec", "style_sample",
-}
 ENTITY_SLOTS = {
     "character": "characters",
     "world": "world",
@@ -221,7 +218,12 @@ def resolve_import_plan(
             structural_conflicts.append({
                 "proposal_document_id": proposal_id,
                 "kind": "version_intention_required",
-                "message": "同 document_key 内容已变化，必须明确 new_version intention",
+                "message": (
+                    f"文档 {proposal_id} 使用已有 document_key 但内容已变化，"
+                    "必须明确 new_version intention 才能发布新版"
+                ),
+                "repairable": True,
+                "repair": {"kind": "set_version_intention", "value": "new_version"},
             })
         else:
             duplicate = "NONE"
@@ -249,7 +251,21 @@ def resolve_import_plan(
         candidate = RagDocument(target, metadata, body)
         schema_errors = validate_document(candidate)
         if schema_errors:
-            structural_conflicts.append({"proposal_document_id": proposal_id, "kind": "schema", "errors": schema_errors})
+            defaults = MODULE_METADATA_DEFAULTS.get(document_type)
+            missing_module_fields = any("必须包含 metadata." in error for error in schema_errors)
+            repair = (
+                {"kind": "fill_module_metadata", "fields": defaults}
+                if defaults and missing_module_fields
+                else None
+            )
+            structural_conflicts.append({
+                "proposal_document_id": proposal_id,
+                "kind": "schema",
+                "errors": schema_errors,
+                "message": f"文档 {proposal_id} 未通过结构校验：{'；'.join(schema_errors)}",
+                "repairable": repair is not None,
+                "repair": repair,
+            })
         normalized = {"metadata": metadata, **body}
         normalized_sha = sha256_value(normalized)
         expected_hash = sha256_bytes(target.read_bytes()) if target.is_file() else None
@@ -258,6 +274,7 @@ def resolve_import_plan(
                 "proposal_document_id": proposal_id,
                 "kind": "destination_collision",
                 "destination": destination.as_posix(),
+                "message": f"文档 {proposal_id} 的目标位置已存在文件：{destination.as_posix()}",
             })
         metadata["knowledge_import_sha256"] = normalized_sha
         normalized = {"metadata": metadata, **body}

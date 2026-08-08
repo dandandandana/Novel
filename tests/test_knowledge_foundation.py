@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import hashlib
 from pathlib import Path
 
@@ -70,12 +71,20 @@ def test_upload_is_quarantined_and_command_is_idempotent(tmp_path):
     assert first == second
     assert not list((tmp_path / "stories/fixture-story/reference").rglob("*.yaml"))
     assert not (tmp_path / "index/stories/fixture-story.db").exists()
-    root = tmp_path / "stories/fixture-story/runtime/knowledge-imports" / first["import_id"]
-    assert list((root / "uploads").iterdir())
+    root = tmp_path / "stories/fixture-story/runtime/upload-intake/objects"
+    assert list(root.iterdir())
+    assert first["upload"]["intake_receipt"]["upload_intent"] == "knowledge_import"
     with pytest.raises(KnowledgeError, match="不同请求") as error:
         service.create_upload(
             command_id="upload-1", scope_kind="story", story_id="fixture-story", timeline_id="main",
             filename="notes.md", media_type="text/markdown", content=b"changed",
+        )
+    assert error.value.code == "COMMAND_ID_REUSE_CONFLICT"
+
+    with pytest.raises(KnowledgeError) as error:
+        service.create_upload(
+            command_id="upload-1", scope_kind="story", story_id="fixture-story", timeline_id="main",
+            filename="renamed.md", media_type="text/markdown", content="人物资料".encode(),
         )
     assert error.value.code == "COMMAND_ID_REUSE_CONFLICT"
 
@@ -108,6 +117,97 @@ def test_proposal_edit_invalidates_validation_plan_preview_and_approval(tmp_path
     assert edited["plan_sha256"] is None
     assert edited["approval_sha256"] is None
     assert old_plan is not None
+
+
+def test_server_owned_split_preserves_update_identity_boundary(tmp_path):
+    service, scope, snapshot = staged_service(tmp_path)
+    value = proposal(
+        snapshot["import_id"],
+        snapshot["source_upload_sha256"],
+        content="前半资料\n后半资料",
+    )
+    ready = service.update_proposal(snapshot["import_id"], value, command_id="proposal-1", scope=scope)
+    client_added = copy.deepcopy(value)
+    client_added["documents"].append({
+        **copy.deepcopy(client_added["documents"][0]),
+        "proposal_document_id": "client-owned-id",
+    })
+    with pytest.raises(KnowledgeError) as client_identity:
+        service.update_proposal(
+            snapshot["import_id"],
+            client_added,
+            command_id="client-add",
+            scope=scope,
+            expected_snapshot_token=ready["snapshot_token"],
+        )
+    assert client_identity.value.code == "KNOWLEDGE_PROPOSAL_ID_INVALID"
+
+    split = service.split_proposal_document(
+        snapshot["import_id"],
+        proposal_document_id="shirou-reference",
+        split_offset=5,
+        command_id="split-1",
+        scope=scope,
+        expected_snapshot_token=ready["snapshot_token"],
+    )
+    proposal_value = service.get_artifact(snapshot["import_id"], "proposal", scope=scope)
+    rows = proposal_value["documents"]
+
+    assert split["state"] == "PROPOSAL_READY"
+    assert [row["normalized_content"] for row in rows] == ["前半资料\n", "后半资料"]
+    assert rows[0]["proposal_document_id"] == "shirou-reference"
+    assert rows[1]["proposal_document_id"].startswith("knowledge-")
+    assert rows[1]["document_key_intention"] == rows[1]["proposal_document_id"]
+    assert service.split_proposal_document(
+        snapshot["import_id"],
+        proposal_document_id="shirou-reference",
+        split_offset=5,
+        command_id="split-1",
+        scope=scope,
+        expected_snapshot_token=ready["snapshot_token"],
+    ) == split
+
+    edited_rows = [
+        {
+            key: row.get(key)
+            for key in (
+                "proposal_document_id", "title", "knowledge_kind", "entity",
+                "normalized_content", "document_key_intention", "version_intention",
+                "retrieval_queries", "included",
+            )
+        }
+        for row in rows
+    ]
+    edited_rows[1]["included"] = False
+    updated = service.update_proposal(
+        snapshot["import_id"],
+        {"documents": edited_rows},
+        command_id="proposal-2",
+        scope=scope,
+        expected_snapshot_token=split["snapshot_token"],
+    )
+    assert updated["state"] == "PROPOSAL_READY"
+
+
+def test_split_rejects_stale_snapshot_and_non_text_content(tmp_path):
+    service, scope, snapshot = staged_service(tmp_path)
+    value = proposal(snapshot["import_id"], snapshot["source_upload_sha256"])
+    ready = service.update_proposal(snapshot["import_id"], value, command_id="proposal-1", scope=scope)
+    with pytest.raises(KnowledgeError) as stale:
+        service.split_proposal_document(
+            snapshot["import_id"], proposal_document_id="shirou-reference", split_offset=2,
+            command_id="split-stale", scope=scope, expected_snapshot_token="stale",
+        )
+    assert stale.value.code == "KNOWLEDGE_SNAPSHOT_STALE"
+
+    value["documents"][0]["normalized_content"] = {"facts": ["one", "two"]}
+    changed = service.update_proposal(snapshot["import_id"], value, command_id="proposal-2", scope=scope)
+    with pytest.raises(KnowledgeError) as unsupported:
+        service.split_proposal_document(
+            snapshot["import_id"], proposal_document_id="shirou-reference", split_offset=1,
+            command_id="split-json", scope=scope, expected_snapshot_token=changed["snapshot_token"],
+        )
+    assert unsupported.value.code == "KNOWLEDGE_SPLIT_UNSUPPORTED"
 
 
 def test_exact_reference_publish_indexes_only_target_story(tmp_path):
@@ -253,6 +353,30 @@ def test_middleware_projects_core_capabilities_and_hides_paths(tmp_path):
     serialized = yaml.safe_dump(view, allow_unicode=True)
     assert str(tmp_path) not in serialized
     assert "source_file" not in serialized
+
+
+def test_retrieval_query_returns_scope_bound_evidence_and_rejects_empty_query(tmp_path):
+    from novel_rag.documents import RagDocument
+
+    initialize_library(tmp_path, stories=("fixture-story",))
+    document = RagDocument(
+        tmp_path / "retrieval.yaml",
+        {
+            "document_id": "retrieval-v1", "story_id": "fixture-story", "timeline_id": "main",
+            "document_type": "reference", "title": "Retrieval", "status": "active", "version": "1.0",
+        },
+        {"knowledge": {"content": "RETRIEVAL_SENTINEL"}},
+    )
+    rebuild_scope_index_atomically(tmp_path / "index", [document], story_id="fixture-story")
+    app = KnowledgeApplicationService(tmp_path, tmp_path / "index")
+    scope = app.scope_guard.resolve(LogicalScopeRequest("story", "fixture-story", "main"))
+    result = app.queries.test_retrieval("RETRIEVAL_SENTINEL", scope)
+    assert result["scope"] == scope.as_dict()
+    assert result["results"][0]["document_id"] == "retrieval-v1"
+    assert "source_file" not in yaml.safe_dump(result, allow_unicode=True)
+    with pytest.raises(KnowledgeError) as error:
+        app.queries.test_retrieval("  ", scope)
+    assert error.value.code == "KNOWLEDGE_QUERY_REQUIRED"
 
 
 def test_shared_scope_requires_explicit_capability(tmp_path):
@@ -481,3 +605,239 @@ def test_batch_proposal_binds_and_publishes_every_included_document(tmp_path):
     assert result["state"] == "VERIFIED"
     assert (tmp_path / "stories/fixture-story/reference/characters/reference-character-shirou.yaml").is_file()
     assert (tmp_path / "stories/fixture-story/reference/characters/reference-character-rin.yaml").is_file()
+
+
+def test_reference_plan_projects_both_confirmation_actions(tmp_path):
+    service, scope, snapshot = staged_service(tmp_path)
+    value = proposal(snapshot["import_id"], snapshot["source_upload_sha256"])
+    service.update_proposal(snapshot["import_id"], value, command_id="proposal-1", scope=scope)
+    ready = service.validate_proposal(snapshot["import_id"], command_id="validate-1", scope=scope)
+    assert ready["capabilities"] == [
+        "update_proposal", "split_proposal_document",
+        "confirm_reference_import", "approve_knowledge_publish", "cancel_import",
+    ]
+
+
+def test_canon_plan_projects_only_approve_confirmation_action(tmp_path):
+    service, scope, snapshot = staged_service(tmp_path)
+    value = proposal(snapshot["import_id"], snapshot["source_upload_sha256"])
+    value["documents"][0].update({
+        "knowledge_kind": "canon_change",
+        "proposed_document_type": "canon",
+        "title": "canon change",
+        "normalized_content": "CANON_SENTINEL canon change",
+        "document_key_intention": "canon-style-sample",
+    })
+    service.update_proposal(snapshot["import_id"], value, command_id="proposal-canon", scope=scope)
+    ready = service.validate_proposal(snapshot["import_id"], command_id="validate-canon", scope=scope)
+    assert ready["capabilities"] == [
+        "update_proposal", "split_proposal_document", "approve_knowledge_publish", "cancel_import",
+    ]
+    plan = service.get_artifact(snapshot["import_id"], "resolved-plan", scope=scope)
+    documents = [{
+        "proposal_document_id": row["proposal_document_id"],
+        "normalized_document_sha256": row["normalized_document_sha256"],
+    } for row in plan["documents"]]
+    with pytest.raises(KnowledgeError) as error:
+        service.confirm_reference_import(
+            snapshot["import_id"], command_id="confirm-invalid", scope=scope,
+            expected_snapshot_token=ready["snapshot_token"],
+            approved_plan_sha256=ready["plan_sha256"], documents=documents,
+        )
+    assert error.value.code == "KNOWLEDGE_CONFIRMATION_INVALID"
+
+
+def test_mixed_plan_projects_only_approve_and_edit_clears_projection(tmp_path):
+    service, scope, snapshot = staged_service(tmp_path)
+    value = proposal(snapshot["import_id"], snapshot["source_upload_sha256"])
+    value["documents"].append(dict(value["documents"][0], **{
+        "proposal_document_id": "canon-extra",
+        "knowledge_kind": "canon_change",
+        "proposed_document_type": "canon",
+        "title": "canon extra",
+        "document_key_intention": "canon-extra",
+        "normalized_content": "CANON_SENTINEL canon extra",
+    }))
+    service.update_proposal(snapshot["import_id"], value, command_id="proposal-mixed", scope=scope)
+    ready = service.validate_proposal(snapshot["import_id"], command_id="validate-mixed", scope=scope)
+    assert "confirm_reference_import" not in ready["capabilities"]
+    assert "approve_knowledge_publish" in ready["capabilities"]
+
+    editable_keys = {
+        "proposal_document_id", "title", "knowledge_kind", "entity", "normalized_content",
+        "document_key_intention", "version_intention", "retrieval_queries", "included",
+    }
+    edited = {
+        "documents": [{key: row[key] for key in editable_keys if key in row} for row in value["documents"]]
+    }
+    edited["documents"][0]["title"] = "edited title"
+    service.update_proposal(
+        snapshot["import_id"], edited, command_id="proposal-edit", scope=scope,
+        expected_snapshot_token=ready["snapshot_token"],
+    )
+    snapshot_view = service.get_import_snapshot(snapshot["import_id"], scope=scope)
+    assert snapshot_view["state"] == "PROPOSAL_READY"
+    assert "confirm_reference_import" not in snapshot_view["capabilities"]
+    assert "approve_knowledge_publish" not in snapshot_view["capabilities"]
+
+def test_schema_structural_conflict_carries_readable_message(tmp_path):
+    """A schema-level structural conflict must tell the user which document and which fields are wrong."""
+    service, scope, snapshot = staged_service(tmp_path)
+    rule_proposal = {
+        "import_id": snapshot["import_id"],
+        "source_upload_sha256": snapshot["source_upload_sha256"],
+        "documents": [{
+            "proposal_document_id": "style-rule-1",
+            "title": "文风规则一",
+            "knowledge_kind": "writing_rule",
+            "proposed_document_type": "rule",
+            "entity": "world",
+            "metadata": {},
+            "normalized_content": "叙述原则，不复制具体句子",
+            "document_key_intention": "rule-style-1",
+            "semantic_conflict_advisories": [],
+            "retrieval_queries": ["STYLE_SENTINEL"],
+            "included": True,
+        }],
+    }
+    service.update_proposal(snapshot["import_id"], rule_proposal, command_id="proposal-1", scope=scope)
+    service.validate_proposal(snapshot["import_id"], command_id="validate-1", scope=scope)
+    plan = service.get_artifact(snapshot["import_id"], "resolved-plan", scope=scope)
+    conflicts = plan["structural_conflicts"]
+    assert conflicts, "rule without module metadata must produce structural conflicts"
+    first = conflicts[0]
+    assert first["kind"] == "schema"
+    assert first["proposal_document_id"] == "style-rule-1"
+    assert "metadata.module_type" in first["message"]
+    assert first["proposal_document_id"] in first["message"]
+    for key in ("module_type", "priority", "enforcement"):
+        assert any(f"metadata.{key}" in item.get("message", "") for item in conflicts)
+
+def test_approve_blocked_by_structural_conflict_reports_conflict_details(tmp_path):
+    """The approve failure must carry the concrete conflict list so the GUI can surface it."""
+    service, scope, snapshot = staged_service(tmp_path)
+    rule_proposal = {
+        "import_id": snapshot["import_id"],
+        "source_upload_sha256": snapshot["source_upload_sha256"],
+        "documents": [{
+            "proposal_document_id": "style-rule-2",
+            "title": "文风规则二",
+            "knowledge_kind": "writing_rule",
+            "proposed_document_type": "rule",
+            "entity": "world",
+            "metadata": {},
+            "normalized_content": "不展示规则本身",
+            "document_key_intention": "rule-style-2",
+            "semantic_conflict_advisories": [],
+            "retrieval_queries": ["STYLE_SENTINEL"],
+            "included": True,
+        }],
+    }
+    service.update_proposal(snapshot["import_id"], rule_proposal, command_id="proposal-2", scope=scope)
+    ready = service.validate_proposal(snapshot["import_id"], command_id="validate-2", scope=scope)
+    assert ready["state"] == "READY_FOR_CONFIRMATION"
+    with pytest.raises(KnowledgeError) as error:
+        service.approve_knowledge_publish(
+            snapshot["import_id"], command_id="approve-1", scope=scope,
+            expected_snapshot_token=ready["snapshot_token"],
+            approved_plan_sha256=ready["plan_sha256"],
+            documents=[{"proposal_document_id": "style-rule-2", "normalized_document_sha256": ""}],
+        )
+    assert error.value.code == "KNOWLEDGE_STRUCTURAL_CONFLICT"
+    conflicts = (error.value.details or {}).get("structural_conflicts", [])
+    assert conflicts and conflicts[0]["proposal_document_id"] == "style-rule-2"
+    assert "metadata.module_type" in conflicts[0].get("message", "")
+
+def _rule_proposal(snapshot: dict, proposal_id: str, title: str, key: str) -> dict:
+    return {
+        "import_id": snapshot["import_id"],
+        "source_upload_sha256": snapshot["source_upload_sha256"],
+        "documents": [{
+            "proposal_document_id": proposal_id,
+            "title": title,
+            "knowledge_kind": "writing_rule",
+            "proposed_document_type": "rule",
+            "entity": "world",
+            "metadata": {},
+            "normalized_content": "叙述原则",
+            "document_key_intention": key,
+            "semantic_conflict_advisories": [],
+            "retrieval_queries": ["STYLE_SENTINEL"],
+            "included": True,
+        }],
+    }
+
+
+def test_structural_conflicts_are_marked_repairable_with_authoritative_defaults(tmp_path):
+    service, scope, snapshot = staged_service(tmp_path)
+    service.update_proposal(snapshot["import_id"], _rule_proposal(snapshot, "style-rule-1", "文风规则一", "rule-style-1"), command_id="proposal-1", scope=scope)
+    service.validate_proposal(snapshot["import_id"], command_id="validate-1", scope=scope)
+    plan = service.get_artifact(snapshot["import_id"], "resolved-plan", scope=scope)
+    conflict = plan["structural_conflicts"][0]
+    assert conflict["kind"] == "schema"
+    assert conflict["repairable"] is True
+    assert conflict["repair"]["kind"] == "fill_module_metadata"
+    assert conflict["repair"]["fields"]["module_type"] == "ruler"
+    assert conflict["repair"]["fields"]["priority"] == "global"
+    assert conflict["repair"]["fields"]["enforcement"] == "mandatory"
+
+
+def test_repair_fills_missing_metadata_then_revalidation_passes(tmp_path):
+    service, scope, snapshot = staged_service(tmp_path)
+    service.update_proposal(snapshot["import_id"], _rule_proposal(snapshot, "style-rule-2", "文风规则二", "rule-style-2"), command_id="proposal-1", scope=scope)
+    ready = service.validate_proposal(snapshot["import_id"], command_id="validate-1", scope=scope)
+    assert ready["state"] == "READY_FOR_CONFIRMATION"
+    assert service.get_artifact(snapshot["import_id"], "resolved-plan", scope=scope)["structural_conflicts"]
+
+    repaired = service.repair_structural_conflicts(snapshot["import_id"], command_id="repair-1", scope=scope)
+    assert repaired["state"] == "PROPOSAL_READY"
+    assert repaired["proposal_sha256"]
+
+    again = service.validate_proposal(snapshot["import_id"], command_id="validate-2", scope=scope)
+    assert again["state"] == "READY_FOR_CONFIRMATION"
+    plan = service.get_artifact(snapshot["import_id"], "resolved-plan", scope=scope)
+    assert plan["structural_conflicts"] == []
+    document = service.get_artifact(snapshot["import_id"], "proposal", scope=scope)["documents"][0]
+    assert document["metadata"]["module_type"] == "ruler"
+    assert document["metadata"]["priority"] == "global"
+    assert document["metadata"]["enforcement"] == "mandatory"
+
+
+def test_repair_is_idempotent_and_rejects_no_repairable_conflicts(tmp_path):
+    service, scope, snapshot = staged_service(tmp_path)
+    service.update_proposal(snapshot["import_id"], _rule_proposal(snapshot, "style-rule-3", "文风规则三", "rule-style-3"), command_id="proposal-1", scope=scope)
+    service.validate_proposal(snapshot["import_id"], command_id="validate-1", scope=scope)
+    first = service.repair_structural_conflicts(snapshot["import_id"], command_id="repair-1", scope=scope)
+    second = service.repair_structural_conflicts(snapshot["import_id"], command_id="repair-1", scope=scope)
+    assert first == second
+    with pytest.raises(KnowledgeError) as error:
+        service.repair_structural_conflicts(snapshot["import_id"], command_id="repair-2", scope=scope)
+    assert error.value.code == "KNOWLEDGE_NO_REPAIRABLE_CONFLICT"
+
+
+def test_repair_fills_missing_module_metadata_even_when_other_errors_remain(tmp_path):
+    service, scope, snapshot = staged_service(tmp_path)
+    proposal = _rule_proposal(snapshot, "style-rule-4", "文风规则四", "rule-style-4")
+    proposal["documents"][0]["metadata"] = {"module_type": "bogus"}
+    service.update_proposal(snapshot["import_id"], proposal, command_id="proposal-1", scope=scope)
+    service.validate_proposal(snapshot["import_id"], command_id="validate-1", scope=scope)
+    plan = service.get_artifact(snapshot["import_id"], "resolved-plan", scope=scope)
+    conflict = plan["structural_conflicts"][0]
+    assert conflict["proposal_document_id"] == "style-rule-4"
+    assert conflict["repairable"] is True
+    assert conflict["repair"]["kind"] == "fill_module_metadata"
+
+    repaired = service.repair_structural_conflicts(snapshot["import_id"], command_id="repair-1", scope=scope)
+    assert repaired["state"] == "PROPOSAL_READY"
+    document = service.get_artifact(snapshot["import_id"], "proposal", scope=scope)["documents"][0]
+    assert document["metadata"]["module_type"] == "bogus"
+    assert document["metadata"]["priority"] == "global"
+    assert document["metadata"]["enforcement"] == "mandatory"
+
+    again = service.validate_proposal(snapshot["import_id"], command_id="validate-2", scope=scope)
+    assert again["state"] == "READY_FOR_CONFIRMATION"
+    plan = service.get_artifact(snapshot["import_id"], "resolved-plan", scope=scope)
+    remaining = [item for item in plan["structural_conflicts"] if item["proposal_document_id"] == "style-rule-4"]
+    assert remaining
+    assert remaining[0]["repairable"] is False
+    assert any("module_type" in error for error in remaining[0]["errors"])
