@@ -1,0 +1,4 @@
+# Local bootstrap template. Copy to stories.yaml and register only local data.
+# The real stories.yaml is intentionally ignored because it contains production
+# story identities and storage paths.
+stories: []
